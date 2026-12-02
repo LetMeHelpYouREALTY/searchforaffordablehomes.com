@@ -200,13 +200,8 @@ export function generateRealEstateAgentSchema() {
         sameAs: "https://en.wikipedia.org/wiki/Berkshire_Hathaway_HomeServices",
       },
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: agentStats.averageRating.toString(),
-      reviewCount: agentStats.reviewCount.toString(),
-      bestRating: "5",
-      worstRating: "1",
-    },
+    // No aggregateRating: ratings a business shows about itself are self-serving and
+    // ineligible for review snippets (Search Console Review snippets emails, Nov 2026).
     knowsAbout: [
       "Affordable homes Las Vegas",
       "Las Vegas real estate",

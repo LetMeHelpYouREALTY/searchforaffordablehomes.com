@@ -315,12 +315,8 @@ export function generateLocalBusinessSchema() {
         },
       })),
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "200",
-      bestRating: "5",
-    },
+    // No aggregateRating: ratings a business shows about itself are self-serving and
+    // ineligible for review snippets (Search Console Review snippets emails, Nov 2026).
     sameAs: [
       "https://www.facebook.com/drjanduffy",
       "https://www.instagram.com/drjanduffy",
