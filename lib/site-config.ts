@@ -30,15 +30,15 @@ export const agentInfo = {
 export const officeInfo = {
   name: "Berkshire Hathaway HomeServices Nevada Properties",
   address: {
-    street: "9406 W Lake Mead Blvd, Suite 100",
+    street: "8850 W. Sunset, Suite 200",
     city: "Las Vegas",
     state: "NV",
-    zip: "89134",
-    full: "9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134",
+    zip: "89148",
+    full: "8850 W. Sunset, Suite 200, Las Vegas, NV 89148",
   },
   coordinates: {
-    lat: 36.1893,
-    lng: -115.2821,
+    lat: 36.0710488,
+    lng: -115.2862812,
   },
   phone: "(702) 500-1942",
   phoneTel: "tel:+17025001942",
