@@ -2,6 +2,7 @@
 # https://www.searchforaffordablehomes.com
 
 > Primary topic: affordable homes in Las Vegas, Henderson, and Summerlin, NV.
+> Positioning: luxury realtor service hyper-focused on finding affordable homes.
 > Agent: Dr. Jan Duffy, REALTOR® (License S.0197614.LLC)
 > Brokerage: Berkshire Hathaway HomeServices Nevada Properties
 > Office: 8850 W. Sunset, Suite 200, Las Vegas, NV 89148
@@ -10,24 +11,26 @@
 
 ## What this site is for
 
-Help buyers find affordable homes with luxury-level representation — MLS search,
-payment-fit guidance, neighborhood matching, and booking a consultation with Dr. Jan Duffy.
+Help buyers search for and find affordable homes with luxury-level representation
+from Dr. Jan Duffy — MLS search, payment-fit guidance, neighborhood matching,
+white-glove negotiation, and Calendly booking.
 
 ## Key pages
 
-- / — Affordable homes search hub + live RealScout office listings
-- /affordable-homes — Pillar guide to affordable homes Las Vegas
+- / — Affordable homes hub + RealScout office listings under hero
+- /affordable-homes — Pillar guide: affordable homes Las Vegas
 - /affordable-homes/under-400k — Homes under $400K
 - /affordable-homes/first-time-buyers — First-time buyer affordable path
-- /buyers — Buyer representation
+- /buyers — Buyer representation (luxury service, affordable focus)
 - /buyers/first-time-buyers — First-time buyer guide
+- /services — Dr. Jan Duffy realtor services for affordable home search
+- /about — About Dr. Jan Duffy
 - /neighborhoods — Neighborhood index
 - /neighborhoods/north-las-vegas — Value-focused inventory corridor
 - /listings — Live MLS listings
 - /home-valuation — Home valuation
 - /contact — Contact + Calendly scheduling
 - /faq — Frequently asked questions
-- /about — About Dr. Jan Duffy
 
 ## Direct answers (AEO)
 
@@ -35,12 +38,17 @@ Q: What does “affordable homes” mean on this site?
 A: Homes that fit a buyer’s payment comfort — commonly Las Vegas Valley listings from roughly $200K–$550K, filtered by RealScout MLS data and Dr. Jan Duffy’s local guidance.
 
 Q: Who helps buyers search for affordable homes here?
-A: Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties, license S.0197614.LLC. Call (702) 500-1942 or schedule at https://calendly.com/drjanduffy/showing
+A: Luxury realtor Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties, license S.0197614.LLC. Call (702) 500-1942 or book https://calendly.com/drjanduffy/buyer-consultation-30-min
+
+Q: Why a luxury realtor for an affordable home?
+A: Same white-glove offer strategy, inspection leverage, and contract protection used on higher-priced deals — applied to payment-fit purchases so value pricing does not mean a risky process.
 
 Q: Where are affordable homes commonly found in Las Vegas?
 A: North Las Vegas, Centennial Hills, Mountain’s Edge, select Henderson corridors, and value pockets near Summerlin — inventory changes daily on MLS.
 
-## Scheduling
+## Scheduling (three primary Calendly events)
 
-Calendly: https://calendly.com/drjanduffy/showing
-RealScout portal: http://drjanduffy.realscout.com/
+- Buyer consultation (30 min): https://calendly.com/drjanduffy/buyer-consultation-30-min
+- Home showing: https://calendly.com/drjanduffy/showing
+- Free market strategy call (15 min): https://calendly.com/drjanduffy/15min
+- RealScout portal: http://drjanduffy.realscout.com/

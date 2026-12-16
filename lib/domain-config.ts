@@ -432,17 +432,17 @@ export const DOMAIN_CONFIGS: Record<string, DomainConfig> = {
   "searchforaffordablehomes.com": {
     domain: "searchforaffordablehomes.com",
     neighborhood: "Las Vegas",
-    tagline: "Search for Affordable Homes in Las Vegas",
+    tagline: "Luxury Realtor for Affordable Homes in Las Vegas",
     description:
-      "Search for affordable homes in Las Vegas, Henderson, and Summerlin. Dr. Jan Duffy helps value-focused buyers with MLS access, payment planning, and luxury-level negotiation. Call (702) 500-1942.",
-    heroHeadline: "Search for Affordable Homes in Las Vegas",
+      "Search for affordable homes in Las Vegas, Henderson, and Summerlin with Dr. Jan Duffy — luxury realtor service focused on payment-fit MLS search. Call (702) 500-1942.",
+    heroHeadline: "Luxury Representation for Affordable Homes",
     heroSubheadline:
-      "Luxury-level representation for buyers who want the right home at the right payment — updated MLS listings daily.",
+      "Dr. Jan Duffy finds payment-fit Las Vegas homes with white-glove MLS search, negotiation, and due diligence — without the luxury price tag.",
     keywords: [
       "affordable homes",
       "affordable homes Las Vegas",
       "search for affordable homes",
-      "cheap homes Las Vegas",
+      "luxury realtor Las Vegas",
       "homes under 400k Las Vegas",
       "first time buyer Las Vegas",
       "Henderson affordable homes",
@@ -450,10 +450,10 @@ export const DOMAIN_CONFIGS: Record<string, DomainConfig> = {
     ],
     pageType: "search",
     realscoutAgentId: REALSCOUT_AGENT_ID,
-    ctaBadge: "Affordable Homes Specialist",
-    ctaHeadline: "Find Affordable Homes That Still Feel Like a Win",
+    ctaBadge: "Affordable Homes · Luxury Service",
+    ctaHeadline: "Find Affordable Homes with Luxury-Level Advocacy",
     ctaSubheadline:
-      "Tell me your payment comfort zone — I'll match live MLS inventory across Las Vegas and Henderson.",
+      "Tell Dr. Jan your payment comfort zone — she matches live MLS inventory across Las Vegas and Henderson.",
   },
   "searchforhomesinhenderson.com": {
     domain: "searchforhomesinhenderson.com",
@@ -691,25 +691,26 @@ export const DOMAIN_CONFIGS: Record<string, DomainConfig> = {
 export const DEFAULT_CONFIG: DomainConfig = {
   domain: "searchforaffordablehomes.com",
   neighborhood: "Las Vegas",
-  tagline: "Search for Affordable Homes in Las Vegas",
+  tagline: "Luxury Realtor for Affordable Homes in Las Vegas",
   description:
     "Search for affordable homes in Las Vegas, Henderson, and Summerlin with Dr. Jan Duffy, REALTOR®. Luxury-level advocacy for value-focused buyers. Call (702) 500-1942.",
-  heroHeadline: "Search for Affordable Homes in Las Vegas",
+  heroHeadline: "Luxury Representation for Affordable Homes",
   heroSubheadline:
-    "Expert guidance from Dr. Jan Duffy — in real estate since 1983, 500+ families helped find homes that fit their budget.",
+    "Dr. Jan Duffy — in real estate since 1983 — helps buyers search for affordable homes with white-glove MLS advocacy.",
   keywords: [
     "affordable homes",
     "affordable homes Las Vegas",
     "search for affordable homes",
+    "luxury realtor Las Vegas",
     "Las Vegas homes for sale",
     "Dr Jan Duffy",
   ],
   pageType: "search",
   realscoutAgentId: REALSCOUT_AGENT_ID,
-  ctaBadge: "Affordable Homes Specialist",
+  ctaBadge: "Affordable Homes · Luxury Service",
   ctaHeadline: "Find Your Affordable Las Vegas Home",
   ctaSubheadline:
-    "Call or text Dr. Jan at 702-500-1942 — I answer my own phone.",
+    "Call or text Dr. Jan at 702-500-1942 — she answers her own phone.",
 };
 
 export function getDomainConfig(hostname: string): DomainConfig {

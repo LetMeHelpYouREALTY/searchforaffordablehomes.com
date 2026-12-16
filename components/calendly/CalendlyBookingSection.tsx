@@ -2,6 +2,8 @@
 
 import BrandPortrait from "@/components/brand/BrandPortrait";
 import CalendlyWidget from "@/components/calendly/CalendlyWidget";
+import { agentInfo, officeInfo } from "@/lib/site-config";
+import { CALENDLY } from "@/lib/calendly";
 
 type CalendlyBookingSectionProps = {
   title?: string;
@@ -10,12 +12,13 @@ type CalendlyBookingSectionProps = {
 };
 
 /**
- * Full Calendly embed for page-level scheduling — place once near mid/end of page.
+ * Full Calendly inline embed — place once near mid/end of page.
+ * Default: buyer consultation for affordable-homes conversion.
  */
 export default function CalendlyBookingSection({
-  title = "Book a Free Affordable Homes Consultation",
+  title = "Book Your Affordable Homes Buyer Consultation",
   subtitle = "Pick a time that works. Dr. Jan Duffy will map your budget to real Las Vegas listings.",
-  url = "https://calendly.com/drjanduffy/showing",
+  url = CALENDLY.buyerConsultation,
 }: CalendlyBookingSectionProps) {
   return (
     <section
@@ -30,16 +33,16 @@ export default function CalendlyBookingSection({
           </div>
           <h2
             id="calendly-booking-heading"
-            className="mb-3 text-3xl font-bold text-slate-900 md:text-4xl"
+            className="mb-3 font-serif text-3xl font-semibold text-slate-900 md:text-4xl"
           >
             {title}
           </h2>
           <p className="text-lg text-slate-600">{subtitle}</p>
           <p className="mt-3 text-sm text-slate-500">
-            Dr. Jan Duffy · Berkshire Hathaway HomeServices Nevada Properties ·
-            8850 W. Sunset, Suite 200, Las Vegas, NV 89148 ·{" "}
-            <a href="tel:+17025001942" className="font-medium text-[#1e4fd6]">
-              (702) 500-1942
+            {agentInfo.name} · {agentInfo.brokerage} · {officeInfo.address.full}{" "}
+            ·{" "}
+            <a href={agentInfo.phoneTel} className="font-medium text-[#1e4fd6]">
+              {agentInfo.phone}
             </a>
           </p>
         </div>

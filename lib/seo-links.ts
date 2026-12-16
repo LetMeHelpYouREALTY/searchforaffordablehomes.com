@@ -115,9 +115,21 @@ export const authorityExternalLinks: SeoLink[] = [
     external: true,
   },
   {
+    href: "https://calendly.com/drjanduffy/buyer-consultation-30-min",
+    label: "Buyer Consultation (30 Min)",
+    description: "Payment-fit affordable homes search plan with Dr. Jan Duffy",
+    external: true,
+  },
+  {
     href: "https://calendly.com/drjanduffy/showing",
     label: "Schedule a Showing",
-    description: "Calendly booking with Dr. Jan Duffy",
+    description: "Tour affordable homes with comps in hand",
+    external: true,
+  },
+  {
+    href: "https://calendly.com/drjanduffy/15min",
+    label: "Free Market Strategy Call (15 Min)",
+    description: "Quick Las Vegas micro-market read",
     external: true,
   },
   {
@@ -130,7 +142,9 @@ export const authorityExternalLinks: SeoLink[] = [
 
 export const sameAsProfiles = [
   "https://www.bhhsnv.com/",
+  "https://calendly.com/drjanduffy/buyer-consultation-30-min",
   "https://calendly.com/drjanduffy/showing",
+  "https://calendly.com/drjanduffy/15min",
   "http://drjanduffy.realscout.com/",
   "https://www.linkedin.com/in/drjanduffy",
 ];

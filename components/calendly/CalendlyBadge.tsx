@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import Script from "next/script";
 import "./types";
+import { CALENDLY } from "@/lib/calendly";
 
 interface CalendlyBadgeProps {
   url?: string;
@@ -12,61 +12,45 @@ interface CalendlyBadgeProps {
   branding?: boolean;
 }
 
+/**
+ * Floating Calendly badge — site-wide low-friction market strategy booking.
+ * Relies on Calendly script loaded once in root layout.
+ */
 export default function CalendlyBadge({
-  url = "https://calendly.com/drjanduffy/showing",
-  text = "Schedule time with me",
-  color = "#0069ff",
+  url = CALENDLY.marketStrategy,
+  text = "Free Market Strategy Call",
+  color = "#1e4fd6",
   textColor = "#ffffff",
   branding = true,
 }: CalendlyBadgeProps) {
   useEffect(() => {
-    // Initialize badge widget when Calendly script is loaded
+    let cancelled = false;
+    let attempts = 0;
+
     const initBadge = () => {
-      if (window.Calendly) {
-        window.Calendly.initBadgeWidget({
-          url,
-          text,
-          color,
-          textColor,
-          branding,
-        });
-      }
+      if (cancelled || !window.Calendly) return false;
+      window.Calendly.initBadgeWidget({
+        url,
+        text,
+        color,
+        textColor,
+        branding,
+      });
+      return true;
     };
 
-    // Check if Calendly is already loaded
-    if (window.Calendly) {
-      initBadge();
-    } else {
-      // Wait for script to load
-      window.addEventListener("calendly-loaded", initBadge);
-    }
+    if (initBadge()) return;
+
+    const timer = setInterval(() => {
+      attempts += 1;
+      if (initBadge() || attempts > 50) clearInterval(timer);
+    }, 200);
 
     return () => {
-      window.removeEventListener("calendly-loaded", initBadge);
+      cancelled = true;
+      clearInterval(timer);
     };
   }, [url, text, color, textColor, branding]);
 
-  return (
-    <>
-      <link
-        href="https://assets.calendly.com/assets/external/widget.css"
-        rel="stylesheet"
-      />
-      <Script
-        src="https://assets.calendly.com/assets/external/widget.js"
-        strategy="lazyOnload"
-        onLoad={() => {
-          if (window.Calendly) {
-            window.Calendly.initBadgeWidget({
-              url,
-              text,
-              color,
-              textColor,
-              branding,
-            });
-          }
-        }}
-      />
-    </>
-  );
+  return null;
 }

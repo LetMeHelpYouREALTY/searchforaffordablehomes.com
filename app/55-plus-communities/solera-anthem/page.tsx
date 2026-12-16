@@ -18,6 +18,7 @@ import type { Metadata } from "next";
 import CalendlyBookingSection from "@/components/calendly/CalendlyBookingSection";
 import BrandPortrait from "@/components/brand/BrandPortrait";
 import SectionExtras from "@/components/brand/SectionExtras";
+import { CALENDLY } from "@/lib/calendly";
 
 export const metadata: Metadata = {
   title:
@@ -432,9 +433,16 @@ export default function SoleraAnthemPage() {
         </div>
       </main>
       <div className="container mx-auto px-4">
-        <SectionExtras headline="Talk affordable homes with Dr. Jan" />
+        <SectionExtras
+          headline="Talk affordable homes with Dr. Jan"
+          url={CALENDLY.buyerConsultation}
+        />
       </div>
-      <CalendlyBookingSection />
+      <CalendlyBookingSection
+        title="Book Your Affordable Homes Buyer Consultation"
+        subtitle="30 minutes with Dr. Jan Duffy — payment-fit search plan, live MLS options, and clear next steps."
+        url={CALENDLY.buyerConsultation}
+      />
       <Footer />
     </>
   );

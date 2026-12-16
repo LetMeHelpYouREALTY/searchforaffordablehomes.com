@@ -1,23 +1,34 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { MapPin, Phone } from "lucide-react";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
-import RealScoutListings from "@/components/realscout/RealScoutListings";
-import Link from "next/link";
-import { MapPin, Phone, Home, Users, GraduationCap } from "lucide-react";
-import type { Metadata } from "next";
+import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import ContentImageSection from "@/components/sections/ContentImageSection";
+import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
 import CalendlyBookingSection from "@/components/calendly/CalendlyBookingSection";
-import BrandPortrait from "@/components/brand/BrandPortrait";
-import SectionExtras from "@/components/brand/SectionExtras";
+import SchemaScript from "@/components/SchemaScript";
+import InternalLinkHub from "@/components/seo/InternalLinkHub";
+import AuthorityLinks from "@/components/seo/AuthorityLinks";
+import { CALENDLY } from "@/lib/calendly";
+import { agentInfo, officeInfo } from "@/lib/site-config";
+import {
+  combineSchemas,
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateWebPageSchema,
+} from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Las Vegas Neighborhoods",
+  title: "Las Vegas Neighborhoods | Affordable Homes & Luxury Corridors",
   description:
-    "Explore Las Vegas and Henderson neighborhoods with Dr. Jan Duffy. Summerlin, Henderson, The Ridges, Southern Highlands & more.",
+    "Compare Las Vegas and Henderson neighborhoods by price band, square footage, parks, golf, and commute. Luxury realtor Dr. Jan Duffy. Call (702) 500-1942.",
   keywords: [
     "Las Vegas neighborhoods",
     "Henderson communities",
     "Summerlin real estate",
-    "best neighborhoods Las Vegas",
-    "where to live Las Vegas",
+    "affordable homes Las Vegas neighborhoods",
+    "where to buy affordable homes Las Vegas",
   ],
 };
 
@@ -28,14 +39,14 @@ const neighborhoods = [
     medianPrice: "$625,000",
     priceChange: "+6.8%",
     description:
-      "Premier master-planned community with parks, trails, and nearby public schools",
+      "Master-planned community with 150+ parks, trail networks, Red Rock Canyon proximity, and Downtown Summerlin retail.",
     highlights: [
       "150+ Parks",
-      "Nearby Public Schools",
       "Red Rock Views",
       "Downtown Summerlin",
+      "Trail Networks",
     ],
-    bestFor: "Families, professionals, outdoor enthusiasts",
+    note: "Mid-to-upper price band; strong amenities density",
   },
   {
     name: "Henderson",
@@ -43,14 +54,14 @@ const neighborhoods = [
     medianPrice: "$485,000",
     priceChange: "+5.1%",
     description:
-      "Nevada's second-largest city known for parks, schools, and master-planned living",
+      "Nevada’s second-largest city with master-planned villages, Lake Las Vegas, Green Valley retail, and varied square-footage inventory.",
     highlights: [
-      "Public Crime Maps",
-      "Nearby Public Schools",
       "Lake Las Vegas",
       "Green Valley",
+      "Master-Planned Villages",
+      "Park Systems",
     ],
-    bestFor: "Families, retirees, commuters",
+    note: "Broad price bands from value to luxury",
   },
   {
     name: "Green Valley",
@@ -58,14 +69,14 @@ const neighborhoods = [
     medianPrice: "$520,000",
     priceChange: "+4.8%",
     description:
-      "Established Henderson community with mature landscaping and excellent amenities",
+      "Established Henderson corridor with mature landscaping, golf courses, walking trails, and The District at Green Valley Ranch.",
     highlights: [
       "Golf Courses",
       "Walking Trails",
       "The District",
       "Mature Trees",
     ],
-    bestFor: "Established families, golfers, professionals",
+    note: "Established inventory with amenity access",
   },
   {
     name: "The Ridges",
@@ -73,14 +84,14 @@ const neighborhoods = [
     medianPrice: "$2,500,000",
     priceChange: "+8.5%",
     description:
-      "Ultra-luxury guard-gated community with custom estates and celebrity residents",
+      "Guard-gated Summerlin community with custom estates, Bear’s Best Golf Club, and Strip or Red Rock view corridors.",
     highlights: [
       "Guard-Gated",
       "Custom Estates",
       "Bear's Best Golf",
       "Strip Views",
     ],
-    bestFor: "Luxury buyers, celebrities, executives",
+    note: "Ultra-luxury custom and estate inventory",
   },
   {
     name: "Southern Highlands",
@@ -88,14 +99,14 @@ const neighborhoods = [
     medianPrice: "$750,000",
     priceChange: "+7.2%",
     description:
-      "Master-planned luxury community with championship golf and mountain views",
+      "Master-planned community with championship golf, mountain views, and guard-gated villages across multiple price bands.",
     highlights: [
-      "Golf Community",
-      "Guard-Gated",
+      "Championship Golf",
+      "Guard-Gated Villages",
       "Mountain Views",
-      "Luxury Amenities",
+      "Resort Amenities",
     ],
-    bestFor: "Golfers, luxury buyers, families",
+    note: "Luxury and upper mid-market options",
   },
   {
     name: "North Las Vegas",
@@ -103,9 +114,9 @@ const neighborhoods = [
     medianPrice: "$385,000",
     priceChange: "+3.2%",
     description:
-      "Rapidly growing area with affordable new construction communities",
-    highlights: ["New Construction", "Affordable", "Growing Area"],
-    bestFor: "First-time buyers, move-up buyers, investors",
+      "Strong entry-price and new-construction inventory with growing retail corridors and larger lot options in select villages.",
+    highlights: ["New Construction", "Entry Price Bands", "Larger Lot Options"],
+    note: "Often the strongest affordable-home inventory",
   },
   {
     name: "Skye Canyon",
@@ -113,14 +124,14 @@ const neighborhoods = [
     medianPrice: "$550,000",
     priceChange: "+5.5%",
     description:
-      "Newer master-planned community in northwest Las Vegas with mountain views",
+      "Northwest master-planned community with mountain views, Skye Center amenities, and newer square-footage floor plans.",
     highlights: [
-      "New Homes",
+      "Newer Homes",
       "Mountain Views",
       "Skye Center",
-      "Nearby public schools",
+      "Amenity Campus",
     ],
-    bestFor: "Move-up buyers, outdoor enthusiasts, commuters",
+    note: "Move-up value with modern floor plans",
   },
   {
     name: "Centennial Hills",
@@ -128,9 +139,9 @@ const neighborhoods = [
     medianPrice: "$495,000",
     priceChange: "+4.8%",
     description:
-      "Northwest Las Vegas community with mountain proximity and family amenities",
-    highlights: ["Mountain Access", "Parks", "Shopping"],
-    bestFor: "Families, outdoor lovers, professionals",
+      "Northwest Las Vegas corridor with mountain proximity, parks, and mid-range pricing relative to Summerlin proper.",
+    highlights: ["Mountain Access", "Parks", "Shopping Corridors"],
+    note: "Mid-range pricing with outdoor access",
   },
   {
     name: "Inspirada",
@@ -138,92 +149,158 @@ const neighborhoods = [
     medianPrice: "$525,000",
     priceChange: "+5.0%",
     description:
-      "Henderson master-planned community with resort-style living and modern homes",
+      "Henderson master-planned community with resort-style pools, walking trails, and newer construction floor plans.",
     highlights: [
       "Resort Pools",
       "Walking Trails",
       "New Construction",
-      "Nearby public schools",
+      "Amenity Centers",
     ],
-    bestFor: "Families, active adults, new home buyers",
+    note: "Newer inventory with resort amenities",
   },
   {
-    name: "Mountains Edge",
+    name: "Mountain's Edge",
     slug: "mountains-edge",
     medianPrice: "$475,000",
     priceChange: "+4.5%",
     description:
-      "Southwest Las Vegas master-planned community with mountain views and parks",
+      "Southwest Las Vegas master-planned community with mountain views, parks, and payment-friendly single-family options.",
     highlights: [
       "Mountain Views",
       "Parks",
-      "Growing Area",
-      "Affordable Luxury",
+      "Value Inventory",
+      "Single-Family Focus",
     ],
-    bestFor: "Families, commuters, value-seekers",
+    note: "Southwest value corridor for affordable homes",
   },
 ];
+
+const faqs = [
+  {
+    question: "Which Las Vegas neighborhoods have more affordable homes?",
+    answer:
+      "North Las Vegas, Centennial Hills, Mountain’s Edge, and select Henderson corridors often show stronger payment-fit inventory. Listings change daily—Dr. Jan Duffy filters live MLS by your monthly target.",
+  },
+  {
+    question: "How does Dr. Jan Duffy match buyers to neighborhoods?",
+    answer:
+      "She starts with payment comfort, then compares square footage, HOA dues, park and golf access, and commute times to your work or routine—not vague lifestyle labels.",
+  },
+  {
+    question: "Can I tour multiple neighborhoods in one day?",
+    answer:
+      "Yes. Book a buyer consultation first so the shortlist is payment-cleared, then schedule showings across corridors that fit. Call (702) 500-1942 or use Calendly.",
+  },
+  {
+    question: "Where is Dr. Jan Duffy’s office?",
+    answer:
+      "Berkshire Hathaway HomeServices Nevada Properties — 8850 W. Sunset, Suite 200, Las Vegas, NV 89148. Phone (702) 500-1942.",
+  },
+];
+
+const pageSchemas = combineSchemas(
+  generateWebPageSchema({
+    name: "Las Vegas Neighborhoods — Affordable Homes & Luxury Corridors",
+    description:
+      "Compare Las Vegas and Henderson neighborhoods by price, amenities, and commute with luxury realtor Dr. Jan Duffy.",
+    url: "/neighborhoods",
+  }),
+  generateBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Neighborhoods", url: "/neighborhoods" },
+  ]),
+  generateFAQSchema(faqs),
+);
 
 export default function NeighborhoodsPage() {
   return (
     <>
+      <SchemaScript schema={pageSchemas} id="neighborhoods-schema" />
       <Navbar />
-      <main className="pt-24 pb-16">
-        <div className="container mx-auto px-4">
-          {/* Hero */}
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-              Top 1% Las Vegas REALTOR®
-            </div>
-            <div className="mb-6 flex justify-center">
-              <BrandPortrait size="lg" priority />
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6">
-              Las Vegas & Henderson Neighborhoods
-            </h1>
-            <p className="text-xl text-slate-600">
-              Explore the best communities in Southern Nevada with Dr. Jan
-              Duffy, your neighborhood expert
-            </p>
-          </div>
+      <main>
+        <LuxuryPageHero
+          brandEyebrow="Search for Affordable Homes · Neighborhoods"
+          h1="Las Vegas Neighborhoods for Affordable Homes—and Luxury Corridors"
+          subhead="Dr. Jan Duffy maps payment-fit inventory to square footage, parks, golf, and commute times across Las Vegas, Henderson, and Summerlin."
+          imageKey="heroNeighborhood"
+          primaryCalendlyUrl={CALENDLY.buyerConsultation}
+          primaryCalendlyText="Book Buyer Consultation"
+        />
 
-          <RealScoutListings />
+        <OfficeListingsUnderHero
+          title="Homes Across Las Vegas Neighborhoods"
+          subtitle="Live office listings — filter by corridor after your payment target is clear."
+        />
 
-          {/* Neighborhood Grid */}
-          <section className="mb-16 max-w-6xl mx-auto">
-            <div className="grid md:grid-cols-2 gap-6">
+        <ContentImageSection
+          h2="How We Compare Neighborhoods"
+          lead="Luxury-level buyer advocacy means corridor facts, not slogans. Dr. Jan Duffy compares median price bands, typical square footage, amenity density, and drive times so your shortlist matches what you can close."
+          imageKey="heroNeighborhood"
+          blocks={[
+            {
+              h3: "Payment band first",
+              body: "HOA, taxes, and insurance stack into the real monthly number before we tour.",
+            },
+            {
+              h3: "Amenities you can count",
+              body: "Park counts, golf access, trail miles, and retail corridors—not vague claims.",
+            },
+            {
+              h3: "Commute & square footage",
+              body: "Match floor plans and drive times to how you actually live week to week.",
+            },
+          ]}
+          calendlyHeadline="Map your budget to the right corridor"
+          calendlyUrl={CALENDLY.buyerConsultation}
+        />
+
+        <section className="bg-slate-50 py-16 md:py-20">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto mb-10 max-w-3xl text-center">
+              <h2 className="mb-3 font-serif text-3xl font-semibold text-slate-900 md:text-4xl">
+                Explore Las Vegas & Henderson Communities
+              </h2>
+              <p className="text-lg text-slate-600">
+                From entry-price North Las Vegas inventory to The Ridges
+                estates— each corridor linked below includes live MLS context.
+              </p>
+            </div>
+            <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2">
               {neighborhoods.map((neighborhood) => (
                 <Link
                   key={neighborhood.slug}
                   href={`/neighborhoods/${neighborhood.slug}`}
-                  className="bg-white border border-slate-200 rounded-lg p-6 hover:shadow-lg transition-all hover:border-blue-300 group"
+                  className="border border-slate-200 bg-white p-6 no-underline transition-shadow hover:shadow-md hover:no-underline"
                 >
-                  <div className="flex justify-between items-start mb-3">
+                  <div className="mb-3 flex items-start justify-between gap-4">
                     <div>
-                      <h2 className="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                        {neighborhood.name}
-                      </h2>
+                      <div className="mb-1 flex items-center gap-2 text-[#1e4fd6]">
+                        <MapPin className="h-4 w-4" />
+                        <h3 className="text-lg font-semibold text-slate-900">
+                          {neighborhood.name}
+                        </h3>
+                      </div>
                       <p className="text-sm text-slate-500">
-                        {neighborhood.bestFor}
+                        {neighborhood.note}
                       </p>
                     </div>
                     <div className="text-right">
-                      <div className="font-bold text-slate-900">
+                      <div className="font-semibold text-slate-900">
                         {neighborhood.medianPrice}
                       </div>
-                      <div className="text-sm text-green-600">
+                      <div className="text-sm text-slate-500">
                         {neighborhood.priceChange} YoY
                       </div>
                     </div>
                   </div>
-                  <p className="text-slate-600 text-sm mb-4">
+                  <p className="mb-4 text-sm text-slate-600">
                     {neighborhood.description}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {neighborhood.highlights.map((highlight) => (
                       <span
                         key={highlight}
-                        className="bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded"
+                        className="bg-slate-100 px-2 py-1 text-xs text-slate-700"
                       >
                         {highlight}
                       </span>
@@ -232,85 +309,74 @@ export default function NeighborhoodsPage() {
                 </Link>
               ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Expert Quote */}
-          <section className="mb-16 max-w-4xl mx-auto">
-            <div className="bg-slate-50 rounded-lg p-8">
-              <blockquote className="text-lg text-slate-700 italic mb-4">
-                "Every Las Vegas neighborhood has its own personality. Whether
-                you want the parks of Summerlin, the established charm of Green
-                Valley, or the luxury of The Ridges, I'll help you find the
-                community that matches your lifestyle. That's the
-                difference—personalized guidance backed by local expertise."
-              </blockquote>
-              <cite className="text-slate-900 font-semibold">
-                — Dr. Jan Duffy, REALTOR®
-              </cite>
-            </div>
-          </section>
+        <ContentImageSection
+          h2="Value Corridors vs. Luxury Addresses"
+          lead="Search for Affordable Homes focuses on payment-fit MLS search. The same luxury process covers The Ridges, Southern Highlands, and MacDonald Highlands when your goals move up-market."
+          imageKey="heroLuxuryService"
+          imageSide="right"
+          tone="dark"
+          blocks={[
+            {
+              h3: "Affordable-home corridors",
+              body: "North Las Vegas, Centennial Hills, Mountain’s Edge, and select Henderson villages.",
+            },
+            {
+              h3: "Luxury corridors",
+              body: "The Ridges, Southern Highlands, Summit Club–adjacent Summerlin, and Ascaya.",
+            },
+            {
+              h3: "One agent across both",
+              body: "Dr. Jan Duffy applies the same diligence from first payment plan to seven-figure offers.",
+            },
+          ]}
+          calendlyHeadline="Book a free 15-minute market strategy call"
+          calendlyUrl={CALENDLY.marketStrategy}
+        />
 
-          {/* Neighborhood Services */}
-          <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
-            <h2 className="text-2xl font-bold mb-8 text-center">
-              Neighborhood Services
+        <section className="bg-white py-16">
+          <div className="container mx-auto max-w-4xl px-4">
+            <h2 className="mb-6 font-serif text-3xl font-semibold text-slate-900">
+              Neighborhood FAQ
             </h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="text-center">
-                <MapPin className="h-12 w-12 text-blue-400 mx-auto mb-3" />
-                <h3 className="font-bold mb-2">Area Tours</h3>
-                <p className="text-slate-400 text-sm">
-                  Personalized neighborhood tours to help you experience each
-                  community firsthand
-                </p>
-              </div>
-              <div className="text-center">
-                <GraduationCap className="h-12 w-12 text-blue-400 mx-auto mb-3" />
-                <h3 className="font-bold mb-2">School Research</h3>
-                <p className="text-slate-400 text-sm">
-                  Detailed school district information, ratings, and enrollment
-                  guidance
-                </p>
-              </div>
-              <div className="text-center">
-                <Home className="h-12 w-12 text-blue-400 mx-auto mb-3" />
-                <h3 className="font-bold mb-2">Home Matching</h3>
-                <p className="text-slate-400 text-sm">
-                  Find homes that match your criteria in the neighborhoods you
-                  love
-                </p>
-              </div>
+            <div className="space-y-4">
+              {faqs.map((faq) => (
+                <div key={faq.question} className="border border-slate-200 p-5">
+                  <h3 className="mb-2 font-semibold text-slate-900">
+                    {faq.question}
+                  </h3>
+                  <p className="text-slate-600">{faq.answer}</p>
+                </div>
+              ))}
             </div>
-          </section>
+            <div className="mt-10 bg-[#1e4fd6] p-8 text-center text-white">
+              <h2 className="mb-3 font-serif text-2xl font-semibold">
+                Talk Corridor Strategy with Dr. Jan
+              </h2>
+              <p className="mb-4 text-blue-100">
+                {agentInfo.name} · {officeInfo.address.full}
+              </p>
+              <a
+                href={agentInfo.phoneTel}
+                className="inline-flex items-center rounded-md bg-white px-6 py-3 font-semibold text-[#1e4fd6] no-underline hover:no-underline"
+              >
+                <Phone className="mr-2 h-5 w-5" />
+                {agentInfo.phone}
+              </a>
+            </div>
+          </div>
+        </section>
 
-          {/* CTA */}
-          <section className="text-center bg-blue-600 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Need Help Choosing a Neighborhood?
-            </h2>
-            <p className="text-xl text-blue-100 mb-8">
-              Dr. Jan Duffy knows every Las Vegas community inside and out. Call
-              for personalized neighborhood recommendations.
-            </p>
-            <a
-              href="tel:+17025001942"
-              className="inline-flex items-center bg-white text-blue-600 px-8 py-4 rounded-md font-bold text-lg hover:bg-blue-50 transition-colors"
-            >
-              <Phone className="h-5 w-5 mr-2" />
-              Call (702) 500-1942
-            </a>
-          </section>
-        </div>
-
-        {/* Last Updated */}
-        <div className="text-center text-sm text-slate-500 mt-8">
-          Last Updated: January 2026
-        </div>
+        <InternalLinkHub />
+        <AuthorityLinks />
+        <CalendlyBookingSection
+          url={CALENDLY.buyerConsultation}
+          title="Book Your Affordable Homes Buyer Consultation"
+          subtitle="30 minutes with Dr. Jan Duffy — payment plan, corridors, and MLS next steps."
+        />
       </main>
-      <div className="container mx-auto px-4">
-        <SectionExtras headline="Talk affordable homes with Dr. Jan" />
-      </div>
-      <CalendlyBookingSection />
       <Footer />
     </>
   );

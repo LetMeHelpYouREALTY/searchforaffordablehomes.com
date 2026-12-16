@@ -5,22 +5,16 @@ import ReviewsSection from "@/components/sections/ReviewsSection";
 import FAQSection from "@/components/sections/FAQSection";
 import CTASection from "@/components/sections/CTASection";
 import Footer from "@/components/layouts/Footer";
-import BrandPortrait from "@/components/brand/BrandPortrait";
-import SectionExtras from "@/components/brand/SectionExtras";
+import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import ContentImageSection from "@/components/sections/ContentImageSection";
 import CalendlyBookingSection from "@/components/calendly/CalendlyBookingSection";
 import SchemaScript from "@/components/SchemaScript";
 import InternalLinkHub from "@/components/seo/InternalLinkHub";
 import AuthorityLinks from "@/components/seo/AuthorityLinks";
 import Link from "next/link";
-import {
-  Phone,
-  Home as HomeIcon,
-  TrendingUp,
-  Shield,
-  Users,
-  MapPin,
-} from "lucide-react";
+import { MapPin } from "lucide-react";
 import { getPageDomainConfig } from "@/lib/get-domain-config";
+import { CALENDLY } from "@/lib/calendly";
 import {
   combineSchemas,
   generateFAQSchema,
@@ -29,19 +23,16 @@ import {
 } from "@/lib/schema";
 import type { Metadata } from "next";
 
-// No Review JSON-LD for the homepage testimonials: reviews of Dr. Jan on her own
-// site are self-serving and ineligible for review snippets. The visible
-// <ReviewsSection /> stays.
-
 export const metadata: Metadata = {
-  title: "Affordable Homes Las Vegas | Search MLS Listings",
+  title: "Affordable Homes Las Vegas | Luxury Realtor Dr. Jan Duffy",
   description:
-    "Search for affordable homes in Las Vegas, Henderson, and Summerlin with Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties. Call (702) 500-1942.",
+    "Search for affordable homes in Las Vegas, Henderson, and Summerlin with luxury realtor Dr. Jan Duffy. Payment-fit MLS search. Call (702) 500-1942.",
   keywords: [
     "affordable homes",
     "affordable homes Las Vegas",
     "search for affordable homes",
-    "Las Vegas homes for sale",
+    "luxury realtor Las Vegas",
+    "Dr Jan Duffy",
   ],
 };
 
@@ -50,6 +41,11 @@ const homeFaqs = [
     question: "What counts as an affordable home in Las Vegas?",
     answer:
       "On this site, affordable homes usually means MLS listings that fit a buyer’s payment comfort—often $200K–$550K depending on down payment, rate, and HOA. Dr. Jan Duffy filters for payment fit, not just list price.",
+  },
+  {
+    question: "Why work with a luxury realtor to find an affordable home?",
+    answer:
+      "Luxury-level representation means tighter offers, cleaner due diligence, and negotiation that protects your equity—even when the purchase price is value-focused. Dr. Jan Duffy applies the same process she uses on higher-priced deals.",
   },
   {
     question: "Can I search for affordable homes without a huge down payment?",
@@ -62,9 +58,9 @@ const homeFaqs = [
       "Value inventory commonly shows up in North Las Vegas, Centennial Hills, Mountain’s Edge, and select Henderson corridors. Listings change daily—use the live RealScout office listings below the hero on every page.",
   },
   {
-    question: "How do I schedule a tour with Dr. Jan Duffy?",
+    question: "How do I schedule with Dr. Jan Duffy?",
     answer:
-      "Book instantly on Calendly, call (702) 500-1942, or use the schedule section on any page. Office: 8850 W. Sunset, Suite 200, Las Vegas, NV 89148.",
+      "Book a buyer consultation, home showing, or free 15-minute market strategy call on Calendly, or call (702) 500-1942. Office: 8850 W. Sunset, Suite 200, Las Vegas, NV 89148.",
   },
 ];
 
@@ -73,7 +69,7 @@ export default async function Home() {
 
   const pageSchemas = combineSchemas(
     generateWebPageSchema({
-      name: "Search for Affordable Homes in Las Vegas",
+      name: "Search for Affordable Homes in Las Vegas — Luxury Realtor Dr. Jan Duffy",
       description: config.description,
       url: "/",
     }),
@@ -89,171 +85,71 @@ export default async function Home() {
       <SchemaScript schema={pageSchemas} id="home-schema" />
       <Navbar />
       <main>
-        {/* Hero — brand first, one headline, one CTA group, full-bleed image */}
-        <section className="relative overflow-hidden bg-slate-950 text-white">
-          <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: "url('/Image/hero_bg_1.jpg')" }}
-            aria-hidden
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/70 to-slate-950/90" />
-          <div className="relative z-10 container mx-auto flex min-h-[88vh] flex-col items-center justify-center px-4 py-24 text-center md:py-28">
-            <BrandPortrait
-              size="xl"
-              priority
-              className="mb-6 ring-offset-slate-950"
-            />
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-blue-300">
-              Search for Affordable Homes
-            </p>
-            <h1 className="mb-5 max-w-4xl text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">
-              {config.heroHeadline}
-            </h1>
-            <p className="mb-8 max-w-2xl text-lg text-white/85 md:text-xl">
-              {config.heroSubheadline}
-            </p>
+        <LuxuryPageHero
+          size="full"
+          brandEyebrow="Search for Affordable Homes · Dr. Jan Duffy"
+          h1={config.heroHeadline}
+          subhead={config.heroSubheadline}
+          imageKey="heroAffordable"
+          showSearch
+          realscoutAgentId={config.realscoutAgentId}
+          primaryCalendlyUrl={CALENDLY.buyerConsultation}
+          primaryCalendlyText="Book Buyer Consultation"
+        />
 
-            <div className="mb-8 flex w-full max-w-xl justify-center">
-              <div
-                className="w-full"
-                dangerouslySetInnerHTML={{
-                  __html: `<realscout-simple-search agent-encoded-id="${config.realscoutAgentId}"></realscout-simple-search>`,
-                }}
-              />
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <a
-                href="tel:+17025001942"
-                className="inline-flex items-center justify-center rounded-md bg-[#1e4fd6] px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-blue-700"
-              >
-                <Phone className="mr-2 h-5 w-5" />
-                Call (702) 500-1942
-              </a>
-              <a
-                href="#schedule"
-                className="inline-flex items-center justify-center rounded-md border border-white/40 bg-white/10 px-7 py-3.5 text-base font-semibold text-white backdrop-blur transition-colors hover:bg-white/20"
-              >
-                Schedule on Calendly
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* RealScout office listings under hero on every page pattern */}
         <OfficeListingsUnderHero />
 
-        {/* Value Proposition */}
-        <section className="bg-white py-16 md:py-20">
-          <div className="container mx-auto px-4">
-            <div className="mx-auto mb-12 max-w-4xl text-center">
-              <div className="mb-5 flex justify-center">
-                <BrandPortrait size="md" />
-              </div>
-              <h2 className="mb-4 text-3xl font-bold text-slate-900 md:text-4xl">
-                Luxury Representation for Affordable Homes
-              </h2>
-              <p className="text-lg text-slate-600">
-                Top 1% Las Vegas REALTOR® Dr. Jan Duffy helps buyers who want
-                payment comfort without cutting corners on negotiation or due
-                diligence.
-              </p>
-            </div>
-            <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  icon: Shield,
-                  title: "Trusted Agent",
-                  desc: "Integrity-first advice for every offer and inspection",
-                },
-                {
-                  icon: Users,
-                  title: "Referral Network",
-                  desc: "Nationwide referrals for seamless moves into Nevada",
-                },
-                {
-                  icon: TrendingUp,
-                  title: "$127M+ Sold",
-                  desc: "Proven results across every Las Vegas price band",
-                },
-                {
-                  icon: HomeIcon,
-                  title: "Affordable Focus",
-                  desc: "MLS filters tuned to value and payment fit",
-                },
-              ].map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="p-6 text-center">
-                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 p-4">
-                    <Icon className="h-8 w-8 text-blue-600" />
-                  </div>
-                  <h3 className="mb-2 text-lg font-bold">{title}</h3>
-                  <p className="text-sm text-slate-600">{desc}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mx-auto max-w-6xl">
-              <SectionExtras headline="Get a payment-fit home shortlist this week" />
-            </div>
-          </div>
-        </section>
+        <ContentImageSection
+          h2="How Dr. Jan Duffy Finds Affordable Homes"
+          lead="You get luxury-level buyer advocacy aimed at payment-fit inventory—not a discount process. Dr. Jan reverse-engineers list price from the monthly payment you can sustain, then filters live MLS and off-market options."
+          imageKey="houseDetail"
+          imageSide="left"
+          blocks={[
+            {
+              h3: "Payment-first MLS search",
+              body: "HOA, taxes, insurance, and rate stack into the real number. We start there—then hunt homes that close without stretching you.",
+            },
+            {
+              h3: "White-glove negotiation",
+              body: "Offer strategy, inspection leverage, and repair credits get the same rigor as a seven-figure deal.",
+            },
+            {
+              h3: "Showing-ready shortlists",
+              body: "Tour only homes that clear your payment band. Book a showing when the shortlist is ready.",
+            },
+          ]}
+          calendlyHeadline="Map your budget to live listings"
+          calendlyUrl={CALENDLY.buyerConsultation}
+        />
 
-        {/* Market Stats */}
-        <section className="bg-slate-900 py-16 text-white">
-          <div className="container mx-auto px-4">
-            <div className="mb-10 text-center">
-              <div className="mb-5 flex justify-center">
-                <BrandPortrait size="md" className="ring-offset-slate-900" />
-              </div>
-              <h2 className="mb-3 text-3xl font-bold">
-                Las Vegas Affordable Homes Snapshot
-              </h2>
-              <p className="text-slate-400">
-                Current market context — updated regularly
-              </p>
-            </div>
-            <div className="mx-auto grid max-w-4xl grid-cols-2 gap-8 md:grid-cols-4">
-              {[
-                { value: "$450K", label: "Valley Median", sub: "+4.2% YoY" },
-                { value: "28", label: "Avg Days on Market", sub: "" },
-                { value: "4,850", label: "Active Listings", sub: "" },
-                { value: "2.1", label: "Months Inventory", sub: "" },
-              ].map(({ value, label, sub }) => (
-                <div key={label} className="text-center">
-                  <div className="mb-1 text-4xl font-bold text-blue-400">
-                    {value}
-                  </div>
-                  <div className="text-sm text-slate-300">{label}</div>
-                  {sub && (
-                    <div className="mt-1 text-xs text-emerald-400">{sub}</div>
-                  )}
-                </div>
-              ))}
-            </div>
-            <div className="mt-8 text-center">
-              <Link
-                href="/affordable-homes"
-                className="inline-block rounded-md bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700"
-              >
-                Affordable Homes Guide
-              </Link>
-            </div>
-            <div className="mx-auto max-w-4xl">
-              <SectionExtras
-                tone="dark"
-                headline="Want numbers for your ZIP and budget?"
-              />
-            </div>
-          </div>
-        </section>
+        <ContentImageSection
+          h2="Luxury Realtor Service. Affordable Home Focus."
+          lead="Berkshire Hathaway HomeServices Nevada Properties backs Dr. Jan Duffy—Top 1% Las Vegas REALTOR®, license S.0197614.LLC—with the resources buyers expect from a luxury brand and the discipline value buyers need."
+          imageKey="heroLuxuryService"
+          imageSide="right"
+          tone="dark"
+          blocks={[
+            {
+              h3: "$127M+ closed volume",
+              body: "Results across every Las Vegas price band, including payment-focused purchases.",
+            },
+            {
+              h3: "In real estate since 1983",
+              body: "Local pattern recognition for inventory, builders, and offer timing.",
+            },
+            {
+              h3: "One phone. Direct answers.",
+              body: "Call (702) 500-1942 — Dr. Jan answers her own phone.",
+            },
+          ]}
+          calendlyHeadline="Book a free 15-minute market strategy call"
+          calendlyUrl={CALENDLY.marketStrategy}
+        />
 
-        {/* Neighborhood value corridors */}
         <section className="bg-slate-50 py-16 md:py-20">
           <div className="container mx-auto px-4">
             <div className="mx-auto mb-10 max-w-3xl text-center">
-              <div className="mb-5 flex justify-center">
-                <BrandPortrait size="md" />
-              </div>
-              <h2 className="mb-3 text-3xl font-bold text-slate-900 md:text-4xl">
+              <h2 className="mb-3 font-serif text-3xl font-semibold text-slate-900 md:text-4xl">
                 Where Affordable Homes Still Show Up
               </h2>
               <p className="text-lg text-slate-600">
@@ -297,7 +193,7 @@ export default async function Home() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="rounded-xl border border-slate-200 bg-white p-5 transition-shadow hover:shadow-md"
+                  className="border border-slate-200 bg-white p-5 no-underline transition-shadow hover:shadow-md hover:no-underline"
                 >
                   <div className="mb-2 flex items-center gap-2 text-[#1e4fd6]">
                     <MapPin className="h-4 w-4" />
@@ -307,11 +203,27 @@ export default async function Home() {
                 </Link>
               ))}
             </div>
-            <div className="mx-auto max-w-5xl">
-              <SectionExtras headline="Tour the corridor that matches your commute" />
-            </div>
           </div>
         </section>
+
+        <ContentImageSection
+          h2="Tour Affordable Homes with a Clear Next Step"
+          lead="When a listing clears your payment band, schedule a showing. Dr. Jan pulls street-level comps before you walk in so the tour is decision-ready—not a drive-by."
+          imageKey="houseDetail"
+          imageSide="left"
+          blocks={[
+            {
+              h3: "Showing experience",
+              body: "30 minutes at the property with recent sales, condition notes, and offer options.",
+            },
+            {
+              h3: "Buyer consultation",
+              body: "30 minutes to lock budget, corridors, and search alerts before you tour.",
+            },
+          ]}
+          calendlyHeadline="Schedule a home showing"
+          calendlyUrl={CALENDLY.showing}
+        />
 
         <WhyChooseUs />
         <ReviewsSection />
@@ -320,10 +232,14 @@ export default async function Home() {
         <FAQSection
           faqs={homeFaqs}
           title="Affordable Homes FAQ"
-          subtitle="Direct answers for buyers searching Las Vegas value inventory"
+          subtitle="Direct answers for buyers searching Las Vegas value inventory with luxury-level representation"
         />
 
-        <CalendlyBookingSection />
+        <CalendlyBookingSection
+          url={CALENDLY.buyerConsultation}
+          title="Book Your Affordable Homes Buyer Consultation"
+          subtitle="30 minutes with Dr. Jan Duffy — payment-fit search plan, live MLS options, and clear next steps."
+        />
         <CTASection />
       </main>
       <Footer />

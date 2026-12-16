@@ -1,17 +1,27 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
+import { Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { headers } from "next/headers";
 import { getDomainConfig } from "@/lib/domain-config";
 import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
 import SchemaScript from "@/components/SchemaScript";
+import CalendlyBadge from "@/components/calendly/CalendlyBadge";
 import {
   combineSchemas,
   generateRealEstateAgentSchema,
   generateOrganizationSchema,
   generateWebSiteSchema,
 } from "@/lib/schema";
+import { CALENDLY } from "@/lib/calendly";
+
+const displaySerif = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const headerList = headers();
@@ -93,7 +103,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={GeistSans.className}>
+    <html
+      lang="en"
+      className={`${GeistSans.className} ${displaySerif.variable}`}
+    >
       <head>
         <link
           href="https://assets.calendly.com/assets/external/widget.css"
@@ -113,6 +126,12 @@ export default function RootLayout({
       <body>
         <SchemaScript schema={globalSchemas} id="global-entity-schema" />
         {children}
+        {/* Calendly badge widget — market strategy call site-wide */}
+        <CalendlyBadge
+          url={CALENDLY.marketStrategy}
+          text="Free Market Strategy Call"
+          color="#1e4fd6"
+        />
         <Analytics />
 
         {/* RealScout — load once globally (em.realscout.com + www.realscout.com in CSP) */}

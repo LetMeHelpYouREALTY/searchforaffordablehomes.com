@@ -3,6 +3,7 @@
 import BrandPortrait from "@/components/brand/BrandPortrait";
 import CalendlyButton from "@/components/calendly/CalendlyButton";
 import { Button } from "@/components/ui/button";
+import { CALENDLY } from "@/lib/calendly";
 
 type OfficeListingsUnderHeroProps = {
   title?: string;
@@ -46,9 +47,11 @@ export default function OfficeListingsUnderHero({
             </div>
           </div>
           <div className="flex flex-wrap gap-3">
+            <CalendlyButton url={CALENDLY.showing} text="Tour These Homes" />
             <CalendlyButton
-              url="https://calendly.com/drjanduffy/showing"
-              text="Tour These Homes"
+              url={CALENDLY.buyerConsultation}
+              text="Buyer Consultation"
+              className="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-900 no-underline transition-colors hover:bg-slate-50 hover:no-underline"
             />
             <Button asChild variant="outline">
               <a
