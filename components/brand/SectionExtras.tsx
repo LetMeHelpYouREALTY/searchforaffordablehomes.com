@@ -2,6 +2,7 @@
 
 import BrandPortrait from "@/components/brand/BrandPortrait";
 import CalendlyButton from "@/components/calendly/CalendlyButton";
+import { CALENDLY } from "@/lib/calendly";
 
 type SectionExtrasProps = {
   /** Short section-specific schedule prompt */
@@ -9,16 +10,21 @@ type SectionExtrasProps = {
   /** Visual tone for dark sections */
   tone?: "light" | "dark";
   className?: string;
+  /** Override Calendly event URL (defaults to buyer consultation) */
+  url?: string;
+  buttonText?: string;
 };
 
 /**
- * Brand portrait + Calendly CTA for every major page section.
+ * Brand portrait + Calendly popup CTA for every major page section.
  * Keeps scheduling one click away without stacking full embeds.
  */
 export default function SectionExtras({
   headline = "Talk affordable homes with Dr. Jan",
   tone = "light",
   className = "",
+  url = CALENDLY.buyerConsultation,
+  buttonText = "Schedule a Call",
 }: SectionExtrasProps) {
   const isDark = tone === "dark";
 
@@ -46,12 +52,12 @@ export default function SectionExtras({
         </div>
       </div>
       <CalendlyButton
-        url="https://calendly.com/drjanduffy/showing"
-        text="Schedule a Call"
+        url={url}
+        text={buttonText}
         className={
           isDark
-            ? "inline-flex items-center justify-center rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-[#1e4fd6] transition-colors hover:bg-blue-50"
-            : "inline-flex items-center justify-center rounded-md bg-[#1e4fd6] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+            ? "inline-flex items-center justify-center rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-[#1e4fd6] no-underline transition-colors hover:bg-blue-50 hover:no-underline"
+            : "inline-flex items-center justify-center rounded-md bg-[#1e4fd6] px-5 py-2.5 text-sm font-semibold text-white no-underline transition-colors hover:bg-blue-700 hover:no-underline"
         }
       />
     </div>

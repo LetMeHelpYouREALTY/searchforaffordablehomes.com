@@ -3,18 +3,24 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --brand-navy: #0f172a;
+    --brand-blue: #1e4fd6;
+    --brand-gold: #c4a574;
+  }
+
   a,
   button {
     @apply transition;
   }
 
-  a {
-    @apply text-emerald-500 underline hover:bg-emerald-100
-        outline-0 focus:ring-2 focus:ring-offset-1 focus:ring-emerald-500;
+  /* Avoid global link paint fighting CTAs — style in-content links deliberately */
+  main a:not([class]) {
+    @apply text-[#1e4fd6] underline underline-offset-2 outline-0 focus:ring-2 focus:ring-offset-1 focus:ring-[#1e4fd6];
   }
 
   ::selection {
-    @apply bg-emerald-200 text-emerald-950;
+    @apply bg-blue-100 text-slate-950;
   }
 
   label,
@@ -32,6 +38,10 @@
 
   p {
     @apply text-pretty;
+  }
+
+  .font-serif {
+    font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
   }
 }
 

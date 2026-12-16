@@ -4,7 +4,7 @@
 export const siteConfig = {
   name: "Search for Affordable Homes",
   fullName: "Berkshire Hathaway HomeServices Nevada Properties",
-  tagline: "Affordable Homes · Luxury-Level Representation",
+  tagline: "Affordable Homes · Luxury Realtor Service",
   /** Full brand line for titles and OG */
   brandLine:
     "Search for Affordable Homes | Berkshire Hathaway HomeServices Nevada Properties",
@@ -13,7 +13,7 @@ export const siteConfig = {
   /** Prefer www — Vercel redirects apex → www; keep canonicals aligned. */
   url: "https://www.searchforaffordablehomes.com",
   description:
-    "Search for affordable homes in Las Vegas, Henderson, and Summerlin with Dr. Jan Duffy. Luxury-level representation for value-focused buyers.",
+    "Search for affordable homes in Las Vegas, Henderson, and Summerlin with luxury realtor Dr. Jan Duffy — payment-fit MLS search and white-glove negotiation.",
 };
 
 export const agentInfo = {
@@ -120,7 +120,7 @@ export const neighborhoods = [
       "Nevada's second-largest city with master-planned neighborhoods",
     medianPrice: "$485,000",
     highlights: [
-      "Public crime maps",
+      "Master-planned amenities",
       "Nearby public schools",
       "Lake Las Vegas",
       "Green Valley",
