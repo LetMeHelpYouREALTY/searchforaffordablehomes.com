@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
@@ -208,6 +209,8 @@ export default function ContactPage() {
           subtitle="Book an in-person consultation at a BHHS Nevada Properties office near you."
         />
       </main>
+      <RouteSeoDiscovery />
+
       <Footer />
     </>
   );

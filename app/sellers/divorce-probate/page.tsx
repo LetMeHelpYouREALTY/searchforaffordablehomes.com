@@ -1,3 +1,4 @@
+import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import RealScoutListings from "@/components/realscout/RealScoutListings";
@@ -623,6 +624,8 @@ export default function DivorceProbatePage() {
         subtitle="Subdivision comps, pricing strategy, and a plan to protect your equity."
         url={CALENDLY.listingConsultation}
       />
+      <RouteSeoDiscovery />
+
       <Footer />
     </>
   );

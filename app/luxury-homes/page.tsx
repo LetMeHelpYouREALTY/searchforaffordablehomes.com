@@ -11,6 +11,7 @@ import {
   DollarSign,
   ArrowRight,
 } from "lucide-react";
+import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
@@ -473,6 +474,8 @@ export default function LuxuryHomesPage() {
           subtitle="30 minutes with Dr. Jan Duffy — payment-fit search plan first; luxury corridors when your goals require them."
         />
       </main>
+      <RouteSeoDiscovery />
+
       <Footer />
     </>
   );

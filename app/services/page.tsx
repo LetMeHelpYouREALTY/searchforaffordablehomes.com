@@ -10,6 +10,7 @@ import {
   Calculator,
   Phone,
 } from "lucide-react";
+import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
@@ -258,6 +259,8 @@ export default function ServicesPage() {
           subtitle="Luxury realtor service aimed at finding your affordable Las Vegas home."
         />
       </main>
+      <RouteSeoDiscovery />
+
       <Footer />
     </>
   );

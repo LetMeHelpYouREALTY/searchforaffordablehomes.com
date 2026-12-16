@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle, Phone } from "lucide-react";
+import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
@@ -229,6 +230,8 @@ export default function AboutPage() {
           subtitle="30 minutes to map your payment comfort to live Las Vegas affordable homes."
         />
       </main>
+      <RouteSeoDiscovery />
+
       <Footer />
     </>
   );

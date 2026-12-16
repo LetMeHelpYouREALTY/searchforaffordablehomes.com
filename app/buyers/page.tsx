@@ -9,6 +9,7 @@ import {
   CheckCircle,
   DollarSign,
 } from "lucide-react";
+import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
@@ -256,6 +257,8 @@ export default function BuyersPage() {
           subtitle="30 minutes with Dr. Jan Duffy — payment plan, corridors, and MLS next steps."
         />
       </main>
+      <RouteSeoDiscovery />
+
       <Footer />
     </>
   );
