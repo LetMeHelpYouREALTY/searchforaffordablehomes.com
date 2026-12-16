@@ -1,57 +1,43 @@
-import Navbar from "@/components/layouts/Navbar";
-import Footer from "@/components/layouts/Footer";
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Phone,
-  Home,
-  MapPin,
   DollarSign,
-  TrendingUp,
-  Search,
-  Filter,
-  Heart,
-  Building2,
-  Users,
-  Clock,
-  CheckCircle,
-  Star,
   ArrowRight,
+  Search,
+  TrendingUp,
+  MapPin,
+  CheckCircle,
 } from "lucide-react";
-import type { Metadata } from "next";
+import Navbar from "@/components/layouts/Navbar";
+import Footer from "@/components/layouts/Footer";
+import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import ContentImageSection from "@/components/sections/ContentImageSection";
 import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
 import CalendlyBookingSection from "@/components/calendly/CalendlyBookingSection";
-import BrandPortrait from "@/components/brand/BrandPortrait";
-import SectionExtras from "@/components/brand/SectionExtras";
+import SchemaScript from "@/components/SchemaScript";
+import InternalLinkHub from "@/components/seo/InternalLinkHub";
+import AuthorityLinks from "@/components/seo/AuthorityLinks";
 import { CALENDLY } from "@/lib/calendly";
+import { agentInfo, officeInfo } from "@/lib/site-config";
+import {
+  combineSchemas,
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateServiceSchema,
+  generateWebPageSchema,
+} from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Las Vegas Homes for Sale | MLS Property Search",
+  title: "Las Vegas Homes for Sale | Affordable MLS Search",
   description:
-    "Browse all Las Vegas and Henderson homes for sale with live MLS listings. Search by neighborhood, price, and features. Dr. Jan Duffy, REALTOR®. Call (702) 500-1942.",
+    "Browse Las Vegas and Henderson homes for sale with live MLS listings. Payment-fit search with luxury realtor Dr. Jan Duffy. Call (702) 500-1942.",
   keywords: [
     "Las Vegas homes for sale",
+    "affordable homes Las Vegas MLS",
     "Henderson real estate",
     "MLS listings Las Vegas",
-    "Summerlin homes",
     "houses for sale Las Vegas",
-  ],
-};
-
-const listingsSchema = {
-  "@context": "https://schema.org",
-  "@type": "RealEstateListing",
-  name: "Las Vegas MLS Property Listings",
-  description:
-    "Live MLS property listings for Las Vegas, Henderson, and Summerlin homes for sale",
-  provider: {
-    "@type": "RealEstateAgent",
-    name: "Dr. Jan Duffy - Berkshire Hathaway HomeServices Nevada Properties",
-    telephone: "+17025001942",
-  },
-  areaServed: [
-    { "@type": "City", name: "Las Vegas, NV" },
-    { "@type": "City", name: "Henderson, NV" },
-    { "@type": "City", name: "Summerlin, NV" },
   ],
 };
 
@@ -72,34 +58,34 @@ const popularSearches = [
     href: "/neighborhoods/the-ridges",
     count: "85+",
   },
-  { name: "55+ Communities", href: "/55-plus-communities", count: "320+" },
+  { name: "Homes Under $400K", href: "/affordable-homes/under-400k", count: "Live" },
   { name: "New Construction", href: "/new-construction", count: "600+" },
 ];
 
 const priceRanges = [
   {
     range: "Under $400K",
-    description: "Starter homes, condos, townhomes",
+    description: "Condos, townhomes, and entry single-family inventory",
     count: "1,500+",
   },
   {
-    range: "$400K - $600K",
-    description: "Family homes, older neighborhoods",
+    range: "$400K – $600K",
+    description: "Mid-range square footage across value corridors",
     count: "2,100+",
   },
   {
-    range: "$600K - $1M",
-    description: "Premium locations, larger homes",
+    range: "$600K – $1M",
+    description: "Larger homes and amenity-dense communities",
     count: "1,200+",
   },
   {
-    range: "$1M - $2M",
-    description: "Luxury homes, guard-gated communities",
+    range: "$1M – $2M",
+    description: "Luxury homes and guard-gated villages",
     count: "450+",
   },
   {
     range: "$2M+",
-    description: "Ultra-luxury estates, custom builds",
+    description: "Ultra-luxury estates and custom builds",
     count: "180+",
   },
 ];
@@ -107,521 +93,354 @@ const priceRanges = [
 const neighborhoods = [
   {
     name: "Summerlin",
+    slug: "summerlin",
     description:
-      "Master-planned community with Red Rock views, nearby public schools, and 150+ parks",
+      "Master-planned community with Red Rock proximity, 150+ parks, and Downtown Summerlin retail",
     medianPrice: "$625,000",
     daysOnMarket: 22,
   },
   {
     name: "Henderson",
+    slug: "henderson",
     description:
-      "Nevada's second-largest city with master-planned communities and public crime data",
+      "Master-planned villages, Lake Las Vegas, and Green Valley amenity corridors",
     medianPrice: "$485,000",
     daysOnMarket: 24,
   },
   {
     name: "Green Valley",
+    slug: "green-valley",
     description:
-      "Established Henderson community with mature landscaping and golf courses",
+      "Established Henderson corridor with mature landscaping and golf courses",
     medianPrice: "$520,000",
     daysOnMarket: 26,
   },
   {
     name: "Southern Highlands",
+    slug: "southern-highlands",
     description:
-      "Guard-gated luxury community with championship golf and mountain views",
+      "Guard-gated villages with championship golf and mountain views",
     medianPrice: "$750,000",
     daysOnMarket: 32,
   },
   {
     name: "North Las Vegas",
-    description: "Affordable new construction and growing infrastructure",
+    slug: "north-las-vegas",
+    description:
+      "Entry-price and new-construction inventory with growing retail corridors",
     medianPrice: "$385,000",
     daysOnMarket: 18,
   },
   {
     name: "Skye Canyon",
+    slug: "skye-canyon",
     description:
-      "Newer master-planned community with modern amenities and mountain access",
+      "Northwest master-planned community with modern floor plans and mountain access",
     medianPrice: "$550,000",
     daysOnMarket: 20,
   },
 ];
 
+const faqs = [
+  {
+    question: "How do I search for affordable homes on this listings page?",
+    answer:
+      "Start with the live office listings under the hero, then book a buyer consultation so Dr. Jan Duffy tunes RealScout filters to your monthly payment—including HOA, taxes, and insurance.",
+  },
+  {
+    question: "How competitive is the Las Vegas housing market in 2026?",
+    answer:
+      "Inventory often runs near a slight seller’s market. Well-priced homes in Summerlin and Henderson can draw multiple offers. Pre-approval and an experienced buyer’s agent improve your odds.",
+  },
+  {
+    question: "How much do I need for a down payment in Las Vegas?",
+    answer:
+      "FHA loans often require 3.5% down; conventional programs may allow 3–20%; VA loans may allow 0% for eligible buyers. Dr. Jan connects you with lenders who specialize in those programs.",
+  },
+  {
+    question: "Are Las Vegas HOA fees expensive?",
+    answer:
+      "HOA dues range from roughly $25/month for basic maintenance to $400+/month for amenity-heavy guard-gated communities. Most standard neighborhoods fall between $50–$150/month. Dr. Jan reviews HOA documents before you offer.",
+  },
+];
+
+const pageSchemas = combineSchemas(
+  generateWebPageSchema({
+    name: "Las Vegas Homes for Sale — Affordable MLS Search",
+    description:
+      "Live MLS property listings for Las Vegas, Henderson, and Summerlin with luxury realtor Dr. Jan Duffy.",
+    url: "/listings",
+  }),
+  generateBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Listings", url: "/listings" },
+  ]),
+  generateServiceSchema({
+    name: "Las Vegas MLS Property Search",
+    description:
+      "Live MLS property listings for Las Vegas, Henderson, and Summerlin homes for sale with payment-fit buyer representation.",
+    url: "/listings",
+  }),
+  generateFAQSchema(faqs),
+);
+
 export default function ListingsPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(listingsSchema) }}
-      />
+      <SchemaScript schema={pageSchemas} id="listings-schema" />
       <Navbar />
-      <main className="pt-24 pb-16">
-        <div className="container mx-auto px-4">
-          {/* Hero Section */}
-          <div className="max-w-4xl mx-auto text-center mb-12">
-            <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-              Top 1% Las Vegas REALTOR®
-            </div>
-            <div className="mb-6 flex justify-center">
-              <BrandPortrait size="lg" priority />
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6">
-              Las Vegas Homes for Sale
-            </h1>
-            <p className="text-xl text-slate-600 mb-8">
-              Search thousands of Las Vegas, Henderson, and Summerlin properties
-              with live MLS listings updated every 15 minutes. Find your dream
-              home with expert guidance from Dr. Jan Duffy.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4 text-sm text-slate-500">
-              <span className="flex items-center">
-                <CheckCircle className="h-4 w-4 text-green-500 mr-1" /> Live MLS
-                Data
-              </span>
-              <span className="flex items-center">
-                <CheckCircle className="h-4 w-4 text-green-500 mr-1" /> Updated
-                Every 15 Min
-              </span>
-              <span className="flex items-center">
-                <CheckCircle className="h-4 w-4 text-green-500 mr-1" /> 5,000+
-                Active Listings
-              </span>
-            </div>
+      <main>
+        <LuxuryPageHero
+          brandEyebrow="Search for Affordable Homes · Listings"
+          h1="Las Vegas Homes for Sale—Payment-Fit MLS Search"
+          subhead="Live MLS inventory across Las Vegas, Henderson, and Summerlin. Luxury realtor Dr. Jan Duffy filters for the monthly payment you can sustain—then books the showing."
+          imageKey="heroAffordable"
+          showSearch
+          primaryCalendlyUrl={CALENDLY.showing}
+          primaryCalendlyText="Schedule a Showing"
+        />
 
-            <OfficeListingsUnderHero />
-          </div>
+        <OfficeListingsUnderHero
+          title="Live Office Listings"
+          subtitle="Updated MLS inventory — book a showing when a home clears your payment band."
+        />
 
-          {/* RealScout Widget - Live MLS Listings */}
-          <section className="mb-16">
-            <div className="max-w-7xl mx-auto">
-              <div
-                dangerouslySetInnerHTML={{
-                  __html: `<realscout-office-listings 
-                    agent-encoded-id="QWdlbnQtMjI1MDUw" 
-                    sort-order="NEWEST" 
-                    listing-status="For Sale" 
-                    property-types=",SFR,MF,TC"
-                  ></realscout-office-listings>`,
-                }}
-              />
+        <ContentImageSection
+          h2="How to Use These Listings"
+          lead="Sticker price is only the start. Dr. Jan Duffy reverse-engineers list price from your monthly payment, then shortlists homes you can actually close—across affordable corridors and luxury addresses."
+          imageKey="mission"
+          blocks={[
+            {
+              h3: "Payment-first filters",
+              body: "HOA, taxes, insurance, and rate stack into the real number before you tour.",
+            },
+            {
+              h3: "Corridor matching",
+              body: "Square footage, park access, golf, and commute times—not vague labels.",
+            },
+            {
+              h3: "Showing-ready shortlists",
+              body: "Tour only homes that clear your band with comps in hand.",
+            },
+          ]}
+          calendlyHeadline="Book a buyer consultation first"
+          calendlyUrl={CALENDLY.buyerConsultation}
+        />
+
+        <section className="bg-slate-50 py-16">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto mb-10 max-w-3xl text-center">
+              <h2 className="mb-3 font-serif text-3xl font-semibold text-slate-900">
+                Popular Property Searches
+              </h2>
+              <p className="text-lg text-slate-600">
+                Jump to neighborhood guides or payment-focused affordable-home
+                paths, then return to live MLS under every hero.
+              </p>
             </div>
-          </section>
-
-          {/* Popular Searches Section */}
-          <section className="mb-16 max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-              Popular Property Searches in Las Vegas
-            </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              Las Vegas offers diverse neighborhoods for every lifestyle and
-              budget. Whether you're seeking luxury estates in guard-gated
-              communities, family homes near nearby public schools, or
-              affordable new construction, our comprehensive search tools help
-              you find exactly what you're looking for. Browse the most popular
-              searches below or use the advanced filters to customize your home
-              search experience.
-            </p>
-            <div className="grid md:grid-cols-3 gap-4">
+            <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
               {popularSearches.map((search) => (
                 <Link
                   key={search.name}
                   href={search.href}
-                  className="bg-white border border-slate-200 rounded-lg p-4 hover:shadow-lg hover:border-blue-300 transition-all group flex justify-between items-center"
+                  className="flex items-center justify-between border border-slate-200 bg-white p-4 no-underline transition-shadow hover:shadow-md hover:no-underline"
                 >
                   <div>
-                    <h3 className="font-bold text-slate-900 group-hover:text-blue-600">
+                    <h3 className="font-semibold text-slate-900">
                       {search.name}
                     </h3>
                     <span className="text-sm text-slate-500">
                       {search.count} listings
                     </span>
                   </div>
-                  <ArrowRight className="h-5 w-5 text-slate-400 group-hover:text-blue-600" />
+                  <ArrowRight className="h-5 w-5 text-slate-400" />
                 </Link>
               ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Price Range Guide */}
-          <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              Las Vegas Home Price Guide
-            </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              The Las Vegas real estate market offers exceptional value compared
-              to California and other western states. With no state income tax
-              and housing prices 40-60% lower than coastal cities, your dollar
-              stretches further in Southern Nevada. Here's what you can expect
-              at different price points in the current January 2026 market.
-            </p>
-            <div className="space-y-4">
-              {priceRanges.map((price, index) => (
-                <div
-                  key={price.range}
-                  className="bg-white rounded-lg p-4 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between"
-                >
-                  <div className="flex items-center mb-2 md:mb-0">
-                    <DollarSign className="h-5 w-5 text-green-600 mr-3" />
-                    <div>
-                      <h3 className="font-bold text-slate-900">
-                        {price.range}
-                      </h3>
-                      <p className="text-sm text-slate-600">
-                        {price.description}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="text-blue-600 font-semibold">
-                    {price.count} homes
-                  </span>
+        <ContentImageSection
+          h2="Las Vegas Home Price Bands"
+          lead="Southern Nevada still offers more square footage per dollar than many coastal metros. Use these bands as a starting map—then lock your real monthly target with a lender and Dr. Jan."
+          imageKey="houseDetail"
+          imageSide="right"
+          tone="dark"
+          calendlyHeadline="Free 15-minute market strategy call"
+          calendlyUrl={CALENDLY.marketStrategy}
+        >
+          <ul className="mb-4 space-y-3">
+            {priceRanges.map((price) => (
+              <li
+                key={price.range}
+                className="flex items-start gap-3 border border-white/10 bg-white/5 p-3"
+              >
+                <DollarSign className="mt-0.5 h-5 w-5 shrink-0 text-amber-200/90" />
+                <div>
+                  <h3 className="font-semibold text-white">{price.range}</h3>
+                  <p className="text-sm text-white/75">
+                    {price.description} · {price.count} homes
+                  </p>
                 </div>
-              ))}
-            </div>
-          </section>
+              </li>
+            ))}
+          </ul>
+        </ContentImageSection>
 
-          {/* Neighborhood Overview */}
-          <section className="mb-16 max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              Las Vegas Neighborhoods & Communities
-            </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              Each Las Vegas neighborhood offers a unique lifestyle, from the
-              resort-style living of Summerlin to the communities of Henderson.
-              Understanding these differences is crucial to finding a home that
-              fits your needs. As a local REALTOR® in real estate since 1983,
-              Dr. Jan Duffy provides expert guidance on which neighborhoods
-              match your priorities—whether that's schools, commute times,
-              amenities, or investment potential.
-            </p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <section className="bg-white py-16">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto mb-10 max-w-3xl text-center">
+              <h2 className="mb-3 font-serif text-3xl font-semibold text-slate-900">
+                Neighborhoods with Active Inventory
+              </h2>
+              <p className="text-lg text-slate-600">
+                Median price and days-on-market context for major corridors—pair
+                with live listings above before you tour.
+              </p>
+            </div>
+            <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2 lg:grid-cols-3">
               {neighborhoods.map((neighborhood) => (
-                <div
+                <Link
                   key={neighborhood.name}
-                  className="bg-white border border-slate-200 rounded-lg p-6 hover:shadow-lg transition-shadow"
+                  href={`/neighborhoods/${neighborhood.slug}`}
+                  className="border border-slate-200 bg-white p-6 no-underline transition-shadow hover:shadow-md hover:no-underline"
                 >
-                  <h3 className="font-bold text-lg text-slate-900 mb-2">
+                  <h3 className="mb-2 text-lg font-semibold text-slate-900">
                     {neighborhood.name}
                   </h3>
-                  <p className="text-slate-600 text-sm mb-4">
+                  <p className="mb-4 text-sm text-slate-600">
                     {neighborhood.description}
                   </p>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-slate-500">
+                  <div className="flex justify-between text-sm text-slate-500">
+                    <span>
                       Median:{" "}
                       <strong className="text-slate-900">
                         {neighborhood.medianPrice}
                       </strong>
                     </span>
-                    <span className="text-slate-500">
+                    <span>
                       DOM:{" "}
                       <strong className="text-slate-900">
                         {neighborhood.daysOnMarket} days
                       </strong>
                     </span>
                   </div>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-8 text-center">
+              <Link
+                href="/neighborhoods"
+                className="inline-flex items-center font-semibold text-[#1e4fd6] no-underline hover:underline"
+              >
+                Explore All Neighborhoods{" "}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <ContentImageSection
+          h2="Why Work With a Buyer’s Agent on These Listings"
+          lead="Builders and listing agents work for someone else. Your agent works for your payment comfort, contingencies, and long-term equity—whether the home is $350K or $3M."
+          imageKey="services"
+          blocks={[
+            {
+              h3: "Off-market access",
+              body: "See quiet opportunities through a nationwide referral network.",
+            },
+            {
+              h3: "Expert negotiation",
+              body: "$127M+ closed volume means proven leverage on price and credits.",
+            },
+            {
+              h3: "Local corridor knowledge",
+              body: "Insider context on amenities, commute patterns, and upcoming inventory.",
+            },
+          ]}
+          calendlyHeadline="Schedule a home showing"
+          calendlyUrl={CALENDLY.showing}
+        />
+
+        <section className="bg-slate-50 py-16">
+          <div className="container mx-auto max-w-5xl px-4">
+            <h2 className="mb-8 text-center font-serif text-3xl font-semibold text-slate-900">
+              From Search to Keys
+            </h2>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  icon: Search,
+                  h3: "Pre-approve & set payment",
+                  body: "Know the monthly number before list prices distract you.",
+                },
+                {
+                  icon: MapPin,
+                  h3: "Filter corridors",
+                  body: "Match square footage and commute to live MLS options.",
+                },
+                {
+                  icon: TrendingUp,
+                  h3: "Tour with comps",
+                  body: "Showings include recent sales so you decide with data.",
+                },
+                {
+                  icon: CheckCircle,
+                  h3: "Offer & close",
+                  body: "Negotiation and due diligence protect your equity.",
+                },
+              ].map(({ icon: Icon, h3, body }) => (
+                <div key={h3} className="border border-slate-200 bg-white p-5">
+                  <Icon className="mb-3 h-6 w-6 text-[#1e4fd6]" />
+                  <h3 className="mb-2 font-semibold text-slate-900">{h3}</h3>
+                  <p className="text-sm text-slate-600">{body}</p>
                 </div>
               ))}
             </div>
-            <div className="text-center mt-8">
-              <Link
-                href="/neighborhoods"
-                className="inline-flex items-center text-blue-600 hover:text-blue-700 font-semibold"
-              >
-                Explore All Neighborhoods{" "}
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Link>
-            </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Why Use an Agent Section */}
-          <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6 text-center">
-              Why Work With a Buyer's Agent
-            </h2>
-            <p className="text-slate-300 text-center max-w-3xl mx-auto mb-8">
-              In today's competitive Las Vegas market, having expert
-              representation can mean the difference between winning your dream
-              home and losing out. Dr. Jan Duffy brings deep local market
-              knowledge from a career in real estate since 1983.
-            </p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="text-center">
-                <div className="bg-blue-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <Search className="h-6 w-6" />
-                </div>
-                <h3 className="font-bold mb-2">Off-Market Access</h3>
-                <p className="text-slate-400 text-sm">
-                  See listings before they hit the MLS through a nationwide
-                  referral network
-                </p>
-              </div>
-              <div className="text-center">
-                <div className="bg-blue-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <TrendingUp className="h-6 w-6" />
-                </div>
-                <h3 className="font-bold mb-2">Expert Negotiation</h3>
-                <p className="text-slate-400 text-sm">
-                  $127M+ in closed transactions means proven negotiation skills
-                  on your behalf
-                </p>
-              </div>
-              <div className="text-center">
-                <div className="bg-blue-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <MapPin className="h-6 w-6" />
-                </div>
-                <h3 className="font-bold mb-2">Local Expertise</h3>
-                <p className="text-slate-400 text-sm">
-                  Insider knowledge of neighborhoods, schools, and upcoming
-                  developments
-                </p>
-              </div>
-              <div className="text-center">
-                <div className="bg-blue-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <CheckCircle className="h-6 w-6" />
-                </div>
-                <h3 className="font-bold mb-2">Free for Buyers</h3>
-                <p className="text-slate-400 text-sm">
-                  The seller pays the commission—you get full representation at
-                  no cost
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Market Stats */}
-          <section className="mb-16 max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              Las Vegas Real Estate Market Statistics
-            </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              The Las Vegas housing market remains strong heading into 2026,
-              with steady appreciation and healthy inventory levels.
-              Understanding current market conditions helps buyers make informed
-              decisions about timing, pricing, and negotiation strategies.
-              Here's a snapshot of the current market as of January 2026.
-            </p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="bg-blue-50 rounded-lg p-6 text-center">
-                <div className="text-3xl font-bold text-blue-600 mb-1">
-                  $450K
-                </div>
-                <div className="text-sm text-slate-600">Median Home Price</div>
-              </div>
-              <div className="bg-blue-50 rounded-lg p-6 text-center">
-                <div className="text-3xl font-bold text-blue-600 mb-1">28</div>
-                <div className="text-sm text-slate-600">Avg Days on Market</div>
-              </div>
-              <div className="bg-blue-50 rounded-lg p-6 text-center">
-                <div className="text-3xl font-bold text-blue-600 mb-1">
-                  4,850
-                </div>
-                <div className="text-sm text-slate-600">Active Listings</div>
-              </div>
-              <div className="bg-blue-50 rounded-lg p-6 text-center">
-                <div className="text-3xl font-bold text-blue-600 mb-1">
-                  +4.2%
-                </div>
-                <div className="text-sm text-slate-600">Year-Over-Year</div>
-              </div>
-            </div>
-          </section>
-
-          {/* Home Buying Process */}
-          <section className="mb-16 max-w-5xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              The Home Buying Process in Las Vegas
-            </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              Buying a home is one of the most significant financial decisions
-              you'll make. Understanding the process helps reduce stress and
-              ensures you're prepared at each step. Here's what to expect when
-              purchasing a home in Las Vegas with Dr. Jan Duffy.
-            </p>
-            <div className="space-y-6">
-              <div className="flex items-start">
-                <div className="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">
-                  1
-                </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 mb-1">
-                    Get Pre-Approved for Financing
-                  </h3>
-                  <p className="text-slate-600 text-sm">
-                    A pre-approval letter shows sellers you're serious and gives
-                    you a clear budget. Dr. Jan can connect you with trusted
-                    local lenders offering competitive rates. This typically
-                    takes 1-3 days with proper documentation.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start">
-                <div className="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">
-                  2
-                </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 mb-1">
-                    Define Your Priorities & Search
-                  </h3>
-                  <p className="text-slate-600 text-sm">
-                    Location, size, features, and budget all factor into your
-                    search. Dr. Jan helps you identify which Las Vegas
-                    neighborhoods match your lifestyle while setting up
-                    automated MLS alerts so you never miss a new listing.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start">
-                <div className="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">
-                  3
-                </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 mb-1">
-                    Tour Properties & Make an Offer
-                  </h3>
-                  <p className="text-slate-600 text-sm">
-                    Visit homes that meet your criteria, either in person or
-                    virtually. When you find "the one," Dr. Jan helps you craft
-                    a competitive offer with the right price, contingencies, and
-                    terms to win in today's market.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start">
-                <div className="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">
-                  4
-                </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 mb-1">
-                    Due Diligence & Inspections
-                  </h3>
-                  <p className="text-slate-600 text-sm">
-                    Once under contract, you'll have time for home inspections,
-                    appraisals, and final financing approval. Dr. Jan
-                    coordinates with all parties and helps you negotiate repairs
-                    or credits if issues arise.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start">
-                <div className="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">
-                  5
-                </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 mb-1">
-                    Close & Get Your Keys
-                  </h3>
-                  <p className="text-slate-600 text-sm">
-                    The closing process typically takes 30-45 days from offer
-                    acceptance. You'll sign final documents, transfer funds, and
-                    receive the keys to your new Las Vegas home. Dr. Jan remains
-                    available for any questions even after closing.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* FAQ Section */}
-          <section className="mb-16 max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-              Frequently Asked Questions About Las Vegas Real Estate
+        <section className="bg-white py-16">
+          <div className="container mx-auto max-w-4xl px-4">
+            <h2 className="mb-6 font-serif text-3xl font-semibold text-slate-900">
+              Listings FAQ
             </h2>
             <div className="space-y-4">
-              <div className="bg-slate-50 rounded-lg p-6">
-                <h3 className="font-bold text-slate-900 mb-2">
-                  How competitive is the Las Vegas housing market in 2026?
-                </h3>
-                <p className="text-slate-600">
-                  The Las Vegas market is moderately competitive with 2.1 months
-                  of inventory—a slight seller's market. Well-priced homes in
-                  desirable areas like Summerlin and Henderson often receive
-                  multiple offers within the first week. Having a pre-approval
-                  and experienced agent gives you a significant advantage.
-                </p>
-              </div>
-              <div className="bg-slate-50 rounded-lg p-6">
-                <h3 className="font-bold text-slate-900 mb-2">
-                  What's the best time of year to buy a home in Las Vegas?
-                </h3>
-                <p className="text-slate-600">
-                  Las Vegas has a year-round real estate market, but inventory
-                  typically peaks in spring (March-May) while competition is
-                  lowest in winter (November-January). The best time depends on
-                  your priorities: more selection in spring, potentially better
-                  deals in winter.
-                </p>
-              </div>
-              <div className="bg-slate-50 rounded-lg p-6">
-                <h3 className="font-bold text-slate-900 mb-2">
-                  How much do I need for a down payment in Las Vegas?
-                </h3>
-                <p className="text-slate-600">
-                  Down payment requirements vary by loan type: FHA loans require
-                  3.5%, conventional loans typically 3-20%, VA loans 0% for
-                  eligible veterans. Nevada also offers down payment assistance
-                  programs for first-time buyers. Dr. Jan can connect you with
-                  lenders who specialize in various loan programs.
-                </p>
-              </div>
-              <div className="bg-slate-50 rounded-lg p-6">
-                <h3 className="font-bold text-slate-900 mb-2">
-                  Are Las Vegas HOA fees expensive?
-                </h3>
-                <p className="text-slate-600">
-                  HOA fees in Las Vegas range from $25/month for basic community
-                  maintenance to $400+/month for guard-gated luxury communities
-                  with extensive amenities. Most standard neighborhoods fall
-                  between $50-$150/month. Dr. Jan always reviews HOA documents
-                  to ensure you understand what's included and any special
-                  assessments.
-                </p>
-              </div>
+              {faqs.map((faq) => (
+                <div key={faq.question} className="border border-slate-200 p-5">
+                  <h3 className="mb-2 font-semibold text-slate-900">
+                    {faq.question}
+                  </h3>
+                  <p className="text-slate-600">{faq.answer}</p>
+                </div>
+              ))}
             </div>
-          </section>
-
-          {/* CTA */}
-          <section className="text-center bg-blue-600 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Ready to Find Your Las Vegas Home?
-            </h2>
-            <p className="text-xl text-blue-100 mb-8">
-              Contact Dr. Jan Duffy for personalized guidance, off-market
-              listings, and expert representation from a Top 1% Las Vegas
-              REALTOR®. Free buyer consultations available—the seller pays the
-              commission.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="mt-10 bg-[#1e4fd6] p-8 text-center text-white">
+              <h2 className="mb-3 font-serif text-2xl font-semibold">
+                Ready to Tour?
+              </h2>
+              <p className="mb-4 text-blue-100">
+                {agentInfo.name} · {officeInfo.address.full}
+              </p>
               <a
-                href="tel:+17025001942"
-                className="inline-flex items-center justify-center bg-white text-blue-600 px-8 py-4 rounded-md font-bold text-lg hover:bg-blue-50 transition-colors"
+                href={agentInfo.phoneTel}
+                className="inline-flex items-center rounded-md bg-white px-6 py-3 font-semibold text-[#1e4fd6] no-underline hover:no-underline"
               >
-                <Phone className="h-5 w-5 mr-2" />
-                Call (702) 500-1942
+                <Phone className="mr-2 h-5 w-5" />
+                {agentInfo.phone}
               </a>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center bg-blue-500 text-white px-8 py-4 rounded-md font-bold text-lg hover:bg-blue-400 transition-colors"
-              >
-                Schedule Consultation
-              </Link>
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
 
-        {/* Last Updated */}
-        <div className="text-center text-sm text-slate-500 mt-8">
-          Last Updated: January 2026
-        </div>
+        <InternalLinkHub />
+        <AuthorityLinks />
+        <CalendlyBookingSection
+          url={CALENDLY.showing}
+          title="Schedule Your Home Showing"
+          subtitle="Tour affordable homes with Dr. Jan — comps pulled before you walk in."
+        />
       </main>
-      <div className="container mx-auto px-4">
-        <SectionExtras headline="Tour homes with Dr. Jan" url={CALENDLY.showing} />
-      </div>
-      <CalendlyBookingSection
-        title="Schedule Your Home Showing"
-        subtitle="Tour affordable homes with Dr. Jan — comps pulled before you walk in."
-        url={CALENDLY.showing}
-      />
       <Footer />
     </>
   );

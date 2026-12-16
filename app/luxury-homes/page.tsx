@@ -1,93 +1,84 @@
-import Navbar from "@/components/layouts/Navbar";
-import Footer from "@/components/layouts/Footer";
-import RealScoutListings from "@/components/realscout/RealScoutListings";
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Phone,
-  Star,
   Shield,
   Globe,
   Eye,
+  Star,
   CheckCircle,
   Home,
-  MapPin,
   DollarSign,
-  Award,
   ArrowRight,
-  Camera,
-  Users,
 } from "lucide-react";
-import type { Metadata } from "next";
+import Navbar from "@/components/layouts/Navbar";
+import Footer from "@/components/layouts/Footer";
+import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import ContentImageSection from "@/components/sections/ContentImageSection";
+import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
 import CalendlyBookingSection from "@/components/calendly/CalendlyBookingSection";
-import BrandPortrait from "@/components/brand/BrandPortrait";
-import SectionExtras from "@/components/brand/SectionExtras";
+import SchemaScript from "@/components/SchemaScript";
+import InternalLinkHub from "@/components/seo/InternalLinkHub";
+import AuthorityLinks from "@/components/seo/AuthorityLinks";
 import { CALENDLY } from "@/lib/calendly";
+import { agentInfo, officeInfo } from "@/lib/site-config";
+import {
+  combineSchemas,
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateServiceSchema,
+  generateWebPageSchema,
+} from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Las Vegas Luxury Homes for Sale",
+  title: "Las Vegas Luxury Homes | Dual Expertise Realtor",
   description:
-    "Discover Las Vegas luxury real estate with Dr. Jan Duffy. The Ridges, MacDonald Highlands, Summerlin, Southern Highlands. $1M+ homes. Call (702) 500-1942.",
+    "Luxury homes and affordable-home search with Dr. Jan Duffy. The Ridges, Southern Highlands, Summerlin—plus payment-fit MLS. Call (702) 500-1942.",
   keywords: [
     "Las Vegas luxury homes",
     "The Ridges Las Vegas",
     "Summerlin luxury real estate",
-    "Southern Highlands homes",
-    "million dollar homes Las Vegas",
-    "MacDonald Highlands Henderson",
-    "luxury real estate agent Las Vegas",
+    "luxury realtor affordable homes",
+    "Dr Jan Duffy luxury",
   ],
-};
-
-const luxurySchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Las Vegas Luxury Home Services",
-  provider: {
-    "@type": "RealEstateAgent",
-    name: "Dr. Jan Duffy - Berkshire Hathaway HomeServices Nevada Properties",
-    telephone: "+17025001942",
-  },
-  areaServed: "Las Vegas, Henderson, Summerlin luxury communities",
-  serviceType: "Luxury Real Estate",
-  priceRange: "$1,000,000+",
 };
 
 const luxuryNeighborhoods = [
   {
     name: "The Ridges",
     location: "Summerlin",
-    priceRange: "$2M - $15M+",
+    priceRange: "$2M – $15M+",
     description:
-      "Ultra-exclusive guard-gated community with custom estates, celebrity residents, and Bear's Best Golf Club. One of the most prestigious addresses in Las Vegas with stunning Red Rock views.",
+      "Guard-gated custom estates with Bear’s Best Golf Club and Red Rock or Strip view corridors.",
     features: [
       "Guard-gated",
       "Custom estates",
-      "Celebrity homes",
-      "Golf course",
+      "Bear's Best Golf",
+      "View lots",
     ],
   },
   {
     name: "MacDonald Highlands",
     location: "Henderson",
-    priceRange: "$1.5M - $10M+",
+    priceRange: "$1.5M – $10M+",
     description:
-      "Prestigious hillside community with Dragon Ridge Country Club and panoramic Strip views. Features modern contemporary architecture and exclusive amenities.",
+      "Hillside community with Dragon Ridge Country Club and panoramic Strip views.",
     features: [
-      "Hillside location",
+      "Hillside lots",
       "Strip views",
       "Country club",
-      "Private lots",
+      "Private sites",
     ],
   },
   {
     name: "Southern Highlands",
     location: "Las Vegas",
-    priceRange: "$800K - $5M+",
+    priceRange: "$800K – $5M+",
     description:
-      "Guard-gated luxury community featuring championship golf, stunning mountain views, and resort-style living. Multiple neighborhoods within the community.",
+      "Guard-gated villages with championship golf, mountain views, and resort amenities.",
     features: [
       "Guard-gated",
-      "Golf community",
+      "Championship golf",
       "Mountain views",
       "Multiple villages",
     ],
@@ -95,22 +86,22 @@ const luxuryNeighborhoods = [
   {
     name: "The Summit Club",
     location: "Summerlin",
-    priceRange: "$3M - $20M+",
+    priceRange: "$3M – $20M+",
     description:
-      "Ultra-private Tom Fazio golf community with only 250 homesites. Las Vegas's most exclusive address with membership by invitation only.",
+      "Private Tom Fazio golf community with limited homesites and invitation-oriented membership.",
     features: [
       "Private golf",
-      "250 homesites",
-      "Invitation only",
+      "Limited homesites",
       "Tom Fazio design",
+      "Exclusive access",
     ],
   },
   {
     name: "Ascaya",
     location: "Henderson",
-    priceRange: "$2M - $12M+",
+    priceRange: "$2M – $12M+",
     description:
-      "Modern architectural community with panoramic views and contemporary custom homes. Known for innovative design and dramatic hillside settings.",
+      "Contemporary custom architecture on dramatic hillside lots with panoramic views.",
     features: [
       "Modern architecture",
       "Panoramic views",
@@ -121,9 +112,9 @@ const luxuryNeighborhoods = [
   {
     name: "Lake Las Vegas",
     location: "Henderson",
-    priceRange: "$800K - $8M+",
+    priceRange: "$800K – $8M+",
     description:
-      "Resort-style living on a 320-acre private lake with Mediterranean-inspired architecture. Golf, water sports, and a European village atmosphere.",
+      "Resort-style living on a private lake with golf, water recreation, and Mediterranean-inspired architecture.",
     features: [
       "Lakefront living",
       "Resort amenities",
@@ -138,210 +129,223 @@ const luxuryServices = [
   "Professional architectural photography",
   "Drone and aerial video production",
   "Global syndication to luxury platforms",
-  "Targeted marketing to high-net-worth buyers",
-  "Confidential transactions available",
+  "Targeted marketing to qualified buyers",
+  "Confidential transaction options",
   "International buyer connections",
   "Concierge closing coordination",
   "Staging consultations with luxury specialists",
   "Market analysis for pricing strategy",
 ];
 
+const faqs = [
+  {
+    question: "What defines a luxury home in Las Vegas?",
+    answer:
+      "Homes at roughly $1M and above are generally considered luxury; ultra-luxury often starts near $3M. Typical features include custom architecture, premium locations, high-end finishes, and amenities such as private pools, home theaters, and wine cellars.",
+  },
+  {
+    question: "Why does a luxury realtor also focus on affordable homes?",
+    answer:
+      "Dr. Jan Duffy applies the same white-glove process across price bands. Search for Affordable Homes is the primary CTA for payment-fit buyers; luxury expertise covers The Ridges, Southern Highlands, and similar corridors when goals move up-market—or when sellers need both audiences.",
+  },
+  {
+    question: "How long do luxury homes take to sell in Las Vegas?",
+    answer:
+      "Luxury inventory often averages longer than the overall market—commonly around 45 days—though correctly priced exceptional properties can move faster. Pricing and marketing strategy matter at this level.",
+  },
+  {
+    question: "Can I sell my luxury home privately without a public listing?",
+    answer:
+      "Yes. Dr. Jan offers confidential, off-market sales through her professional network when discretion is the priority.",
+  },
+  {
+    question: "Do you work with international buyers?",
+    answer:
+      "Yes. A global referral network includes agents in major international markets. Dr. Jan has experience coordinating with buyers interested in Las Vegas luxury properties.",
+  },
+  {
+    question: "How do I start if I’m not sure luxury is my price band?",
+    answer:
+      "Book an affordable-homes buyer consultation. Dr. Jan locks your payment comfort first, then expands the search only if your financing and goals support higher corridors. Call (702) 500-1942.",
+  },
+];
+
+const pageSchemas = combineSchemas(
+  generateWebPageSchema({
+    name: "Las Vegas Luxury Homes — Dual Expertise with Affordable Search",
+    description:
+      "Luxury real estate and affordable-home search with Dr. Jan Duffy across Las Vegas, Henderson, and Summerlin.",
+    url: "/luxury-homes",
+  }),
+  generateBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Luxury Homes", url: "/luxury-homes" },
+  ]),
+  generateServiceSchema({
+    name: "Las Vegas Luxury Home Services",
+    description:
+      "Luxury buyer and seller representation with dual expertise in affordable-home payment-fit search.",
+    url: "/luxury-homes",
+    areaServed: [
+      "Las Vegas, NV",
+      "Henderson, NV",
+      "Summerlin, NV",
+    ],
+  }),
+  generateFAQSchema(faqs),
+);
+
 export default function LuxuryHomesPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(luxurySchema) }}
-      />
+      <SchemaScript schema={pageSchemas} id="luxury-homes-schema" />
       <Navbar />
-      <main className="pt-24 pb-16">
-        <div className="container mx-auto px-4">
-          {/* Hero */}
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-              Top 1% Las Vegas REALTOR®
-            </div>
-            <div className="mb-6 flex justify-center">
-              <BrandPortrait size="lg" priority />
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6">
-              Las Vegas Luxury Real Estate
-            </h1>
-            <p className="text-xl text-slate-600 mb-8">
-              Dr. Jan Duffy represents the gold standard in luxury real estate.
-              When you're buying or selling a $1M+ home, trust matters more than
-              ever. Our global network, discretion, and expertise ensure your
-              luxury transaction receives the exceptional service it deserves.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4 text-sm text-slate-500">
-              <span className="flex items-center">
-                <CheckCircle className="h-4 w-4 text-green-500 mr-1" /> White
-                Glove Service
-              </span>
-              <span className="flex items-center">
-                <CheckCircle className="h-4 w-4 text-green-500 mr-1" /> Global
-                Buyer Network
-              </span>
-              <span className="flex items-center">
-                <CheckCircle className="h-4 w-4 text-green-500 mr-1" /> Discrete
-                Transactions
-              </span>
-            </div>
+      <main>
+        <LuxuryPageHero
+          brandEyebrow="Search for Affordable Homes · Luxury Expertise"
+          h1="Luxury Homes—and Affordable Search—with One Realtor"
+          subhead="Dr. Jan Duffy brings white-glove representation to The Ridges and Southern Highlands while Search for Affordable Homes remains the primary path for payment-fit MLS buyers."
+          imageKey="heroLuxuryService"
+          primaryCalendlyUrl={CALENDLY.buyerConsultation}
+          primaryCalendlyText="Book Buyer Consultation"
+        />
 
-            <RealScoutListings />
-          </div>
+        <OfficeListingsUnderHero
+          title="Live Inventory Across Price Bands"
+          subtitle="Office listings span value corridors and luxury addresses — book a consultation to filter by payment or estate criteria."
+        />
 
-          {/* Luxury Stats */}
-          <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
-            <h2 className="text-2xl font-bold mb-4 text-center">
-              Las Vegas Luxury Market Statistics | January 2026
-            </h2>
-            <p className="text-slate-300 text-center max-w-3xl mx-auto mb-8">
-              The Las Vegas luxury market continues to attract affluent buyers
-              from California, the Midwest, and international markets.
-              Understanding current market conditions is essential for both
-              buyers and sellers in this segment.
-            </p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-blue-400 mb-1">
-                  $1.2M
-                </div>
-                <div className="text-slate-300 text-sm">
-                  Median Luxury Price
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-green-400 mb-1">
-                  +8.5%
-                </div>
-                <div className="text-slate-300 text-sm">YoY Appreciation</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold mb-1">890</div>
-                <div className="text-slate-300 text-sm">
-                  Active $1M+ Listings
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold mb-1">45 Days</div>
-                <div className="text-slate-300 text-sm">
-                  Avg. Days on Market
-                </div>
-              </div>
+        <ContentImageSection
+          h2="Dual Expertise, One Standard of Care"
+          lead="Luxury buyers expect discretion and flawless execution. Affordable-home buyers deserve the same offer rigor. Dr. Jan Duffy does not run a discount process for payment-fit purchases—or a disconnected boutique for $1M+ deals."
+          imageKey="mission"
+          blocks={[
+            {
+              h3: "Primary CTA: affordable search",
+              body: "Start with a buyer consultation that locks monthly payment comfort and live MLS filters.",
+            },
+            {
+              h3: "Luxury when goals require it",
+              body: "The Ridges, MacDonald Highlands, Summit Club–adjacent Summerlin, Ascaya, and Lake Las Vegas.",
+            },
+            {
+              h3: "Same phone. Direct answers.",
+              body: "Call (702) 500-1942 — Dr. Jan answers her own phone.",
+            },
+          ]}
+          calendlyHeadline="Start with an affordable-homes consultation"
+          calendlyUrl={CALENDLY.buyerConsultation}
+        />
+
+        <section className="bg-slate-50 py-16">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto mb-10 max-w-3xl text-center">
+              <h2 className="mb-3 font-serif text-3xl font-semibold text-slate-900">
+                Why Choose Dr. Jan Duffy for Luxury Real Estate
+              </h2>
+              <p className="text-lg text-slate-600">
+                Brand reach, global referrals, and concierge execution—backed by
+                Berkshire Hathaway HomeServices Nevada Properties.
+              </p>
             </div>
-          </section>
-
-          {/* Why Dr. Jan for Luxury */}
-          <section className="mb-16 max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              Why Choose Dr. Jan Duffy for Luxury Real Estate
-            </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              In luxury real estate, the agent you choose can impact both the
-              sale price and the transaction experience. Experienced agents
-              bring resources, reputation, and expertise that make a measurable
-              difference in this competitive segment.
-            </p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 lg:grid-cols-4">
               {[
                 {
                   icon: Shield,
-                  title: "Trusted Brand",
-                  desc: "A trusted reputation that commands respect and attracts serious, qualified buyers to your property",
+                  title: "Trusted brand",
+                  desc: "BHHS reputation that attracts serious, qualified buyers",
                 },
                 {
                   icon: Globe,
-                  title: "Global Reach",
-                  desc: "A global referral network connecting your property to affluent buyers in every major market",
+                  title: "Global reach",
+                  desc: "Referral network connecting listings to affluent markets",
                 },
                 {
                   icon: Eye,
                   title: "Discretion",
-                  desc: "Privacy-focused marketing for clients who value confidentiality. Off-market sales available.",
+                  desc: "Privacy-focused marketing and off-market options",
                 },
                 {
                   icon: Star,
-                  title: "White Glove",
-                  desc: "Concierge-level service for luxury transactions from first showing to closing and beyond",
+                  title: "White glove",
+                  desc: "Concierge coordination from first showing to close",
                 },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="text-center p-6 bg-slate-50 rounded-xl"
-                  >
-                    <div className="bg-blue-100 rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
-                      <Icon className="h-8 w-8 text-blue-600" />
-                    </div>
-                    <h3 className="font-bold text-lg mb-2">{item.title}</h3>
-                    <p className="text-slate-600 text-sm">{item.desc}</p>
-                  </div>
-                );
-              })}
+              ].map(({ icon: Icon, title, desc }) => (
+                <div
+                  key={title}
+                  className="border border-slate-200 bg-white p-6 text-center"
+                >
+                  <Icon className="mx-auto mb-3 h-8 w-8 text-[#1e4fd6]" />
+                  <h3 className="mb-2 font-semibold text-slate-900">{title}</h3>
+                  <p className="text-sm text-slate-600">{desc}</p>
+                </div>
+              ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Expert Quote */}
-          <section className="mb-16 max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-6 text-center">
-              Expert Luxury Real Estate Guidance
-            </h2>
-            <div className="bg-slate-50 rounded-lg p-8">
-              <blockquote className="text-lg text-slate-700 italic mb-4">
-                "Luxury buyers expect discretion, market expertise, and flawless
-                execution. In this price range, one wrong move can cost hundreds
-                of thousands of dollars. That's why experience matters—it tells
-                buyers and sellers alike that they're working with the best.
-                I've helped clients purchase and sell homes from $1 million to
-                over $10 million, and every transaction receives my full
-                attention and my complete resources."
-              </blockquote>
-              <cite className="text-slate-900 font-semibold">
-                — Dr. Jan Duffy, REALTOR® | In Real Estate Since 1983
-              </cite>
-            </div>
-          </section>
+        <ContentImageSection
+          h2="Premier Las Vegas Luxury Communities"
+          lead="From guard-gated custom estates to lakefront architecture—compare square footage, golf access, and view corridors before you tour."
+          imageKey="heroNeighborhood"
+          imageSide="right"
+          tone="dark"
+          calendlyHeadline="Free 15-minute market strategy call"
+          calendlyUrl={CALENDLY.marketStrategy}
+        >
+          <ul className="mb-4 space-y-3">
+            {luxuryNeighborhoods.slice(0, 4).map((n) => (
+              <li key={n.name} className="border border-white/10 bg-white/5 p-3">
+                <h3 className="font-semibold text-white">
+                  {n.name}{" "}
+                  <span className="text-sm font-normal text-amber-200/90">
+                    · {n.priceRange}
+                  </span>
+                </h3>
+                <p className="text-sm text-white/75">{n.description}</p>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/neighborhoods"
+            className="inline-flex items-center text-amber-200/90 no-underline hover:text-white hover:underline"
+          >
+            Explore all neighborhoods <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+        </ContentImageSection>
 
-          {/* Luxury Neighborhoods */}
-          <section className="mb-16 max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              Premier Las Vegas Luxury Communities
+        <section className="bg-white py-16">
+          <div className="container mx-auto max-w-6xl px-4">
+            <h2 className="mb-8 text-center font-serif text-3xl font-semibold text-slate-900">
+              Luxury Community Snapshot
             </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              Las Vegas offers some of the most desirable luxury communities in
-              the Southwest. From ultra-exclusive guard-gated enclaves to
-              lakefront estates, these premier neighborhoods attract discerning
-              buyers seeking the finest in design, amenities, and lifestyle.
-            </p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {luxuryNeighborhoods.map((neighborhood) => (
                 <div
                   key={neighborhood.name}
-                  className="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-lg transition-shadow"
+                  className="border border-slate-200 p-6"
                 >
-                  <div className="flex justify-between items-start mb-3">
+                  <div className="mb-3 flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="font-bold text-lg text-slate-900">
+                      <h3 className="font-semibold text-slate-900">
                         {neighborhood.name}
                       </h3>
                       <p className="text-sm text-slate-500">
                         {neighborhood.location}
                       </p>
                     </div>
-                    <span className="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded">
+                    <span className="bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-800">
                       {neighborhood.priceRange}
                     </span>
                   </div>
-                  <p className="text-slate-600 text-sm mb-4">
+                  <p className="mb-4 text-sm text-slate-600">
                     {neighborhood.description}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {neighborhood.features.map((feature) => (
                       <span
                         key={feature}
-                        className="bg-slate-100 text-slate-600 text-xs px-2 py-1 rounded"
+                        className="bg-slate-50 px-2 py-1 text-xs text-slate-600"
                       >
                         {feature}
                       </span>
@@ -350,195 +354,131 @@ export default function LuxuryHomesPage() {
                 </div>
               ))}
             </div>
-            <div className="text-center mt-8">
-              <Link
-                href="/neighborhoods"
-                className="text-blue-600 font-semibold hover:text-blue-700 inline-flex items-center"
-              >
-                Explore All Neighborhoods{" "}
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Link>
-            </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Luxury Services */}
-          <section className="mb-16 bg-blue-600 text-white rounded-2xl p-8 md:p-12 max-w-6xl mx-auto">
-            <h2 className="text-2xl font-bold mb-4 text-center">
+        <ContentImageSection
+          h2="Luxury Buyer & Seller Services"
+          lead="Buyers get off-market access and private showings. Sellers get premium media and global syndication. Payment-fit buyers still start on the affordable-homes path."
+          imageKey="houseDetail"
+          blocks={[
+            {
+              h3: "For luxury buyers",
+              body: "Off-market access, scheduled private showings, expert negotiation, confidential representation.",
+            },
+            {
+              h3: "For luxury sellers",
+              body: "Architectural photography, global syndication, off-market options, strategic pricing.",
+            },
+            {
+              h3: "For affordable-home buyers",
+              body: "Primary CTA remains a buyer consultation—payment plan, corridors, and MLS next steps.",
+            },
+          ]}
+          calendlyHeadline="Book your buyer consultation"
+          calendlyUrl={CALENDLY.buyerConsultation}
+        />
+
+        <section className="bg-slate-900 py-16 text-white">
+          <div className="container mx-auto max-w-5xl px-4">
+            <h2 className="mb-4 text-center font-serif text-3xl font-semibold">
               Luxury Home Marketing Services
             </h2>
-            <p className="text-blue-100 text-center max-w-3xl mx-auto mb-8">
-              Selling a luxury home requires more than just an MLS listing. Dr.
-              Jan Duffy provides comprehensive marketing services that showcase
-              your property to qualified buyers worldwide through premium
-              marketing channels.
+            <p className="mx-auto mb-8 max-w-3xl text-center text-white/75">
+              Selling a luxury home requires more than an MLS listing. Dr. Jan
+              Duffy showcases your property to qualified buyers through premium
+              channels.
             </p>
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="grid gap-3 md:grid-cols-2">
               {luxuryServices.map((service) => (
                 <div
                   key={service}
-                  className="flex items-center bg-blue-500/30 p-4 rounded-lg"
+                  className="flex items-center border border-white/10 bg-white/5 p-4"
                 >
-                  <CheckCircle className="h-5 w-5 text-blue-200 mr-3 flex-shrink-0" />
+                  <CheckCircle className="mr-3 h-5 w-5 shrink-0 text-amber-200/90" />
                   <span>{service}</span>
                 </div>
               ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Buying vs Selling */}
-          <section className="mb-16 max-w-5xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-              Luxury Buyer & Seller Services
-            </h2>
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="bg-slate-50 rounded-xl p-8">
-                <h3 className="font-bold text-xl text-slate-900 mb-4 flex items-center">
-                  <Home className="h-6 w-6 text-blue-600 mr-2" />
-                  For Luxury Buyers
+        <section className="bg-white py-16">
+          <div className="container mx-auto max-w-4xl px-4">
+            <div className="mb-8 grid gap-6 md:grid-cols-2">
+              <div className="border border-slate-200 p-6">
+                <h3 className="mb-3 flex items-center text-lg font-semibold text-slate-900">
+                  <Home className="mr-2 h-5 w-5 text-[#1e4fd6]" />
+                  Luxury buyers
                 </h3>
-                <p className="text-slate-600 mb-4">
-                  Access to exclusive listings, off-market opportunities, and
-                  discrete showings. Dr. Jan provides personalized search
-                  services for discerning buyers seeking Las Vegas's finest
-                  properties.
+                <p className="mb-4 text-sm text-slate-600">
+                  Exclusive listings, off-market opportunities, and discrete
+                  showings for discerning purchasers.
                 </p>
-                <ul className="space-y-2">
-                  <li className="flex items-center text-slate-700">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                    Off-market property access
-                  </li>
-                  <li className="flex items-center text-slate-700">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                    Private, scheduled showings
-                  </li>
-                  <li className="flex items-center text-slate-700">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                    Expert negotiation
-                  </li>
-                  <li className="flex items-center text-slate-700">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                    Confidential representation
-                  </li>
-                </ul>
+                <Link
+                  href="/buyers"
+                  className="text-sm font-semibold text-[#1e4fd6] no-underline hover:underline"
+                >
+                  Buyer representation →
+                </Link>
               </div>
-              <div className="bg-slate-50 rounded-xl p-8">
-                <h3 className="font-bold text-xl text-slate-900 mb-4 flex items-center">
-                  <DollarSign className="h-6 w-6 text-blue-600 mr-2" />
-                  For Luxury Sellers
+              <div className="border border-slate-200 p-6">
+                <h3 className="mb-3 flex items-center text-lg font-semibold text-slate-900">
+                  <DollarSign className="mr-2 h-5 w-5 text-[#1e4fd6]" />
+                  Affordable-home path
                 </h3>
-                <p className="text-slate-600 mb-4">
-                  World-class marketing that reaches qualified buyers globally.
-                  Premium marketing attracts serious buyers and commands premium
-                  prices for exceptional properties.
+                <p className="mb-4 text-sm text-slate-600">
+                  Payment-fit MLS search remains the primary CTA—start here if
+                  your monthly target drives the decision.
                 </p>
-                <ul className="space-y-2">
-                  <li className="flex items-center text-slate-700">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                    Professional photography & video
-                  </li>
-                  <li className="flex items-center text-slate-700">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                    Global marketing syndication
-                  </li>
-                  <li className="flex items-center text-slate-700">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                    Off-market sale options
-                  </li>
-                  <li className="flex items-center text-slate-700">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                    Strategic pricing analysis
-                  </li>
-                </ul>
+                <Link
+                  href="/affordable-homes"
+                  className="text-sm font-semibold text-[#1e4fd6] no-underline hover:underline"
+                >
+                  Affordable homes guide →
+                </Link>
               </div>
             </div>
-          </section>
 
-          {/* FAQ */}
-          <section className="mb-16 max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              Frequently Asked Questions About Las Vegas Luxury Homes
+            <h2 className="mb-6 font-serif text-3xl font-semibold text-slate-900">
+              Luxury Homes FAQ
             </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              Luxury real estate transactions involve unique considerations.
-              Here are answers to common questions from buyers and sellers in
-              this market segment.
-            </p>
             <div className="space-y-4">
-              {[
-                {
-                  q: "What defines a luxury home in Las Vegas?",
-                  a: "Generally, homes priced at $1 million and above are considered luxury in Las Vegas. The ultra-luxury segment starts around $3 million. Features typically include custom architecture, premium locations in guard-gated communities, high-end finishes, and exclusive amenities like private pools, home theaters, and wine cellars.",
-                },
-                {
-                  q: "How long do luxury homes take to sell in Las Vegas?",
-                  a: "Luxury homes average 45 days on market, longer than the overall market average of 28 days. However, exceptional properties priced correctly can sell quickly, sometimes within weeks. Marketing strategy and pricing are crucial at this level—overpricing can lead to properties sitting for months.",
-                },
-                {
-                  q: "Can I sell my luxury home privately without public listing?",
-                  a: "Yes. Dr. Jan offers confidential, off-market sales for clients who prefer discretion. Her professional network can connect your property with qualified buyers without public marketing, protecting your privacy while still reaching serious buyers.",
-                },
-                {
-                  q: "What commission do you charge for luxury home sales?",
-                  a: "Commission rates are negotiable and discussed during your consultation. Dr. Jan provides transparent pricing based on your property and marketing needs. The value of global reach and reputation often results in higher sale prices that more than offset commission.",
-                },
-                {
-                  q: "Do you work with international buyers?",
-                  a: "Yes. A global referral network includes agents in major international markets. Dr. Jan has experience working with buyers from Asia, Europe, and the Middle East who are interested in Las Vegas luxury properties.",
-                },
-                {
-                  q: "What's the process for buying a luxury home in Las Vegas?",
-                  a: "The process is similar to standard purchases but with additional considerations. Proof of funds is typically required before showings. Inspections are more extensive. Dr. Jan coordinates all aspects, including working with attorneys, financial advisors, and other professionals as needed.",
-                },
-              ].map((faq, index) => (
-                <div key={index} className="bg-slate-50 rounded-lg p-6">
-                  <h3 className="font-bold text-slate-900 mb-2">{faq.q}</h3>
-                  <p className="text-slate-600">{faq.a}</p>
+              {faqs.map((faq) => (
+                <div key={faq.question} className="border border-slate-200 p-5">
+                  <h3 className="mb-2 font-semibold text-slate-900">
+                    {faq.question}
+                  </h3>
+                  <p className="text-slate-600">{faq.answer}</p>
                 </div>
               ))}
             </div>
-          </section>
-
-          {/* CTA */}
-          <section className="text-center bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Discover Las Vegas Luxury Living
-            </h2>
-            <p className="text-xl text-slate-300 mb-8">
-              Whether buying or selling a luxury property, Dr. Jan Duffy
-              provides the expertise and discretion your transaction deserves.
-              Confidential consultations available for discerning clients.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="mt-10 bg-[#1e4fd6] p-8 text-center text-white">
+              <h2 className="mb-3 font-serif text-2xl font-semibold">
+                Talk Dual Strategy with Dr. Jan
+              </h2>
+              <p className="mb-4 text-blue-100">
+                {agentInfo.name} · {officeInfo.address.full}
+              </p>
               <a
-                href="tel:+17025001942"
-                className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-md font-bold text-lg transition-colors"
+                href={agentInfo.phoneTel}
+                className="inline-flex items-center rounded-md bg-white px-6 py-3 font-semibold text-[#1e4fd6] no-underline hover:no-underline"
               >
-                <Phone className="h-5 w-5 mr-2" />
-                Call (702) 500-1942
+                <Phone className="mr-2 h-5 w-5" />
+                {agentInfo.phone}
               </a>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center bg-slate-700 hover:bg-slate-600 text-white px-8 py-4 rounded-md font-bold text-lg transition-colors"
-              >
-                Schedule Private Consultation
-              </Link>
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
 
-        {/* Last Updated */}
-        <div className="text-center text-sm text-slate-500 mt-8">
-          Last Updated: January 2026
-        </div>
+        <InternalLinkHub />
+        <AuthorityLinks />
+        <CalendlyBookingSection
+          url={CALENDLY.buyerConsultation}
+          title="Book Your Affordable Homes Buyer Consultation"
+          subtitle="30 minutes with Dr. Jan Duffy — payment-fit search plan first; luxury corridors when your goals require them."
+        />
       </main>
-      <div className="container mx-auto px-4">
-        <SectionExtras headline="Talk affordable homes with Dr. Jan" url={CALENDLY.buyerConsultation} />
-      </div>
-      <CalendlyBookingSection
-        title="Book Your Affordable Homes Buyer Consultation"
-        subtitle="30 minutes with Dr. Jan Duffy — payment-fit search plan, live MLS options, and clear next steps."
-        url={CALENDLY.buyerConsultation}
-      />
       <Footer />
     </>
   );
