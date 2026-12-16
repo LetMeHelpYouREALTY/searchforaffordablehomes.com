@@ -1,29 +1,35 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone } from "lucide-react";
+import { Phone, CheckCircle } from "lucide-react";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
-import BrandPortrait from "@/components/brand/BrandPortrait";
-import SectionExtras from "@/components/brand/SectionExtras";
+import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import ContentImageSection from "@/components/sections/ContentImageSection";
 import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
 import CalendlyBookingSection from "@/components/calendly/CalendlyBookingSection";
-import SchemaScript from "@/components/SchemaScript"; // schema.org JSON-LD
+import SchemaScript from "@/components/SchemaScript";
 import InternalLinkHub from "@/components/seo/InternalLinkHub";
+import AuthorityLinks from "@/components/seo/AuthorityLinks";
+import SectionExtras from "@/components/brand/SectionExtras";
+import BrandPortrait from "@/components/brand/BrandPortrait";
+import { CALENDLY } from "@/lib/calendly";
+import { agentInfo, officeInfo } from "@/lib/site-config";
 import {
   combineSchemas,
   generateBreadcrumbSchema,
   generateFAQSchema,
   generateWebPageSchema,
+  generateServiceSchema,
 } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Homes Under $400K Las Vegas | Affordable Homes",
+  title: "Homes Under $400K Las Vegas | Affordable Homes Search",
   description:
-    "Find affordable homes under $400K in Las Vegas and Henderson. Live MLS office listings with Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties. Call (702) 500-1942.",
+    "Find affordable homes under $400K in Las Vegas and Henderson with luxury realtor Dr. Jan Duffy. Live MLS listings capped at $400,000. Call (702) 500-1942.",
   keywords: [
     "homes under 400k Las Vegas",
     "affordable homes under 400000",
-    "cheap houses Las Vegas",
+    "homes under 400000 Henderson",
     "first time buyer homes Las Vegas",
   ],
 };
@@ -32,12 +38,22 @@ const faqs = [
   {
     question: "Are there still homes under $400K in Las Vegas?",
     answer:
-      "Yes—inventory fluctuates, but North Las Vegas and select valley corridors regularly list single-family homes, townhomes, and condos under $400K. Use the live RealScout office listings on this page for current MLS results.",
+      "Yes—inventory fluctuates daily, but North Las Vegas and select valley corridors regularly list single-family homes, townhomes, and condos under $400K. Use the live RealScout office listings on this page for current MLS results.",
   },
   {
-    question: "What should my payment look like under $400K?",
+    question: "What should my monthly payment look like under $400K?",
     answer:
-      "Payment depends on rate, down payment, taxes, insurance, and HOA. Dr. Jan Duffy builds a payment model before you tour so you do not fall in love with a home outside your comfort zone.",
+      "Payment depends on rate, down payment, taxes, insurance, and HOA dues. Dr. Jan Duffy builds a payment model before you tour so you do not fall for a list price outside your comfort zone.",
+  },
+  {
+    question: "Do under-$400K homes need renovations?",
+    answer:
+      "Some are turnkey; others need light updates. Dr. Jan helps you price repairs against comps so you negotiate credits or walk when the math fails.",
+  },
+  {
+    question: "Can I still get luxury realtor service at this price?",
+    answer:
+      "Yes. White-glove representation means tighter offers, inspection leverage, and contract protection—entry pricing does not mean a risky process.",
   },
 ];
 
@@ -53,6 +69,12 @@ const pageSchemas = combineSchemas(
     { name: "Affordable Homes", url: "/affordable-homes" },
     { name: "Under $400K", url: "/affordable-homes/under-400k" },
   ]),
+  generateServiceSchema({
+    name: "Homes Under $400K Search Las Vegas",
+    description:
+      "Payment-first MLS search for Las Vegas and Henderson homes listed under $400,000.",
+    url: "/affordable-homes/under-400k",
+  }),
   generateFAQSchema(faqs),
 );
 
@@ -61,103 +83,159 @@ export default function Under400kPage() {
     <>
       <SchemaScript schema={pageSchemas} id="under-400k-schema" />
       <Navbar />
-      <main className="pb-16 pt-24">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto mb-12 max-w-4xl text-center">
-            <div className="mb-6 flex justify-center">
-              <BrandPortrait size="lg" priority />
-            </div>
-            <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-[#1e4fd6]">
-              Affordable Homes · Under $400K
-            </p>
-            <h1 className="mb-6 text-4xl font-bold text-slate-900 md:text-5xl">
-              Las Vegas Homes Under $400,000
-            </h1>
-            <p className="text-xl text-slate-600">
-              Payment-first search for buyers who need entry pricing without
-              sacrificing representation quality.
-            </p>
-          </div>
-        </div>
+      <main>
+        <LuxuryPageHero
+          brandEyebrow="Search for Affordable Homes · Under $400K"
+          h1="Las Vegas Homes Under $400,000 — Payment-First Search"
+          subhead="Luxury-level representation from Dr. Jan Duffy — live MLS capped at $400K, payment modeling before you tour, and offers that protect your equity."
+          imageKey="heroAffordable"
+          primaryCalendlyUrl={CALENDLY.buyerConsultation}
+          primaryCalendlyText="Book Buyer Consultation"
+        />
 
         <OfficeListingsUnderHero
           title="MLS Homes Under $400K"
-          subtitle="Live office listings capped at $400,000 for affordable homes shoppers."
+          subtitle="Live office listings capped at $400,000 for affordable homes shoppers across Las Vegas and Henderson."
           priceMin="150000"
           priceMax="400000"
         />
 
-        <div className="container mx-auto px-4 py-12">
-          <section className="mx-auto mb-12 max-w-4xl">
-            <div className="mb-4 flex items-center gap-3">
-              <BrandPortrait size="sm" />
-              <h2 className="text-3xl font-bold text-slate-900">
-                What Buyers Should Know
-              </h2>
-            </div>
-            <p className="mb-4 text-lg text-slate-600">
-              Under-$400K homes can include townhomes, smaller single-family
-              footprints, and homes needing light updates. Dr. Jan Duffy helps
-              you price repairs, compare HOA costs, and write offers that still
-              win.
-            </p>
-            <p className="text-slate-600">
-              Explore related guides:{" "}
-              <Link
-                href="/affordable-homes"
-                className="text-[#1e4fd6] underline"
-              >
-                affordable homes hub
-              </Link>
-              ,{" "}
-              <Link
-                href="/neighborhoods/north-las-vegas"
-                className="text-[#1e4fd6] underline"
-              >
-                North Las Vegas
-              </Link>
-              , and{" "}
-              <Link
-                href="/affordable-homes/first-time-buyers"
-                className="text-[#1e4fd6] underline"
-              >
-                first-time buyers
-              </Link>
-              .
-            </p>
-            <SectionExtras headline="Tour under-$400K options this week" />
-          </section>
+        <ContentImageSection
+          h2="What $400K Actually Buys in 2026"
+          lead="Under-$400K inventory can include townhomes, smaller single-family footprints, and homes needing light updates. Dr. Jan maps square footage, HOA dues, and commute times to your payment target—not a wish-list sticker price."
+          imageKey="houseDetail"
+          blocks={[
+            {
+              h3: "Price band vs payment band",
+              body: "A $389K list with high HOA can cost more monthly than a $410K home with lower dues. We reverse-engineer from payment comfort.",
+            },
+            {
+              h3: "Repair math before you fall for it",
+              body: "Roof, HVAC, and cosmetic updates get priced against comps so your offer accounts for real work—not surprise escrow drama.",
+            },
+            {
+              h3: "Corridor shortlists",
+              body: "North Las Vegas, Centennial Hills, and Mountain’s Edge often list more inventory in this band. Availability changes daily on the MLS widget above.",
+            },
+          ]}
+          calendlyHeadline="Get your under-$400K shortlist"
+          calendlyUrl={CALENDLY.buyerConsultation}
+        />
 
-          <section className="mx-auto mb-12 max-w-4xl">
-            <h2 className="mb-4 text-2xl font-bold text-slate-900">FAQ</h2>
-            {faqs.map((faq) => (
-              <div key={faq.question} className="mb-4 rounded-xl border p-5">
-                <h3 className="mb-2 font-semibold">{faq.question}</h3>
-                <p className="text-slate-600">{faq.answer}</p>
-              </div>
+        <ContentImageSection
+          h2="How Dr. Jan Wins Offers Under $400K"
+          lead="Entry pricing still means competition. Luxury realtor discipline—clean contingencies, inspection leverage, and lender readiness—keeps you competitive without overpaying."
+          imageKey="services"
+          imageSide="right"
+          tone="dark"
+          blocks={[
+            {
+              h3: "Pre-approval that matches the band",
+              body: "Lenders confirm you can close at this price before you tour weekend opens.",
+            },
+            {
+              h3: "Comps in hand at every showing",
+              body: "You walk in knowing what sold nearby and what the seller’s list really implies.",
+            },
+            {
+              h3: "Contract protection that sticks",
+              body: "Inspection and appraisal strategies that protect buyers who cannot absorb surprise costs.",
+            },
+          ]}
+          calendlyHeadline="Prefer a live walkthrough? Schedule a showing"
+          calendlyUrl={CALENDLY.showing}
+        >
+          <ul className="mb-4 space-y-3">
+            {[
+              {
+                href: "/affordable-homes",
+                label: "Affordable homes hub",
+              },
+              {
+                href: "/affordable-homes/first-time-buyers",
+                label: "First-time buyers: affordable path",
+              },
+              {
+                href: "/neighborhoods/north-las-vegas",
+                label: "North Las Vegas value inventory",
+              },
+              {
+                href: "/buyers/first-time-buyers",
+                label: "Full first-time buyer playbook",
+              },
+            ].map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-flex items-center text-amber-200/90 no-underline hover:text-white hover:underline"
+                >
+                  <CheckCircle className="mr-2 h-4 w-4" />
+                  {item.label}
+                </Link>
+              </li>
             ))}
-            <SectionExtras headline="Confirm what $400K buys in your ZIP" />
-          </section>
+          </ul>
+        </ContentImageSection>
 
-          <section className="mx-auto max-w-3xl rounded-2xl bg-slate-900 p-8 text-center text-white">
-            <BrandPortrait
-              size="md"
-              className="mx-auto mb-4 ring-offset-slate-900"
-            />
-            <h2 className="mb-3 text-2xl font-bold">Call Dr. Jan Duffy</h2>
-            <a
-              href="tel:+17025001942"
-              className="inline-flex items-center text-lg font-semibold text-blue-300"
-            >
-              <Phone className="mr-2 h-5 w-5" />
-              (702) 500-1942
-            </a>
-            <SectionExtras tone="dark" headline="Or schedule below" />
-          </section>
-        </div>
+        <section className="bg-white py-16">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto mb-8 max-w-4xl">
+              <h2 className="mb-6 font-serif text-3xl font-semibold text-slate-900">
+                Homes Under $400K FAQ
+              </h2>
+              <div className="space-y-4">
+                {faqs.map((faq) => (
+                  <div
+                    key={faq.question}
+                    className="border border-slate-200 p-5"
+                  >
+                    <h3 className="mb-2 font-semibold text-slate-900">
+                      {faq.question}
+                    </h3>
+                    <p className="text-slate-600">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
+              <SectionExtras
+                headline="Confirm what $400K buys in your ZIP — or book a showing"
+                url={CALENDLY.showing}
+                buttonText="Schedule a Showing"
+              />
+            </div>
 
-        <InternalLinkHub title="More affordable homes paths" />
-        <CalendlyBookingSection title="Book an Under-$400K Strategy Call" />
+            <div className="mx-auto max-w-4xl bg-[#1e4fd6] p-8 text-center text-white md:p-12">
+              <BrandPortrait
+                size="md"
+                className="mx-auto mb-4 ring-offset-[#1e4fd6]"
+              />
+              <h2 className="mb-3 font-serif text-3xl font-semibold">
+                Ready to Tour Under-$400K Homes?
+              </h2>
+              <p className="mb-2 text-blue-100">
+                {agentInfo.name} · {agentInfo.brokerage}
+              </p>
+              <p className="mb-6 text-blue-100">{officeInfo.address.full}</p>
+              <a
+                href={agentInfo.phoneTel}
+                className="inline-flex items-center rounded-md bg-white px-6 py-3 font-semibold text-[#1e4fd6] no-underline hover:no-underline"
+              >
+                <Phone className="mr-2 h-5 w-5" />
+                {agentInfo.phone}
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <InternalLinkHub
+          title="More affordable homes paths"
+          subtitle="Keep exploring payment-fit guides, corridors, and live MLS inventory."
+        />
+        <AuthorityLinks />
+        <CalendlyBookingSection
+          url={CALENDLY.buyerConsultation}
+          title="Book Your Under-$400K Buyer Consultation"
+          subtitle="30 minutes with Dr. Jan Duffy — payment-fit shortlist and clear next steps for homes under $400,000."
+        />
       </main>
       <Footer />
     </>
