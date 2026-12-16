@@ -1,31 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import "./types";
 import { CALENDLY } from "@/lib/calendly";
 
 interface CalendlyWidgetProps {
   url?: string;
   minWidth?: string;
   height?: string;
-}
-
-declare global {
-  interface Window {
-    Calendly?: {
-      initInlineWidget: (options: {
-        url: string;
-        parentElement: HTMLElement;
-      }) => void;
-      initPopupWidget: (options: { url: string }) => void;
-      initBadgeWidget: (options: {
-        url: string;
-        text: string;
-        color: string;
-        textColor: string;
-        branding?: boolean;
-      }) => void;
-    };
-  }
 }
 
 export default function CalendlyWidget({

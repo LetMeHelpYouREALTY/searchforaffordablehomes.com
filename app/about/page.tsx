@@ -110,7 +110,7 @@ export default function AboutPage() {
           brandEyebrow="Search for Affordable Homes · About"
           h1="Dr. Jan Duffy — Luxury Realtor for Affordable Homes"
           subhead={`In real estate since 1983. ${agentStats.transactionsClosed}+ transactions and ${agentStats.volumeClosed} closed. Hyper-focused on helping buyers search for affordable homes without cutting corners on advocacy.`}
-          imageKey="about"
+          imageKey="story"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"
         />
