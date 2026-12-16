@@ -22,6 +22,7 @@ import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderH
 import CalendlyBookingSection from "@/components/calendly/CalendlyBookingSection";
 import BrandPortrait from "@/components/brand/BrandPortrait";
 import SectionExtras from "@/components/brand/SectionExtras";
+import { CALENDLY } from "@/lib/calendly";
 
 export const metadata: Metadata = {
   title: "Las Vegas Homes for Sale | MLS Property Search",
@@ -614,9 +615,13 @@ export default function ListingsPage() {
         </div>
       </main>
       <div className="container mx-auto px-4">
-        <SectionExtras headline="Talk affordable homes with Dr. Jan" />
+        <SectionExtras headline="Tour homes with Dr. Jan" url={CALENDLY.showing} />
       </div>
-      <CalendlyBookingSection />
+      <CalendlyBookingSection
+        title="Schedule Your Home Showing"
+        subtitle="Tour affordable homes with Dr. Jan — comps pulled before you walk in."
+        url={CALENDLY.showing}
+      />
       <Footer />
     </>
   );

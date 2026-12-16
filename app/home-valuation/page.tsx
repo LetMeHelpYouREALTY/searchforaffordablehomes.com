@@ -17,6 +17,7 @@ import type { Metadata } from "next";
 import CalendlyBookingSection from "@/components/calendly/CalendlyBookingSection";
 import BrandPortrait from "@/components/brand/BrandPortrait";
 import SectionExtras from "@/components/brand/SectionExtras";
+import { CALENDLY } from "@/lib/calendly";
 
 export const metadata: Metadata = {
   title: "Free Home Valuation Las Vegas | What's Your Home Worth?",
@@ -129,7 +130,7 @@ export default function HomeValuationPage() {
                 </p>
               </div>
               <CalendlyWidget
-                url="https://calendly.com/drjanduffy/showing"
+                url={CALENDLY.listingConsultation}
                 height="650px"
               />
               <p className="text-xs text-slate-500 text-center p-4 border-t border-slate-200">
@@ -626,9 +627,13 @@ export default function HomeValuationPage() {
         </div>
       </main>
       <div className="container mx-auto px-4">
-        <SectionExtras headline="Talk affordable homes with Dr. Jan" />
+        <SectionExtras headline="Get a listing strategy with Dr. Jan" url={CALENDLY.listingConsultation} />
       </div>
-      <CalendlyBookingSection />
+      <CalendlyBookingSection
+        title="Book a Listing Consultation"
+        subtitle="Subdivision comps, pricing strategy, and a plan to protect your equity."
+        url={CALENDLY.listingConsultation}
+      />
       <Footer />
     </>
   );

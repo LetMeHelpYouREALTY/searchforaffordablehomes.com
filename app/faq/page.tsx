@@ -14,6 +14,7 @@ import {
   generateWebPageSchema,
   combineSchemas,
 } from "@/lib/schema";
+import { CALENDLY } from "@/lib/calendly";
 
 export const metadata: Metadata = {
   title: "FAQ | Las Vegas Real Estate",
@@ -245,9 +246,13 @@ export default function FAQPage() {
         </div>
       </main>
       <div className="container mx-auto px-4">
-        <SectionExtras headline="Talk affordable homes with Dr. Jan" />
+        <SectionExtras headline="Talk affordable homes with Dr. Jan" url={CALENDLY.buyerConsultation} />
       </div>
-      <CalendlyBookingSection />
+      <CalendlyBookingSection
+        title="Book Your Affordable Homes Buyer Consultation"
+        subtitle="30 minutes with Dr. Jan Duffy — payment-fit search plan, live MLS options, and clear next steps."
+        url={CALENDLY.buyerConsultation}
+      />
       <Footer />
     </>
   );
