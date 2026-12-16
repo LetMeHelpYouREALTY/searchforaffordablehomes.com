@@ -8,7 +8,7 @@ import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderH
 import CalendlyBookingSection from "@/components/calendly/CalendlyBookingSection";
 import CalendlyButton from "@/components/calendly/CalendlyButton";
 import SchemaScript from "@/components/SchemaScript";
-import LeadCaptureForm from "@/components/forms/LeadCaptureForm";
+import { LeadCaptureForm } from "@/components/forms/LeadCaptureForm";
 import AuthorityLinks from "@/components/seo/AuthorityLinks";
 import { CALENDLY } from "@/lib/calendly";
 import { agentInfo, officeInfo } from "@/lib/site-config";
