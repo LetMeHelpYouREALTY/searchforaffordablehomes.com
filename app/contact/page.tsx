@@ -86,7 +86,8 @@ export default function ContactPage() {
                 Office NAP — Matches Google Business Profile
               </h2>
               <p className="mb-6 text-lg text-slate-600">
-                {agentInfo.name}, {agentInfo.title} · License {agentInfo.license}
+                {agentInfo.name}, {agentInfo.title} · License{" "}
+                {agentInfo.license}
               </p>
               <ul className="space-y-4 text-slate-700">
                 <li className="flex gap-3">
@@ -186,7 +187,10 @@ export default function ContactPage() {
             </h2>
             <div className="space-y-4">
               {faqs.map((faq) => (
-                <div key={faq.question} className="border border-slate-200 bg-white p-5">
+                <div
+                  key={faq.question}
+                  className="border border-slate-200 bg-white p-5"
+                >
                   <h3 className="mb-2 font-semibold text-slate-900">
                     {faq.question}
                   </h3>

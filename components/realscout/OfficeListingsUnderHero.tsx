@@ -47,10 +47,7 @@ export default function OfficeListingsUnderHero({
             </div>
           </div>
           <div className="flex flex-wrap gap-3">
-            <CalendlyButton
-              url={CALENDLY.showing}
-              text="Tour These Homes"
-            />
+            <CalendlyButton url={CALENDLY.showing} text="Tour These Homes" />
             <CalendlyButton
               url={CALENDLY.buyerConsultation}
               text="Buyer Consultation"

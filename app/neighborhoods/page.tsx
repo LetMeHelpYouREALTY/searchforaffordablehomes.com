@@ -261,8 +261,8 @@ export default function NeighborhoodsPage() {
                 Explore Las Vegas & Henderson Communities
               </h2>
               <p className="text-lg text-slate-600">
-                From entry-price North Las Vegas inventory to The Ridges estates—
-                each corridor linked below includes live MLS context.
+                From entry-price North Las Vegas inventory to The Ridges
+                estates— each corridor linked below includes live MLS context.
               </p>
             </div>
             <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2">

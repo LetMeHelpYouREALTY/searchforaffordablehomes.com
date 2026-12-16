@@ -616,7 +616,10 @@ export default function DownsizingPage() {
         </div>
       </main>
       <div className="container mx-auto px-4">
-        <SectionExtras headline="Get a listing strategy with Dr. Jan" url={CALENDLY.listingConsultation} />
+        <SectionExtras
+          headline="Get a listing strategy with Dr. Jan"
+          url={CALENDLY.listingConsultation}
+        />
       </div>
       <CalendlyBookingSection
         title="Book a Listing Consultation"

@@ -103,7 +103,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${GeistSans.className} ${displaySerif.variable}`}>
+    <html
+      lang="en"
+      className={`${GeistSans.className} ${displaySerif.variable}`}
+    >
       <head>
         <link
           href="https://assets.calendly.com/assets/external/widget.css"

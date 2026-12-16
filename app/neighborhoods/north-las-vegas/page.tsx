@@ -545,7 +545,10 @@ export default function NorthLasVegasPage() {
         </div>
       </main>
       <div className="container mx-auto px-4">
-        <SectionExtras headline="Talk affordable homes with Dr. Jan" url={CALENDLY.buyerConsultation} />
+        <SectionExtras
+          headline="Talk affordable homes with Dr. Jan"
+          url={CALENDLY.buyerConsultation}
+        />
       </div>
       <CalendlyBookingSection
         title="Book Your Affordable Homes Buyer Consultation"

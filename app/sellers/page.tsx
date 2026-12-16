@@ -308,7 +308,10 @@ export default function SellersPage() {
             </h2>
             <div className="space-y-4">
               {faqs.map((faq) => (
-                <div key={faq.question} className="border border-slate-200 bg-white p-5">
+                <div
+                  key={faq.question}
+                  className="border border-slate-200 bg-white p-5"
+                >
                   <h3 className="mb-2 font-semibold text-slate-900">
                     {faq.question}
                   </h3>

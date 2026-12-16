@@ -15,7 +15,12 @@ const config = {
       },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
-        serif: ["var(--font-display)", "Cormorant Garamond", "Georgia", "serif"],
+        serif: [
+          "var(--font-display)",
+          "Cormorant Garamond",
+          "Georgia",
+          "serif",
+        ],
       },
       keyframes: {
         "accordion-down": {

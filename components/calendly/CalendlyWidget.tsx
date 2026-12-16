@@ -19,7 +19,11 @@ export default function CalendlyWidget({
 
   useEffect(() => {
     const initWidget = () => {
-      if (typeof window === "undefined" || !window.Calendly || !widgetRef.current) {
+      if (
+        typeof window === "undefined" ||
+        !window.Calendly ||
+        !widgetRef.current
+      ) {
         return;
       }
 

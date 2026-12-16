@@ -58,7 +58,11 @@ const popularSearches = [
     href: "/neighborhoods/the-ridges",
     count: "85+",
   },
-  { name: "Homes Under $400K", href: "/affordable-homes/under-400k", count: "Live" },
+  {
+    name: "Homes Under $400K",
+    href: "/affordable-homes/under-400k",
+    count: "Live",
+  },
   { name: "New Construction", href: "/new-construction", count: "600+" },
 ];
 

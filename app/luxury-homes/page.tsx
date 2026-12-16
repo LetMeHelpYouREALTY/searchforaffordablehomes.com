@@ -63,12 +63,7 @@ const luxuryNeighborhoods = [
     priceRange: "$1.5M – $10M+",
     description:
       "Hillside community with Dragon Ridge Country Club and panoramic Strip views.",
-    features: [
-      "Hillside lots",
-      "Strip views",
-      "Country club",
-      "Private sites",
-    ],
+    features: ["Hillside lots", "Strip views", "Country club", "Private sites"],
   },
   {
     name: "Southern Highlands",
@@ -186,11 +181,7 @@ const pageSchemas = combineSchemas(
     description:
       "Luxury buyer and seller representation with dual expertise in affordable-home payment-fit search.",
     url: "/luxury-homes",
-    areaServed: [
-      "Las Vegas, NV",
-      "Henderson, NV",
-      "Summerlin, NV",
-    ],
+    areaServed: ["Las Vegas, NV", "Henderson, NV", "Summerlin, NV"],
   }),
   generateFAQSchema(faqs),
 );
@@ -295,7 +286,10 @@ export default function LuxuryHomesPage() {
         >
           <ul className="mb-4 space-y-3">
             {luxuryNeighborhoods.slice(0, 4).map((n) => (
-              <li key={n.name} className="border border-white/10 bg-white/5 p-3">
+              <li
+                key={n.name}
+                className="border border-white/10 bg-white/5 p-3"
+              >
                 <h3 className="font-semibold text-white">
                   {n.name}{" "}
                   <span className="text-sm font-normal text-amber-200/90">

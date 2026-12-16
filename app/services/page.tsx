@@ -143,8 +143,8 @@ export default function ServicesPage() {
                 How Dr. Jan Duffy Works for Affordable-Home Buyers
               </h2>
               <p className="text-lg text-slate-600">
-                Every service below supports the same outcome: find an affordable
-                home with advocacy that protects your equity.
+                Every service below supports the same outcome: find an
+                affordable home with advocacy that protects your equity.
               </p>
             </div>
             <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -224,7 +224,10 @@ export default function ServicesPage() {
             </h2>
             <div className="space-y-4">
               {faqs.map((faq) => (
-                <div key={faq.question} className="border border-slate-200 bg-white p-5">
+                <div
+                  key={faq.question}
+                  className="border border-slate-200 bg-white p-5"
+                >
                   <h3 className="mb-2 font-semibold text-slate-900">
                     {faq.question}
                   </h3>
