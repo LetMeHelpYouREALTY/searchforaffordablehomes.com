@@ -9,6 +9,7 @@ import {
   MapPin,
   CheckCircle,
 } from "lucide-react";
+import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
@@ -445,6 +446,8 @@ export default function ListingsPage() {
           subtitle="Tour affordable homes with Dr. Jan — comps pulled before you walk in."
         />
       </main>
+      <RouteSeoDiscovery />
+
       <Footer />
     </>
   );

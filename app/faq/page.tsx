@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Phone } from "lucide-react";
+import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
@@ -274,6 +275,8 @@ export default function FAQPage() {
           subtitle="30 minutes with Dr. Jan Duffy — payment-fit search plan, live MLS options, and clear next steps."
         />
       </main>
+      <RouteSeoDiscovery />
+
       <Footer />
     </>
   );

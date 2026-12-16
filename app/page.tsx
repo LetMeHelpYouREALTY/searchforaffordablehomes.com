@@ -1,3 +1,4 @@
+import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
 import Navbar from "@/components/layouts/Navbar";
 import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
@@ -242,6 +243,8 @@ export default async function Home() {
         />
         <CTASection />
       </main>
+      <RouteSeoDiscovery />
+
       <Footer />
     </>
   );

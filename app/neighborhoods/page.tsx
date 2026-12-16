@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
+import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
@@ -377,6 +378,8 @@ export default function NeighborhoodsPage() {
           subtitle="30 minutes with Dr. Jan Duffy — payment plan, corridors, and MLS next steps."
         />
       </main>
+      <RouteSeoDiscovery />
+
       <Footer />
     </>
   );

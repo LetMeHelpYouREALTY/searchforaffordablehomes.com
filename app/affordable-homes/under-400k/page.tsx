@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Phone, CheckCircle } from "lucide-react";
+import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
@@ -237,6 +238,8 @@ export default function Under400kPage() {
           subtitle="30 minutes with Dr. Jan Duffy — payment-fit shortlist and clear next steps for homes under $400,000."
         />
       </main>
+      <RouteSeoDiscovery />
+
       <Footer />
     </>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle, Phone, MapPin, DollarSign, Home } from "lucide-react";
+import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
@@ -271,6 +272,8 @@ export default function AffordableHomesPage() {
           subtitle="30 minutes — payment-fit search plan and clear next steps with Dr. Jan Duffy."
         />
       </main>
+      <RouteSeoDiscovery />
+
       <Footer />
     </>
   );

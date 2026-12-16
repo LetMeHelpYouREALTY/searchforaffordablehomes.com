@@ -1,3 +1,4 @@
+import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
@@ -507,6 +508,8 @@ export default function GreenValleyPage() {
         subtitle="30 minutes with Dr. Jan Duffy — payment-fit search plan, live MLS options, and clear next steps."
         url={CALENDLY.buyerConsultation}
       />
+      <RouteSeoDiscovery />
+
       <Footer />
     </>
   );

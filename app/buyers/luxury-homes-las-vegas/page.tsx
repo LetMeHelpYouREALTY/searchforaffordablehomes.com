@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Phone, CheckCircle } from "lucide-react";
+import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
@@ -241,6 +242,8 @@ export default function LuxuryHomesLasVegasPage() {
           subtitle="30 minutes with Dr. Jan Duffy — affordable-homes plan first, optional luxury path if the numbers support it."
         />
       </main>
+      <RouteSeoDiscovery />
+
       <Footer />
     </>
   );
