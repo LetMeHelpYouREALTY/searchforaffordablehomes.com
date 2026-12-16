@@ -23,6 +23,37 @@ export type SeoRouteContext = {
   links: SeoLink[];
 };
 
+/** Pages that already include FAQSection and/or FAQPage JSON-LD in the page body */
+const PATHS_WITH_EXISTING_FAQ = new Set([
+  "/",
+  "/about",
+  "/affordable-homes",
+  "/affordable-homes/under-400k",
+  "/affordable-homes/first-time-buyers",
+  "/buyers",
+  "/buyers/first-time-buyers",
+  "/buyers/california-relocator",
+  "/buyers/luxury-homes-las-vegas",
+  "/contact",
+  "/faq",
+  "/google-business",
+  "/listings",
+  "/luxury-homes",
+  "/neighborhoods",
+  "/sellers",
+  "/services",
+  "/new-construction",
+  "/home-valuation",
+  "/55-plus-communities",
+  "/55-plus-communities/sun-city-anthem",
+]);
+
+function pathHasExistingFaq(pathname: string): boolean {
+  if (PATHS_WITH_EXISTING_FAQ.has(pathname)) return true;
+  if (/^\/neighborhoods\/[^/]+$/.test(pathname)) return true;
+  return false;
+}
+
 /** Pages that already render InternalLinkHub + AuthorityLinks in the page body */
 const PILLAR_PATHS = new Set([
   "/",
@@ -237,9 +268,7 @@ export function resolveSeoRouteContext(pathname: string): SeoRouteContext {
   const normalized = pathname === "" ? "/" : pathname.replace(/\/$/, "") || "/";
   const slug = neighborhoodSlug(normalized);
   const onPillar = PILLAR_PATHS.has(normalized);
-  const isFaqPage = normalized === "/faq";
-  const isHome = normalized === "/";
-  const hasInlineNeighborhoodFaq = Boolean(slug);
+  const hasExistingFaq = pathHasExistingFaq(normalized);
 
   const geoHeadline = slug
     ? `${NEIGHBORHOOD_HERO[slug]?.h1 ?? "Las Vegas"} — local GEO & NAP`
@@ -263,7 +292,7 @@ export function resolveSeoRouteContext(pathname: string): SeoRouteContext {
       "Mountain's Edge / Southwest Las Vegas",
     ],
     faqs: contextualFaqs(normalized),
-    showAeoBlock: !isFaqPage && !isHome && !hasInlineNeighborhoodFaq,
+    showAeoBlock: !hasExistingFaq,
     showLinkHub: !onPillar,
     showAuthority: !onPillar,
     linkHubTitle: slug
