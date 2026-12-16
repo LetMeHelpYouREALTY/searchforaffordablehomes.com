@@ -1,6 +1,8 @@
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
-import RealScoutListings from "@/components/realscout/RealScoutListings";
+import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
+import { NEIGHBORHOOD_HERO } from "@/lib/neighborhood-hero-config";
 import Link from "next/link";
 import {
   Phone,
@@ -11,7 +13,6 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import CalendlyBookingSection from "@/components/calendly/CalendlyBookingSection";
-import BrandPortrait from "@/components/brand/BrandPortrait";
 import SectionExtras from "@/components/brand/SectionExtras";
 import { CALENDLY } from "@/lib/calendly";
 
@@ -74,7 +75,22 @@ export default function MountainsEdgePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Navbar />
-      <main className="pt-24 pb-16">
+      <main>
+        <LuxuryPageHero
+          brandEyebrow={NEIGHBORHOOD_HERO["mountains-edge"].eyebrow}
+          h1={NEIGHBORHOOD_HERO["mountains-edge"].h1}
+          subhead={NEIGHBORHOOD_HERO["mountains-edge"].subhead}
+          imageKey={NEIGHBORHOOD_HERO["mountains-edge"].imageKey}
+          primaryCalendlyUrl={CALENDLY.buyerConsultation}
+          primaryCalendlyText="Book Buyer Consultation"
+        />
+        <OfficeListingsUnderHero
+          title={NEIGHBORHOOD_HERO["mountains-edge"].listingsTitle}
+          subtitle={NEIGHBORHOOD_HERO["mountains-edge"].listingsSubtitle}
+          priceMin={NEIGHBORHOOD_HERO["mountains-edge"].priceMin}
+          priceMax={NEIGHBORHOOD_HERO["mountains-edge"].priceMax}
+        />
+        <div className="pb-16 pt-10">
         <div className="container mx-auto px-4">
           {/* Breadcrumb */}
           <div className="max-w-6xl mx-auto mb-6">
@@ -90,27 +106,7 @@ export default function MountainsEdgePage() {
               <span className="text-slate-900">Mountains Edge</span>
             </nav>
           </div>
-
-          {/* Hero */}
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-              Top 1% Las Vegas REALTOR®
-            </div>
-            <div className="mb-6 flex justify-center">
-              <BrandPortrait size="lg" priority />
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6">
-              Mountains Edge Real Estate
-            </h1>
-            <p className="text-xl text-slate-600">
-              Affordable luxury in southwest Las Vegas. Find your Mountains Edge
-              home with Dr. Jan Duffy.
-            </p>
-          </div>
-
-          <RealScoutListings />
-
-          {/* Market Stats */}
+{/* Market Stats */}
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
             <h2 className="text-2xl font-bold mb-8 text-center">
               Mountains Edge Market | January 2026
@@ -533,6 +529,7 @@ export default function MountainsEdgePage() {
         </div>
         <div className="text-center text-sm text-slate-500 mt-8">
           Last Updated: January 2026
+        </div>
         </div>
       </main>
       <div className="container mx-auto px-4">
