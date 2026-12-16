@@ -51,6 +51,15 @@ const PATHS_WITH_EXISTING_FAQ = new Set([
 function pathHasExistingFaq(pathname: string): boolean {
   if (PATHS_WITH_EXISTING_FAQ.has(pathname)) return true;
   if (/^\/neighborhoods\/[^/]+$/.test(pathname)) return true;
+  if (/^\/sellers\/[^/]+$/.test(pathname)) return true;
+  if (pathname.startsWith("/market-")) return true;
+  if (
+    pathname === "/relocation" ||
+    pathname === "/investment-properties" ||
+    pathname === "/why-berkshire-hathaway"
+  ) {
+    return true;
+  }
   return false;
 }
 
