@@ -214,7 +214,7 @@ export default function SellersPage() {
         <ContentImageSection
           h2="Specialized Paths for Every Seller"
           lead="Move-up, downsize, divorce/probate, or relocate—each path needs a different timing and equity strategy. Choose your guide, then book a listing consultation."
-          imageKey="mission"
+          imageKey="story"
           imageSide="right"
           tone="dark"
           calendlyHeadline="Get a listing strategy with Dr. Jan"

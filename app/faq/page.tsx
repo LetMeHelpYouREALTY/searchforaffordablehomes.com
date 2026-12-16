@@ -172,7 +172,7 @@ export default function FAQPage() {
           brandEyebrow="Search for Affordable Homes · FAQ"
           h1="Affordable Homes FAQ with Luxury Realtor Answers"
           subhead="Direct answers on payment-fit buying, selling, relocating, and working with Dr. Jan Duffy across Las Vegas, Henderson, and Summerlin."
-          imageKey="mission"
+          imageKey="services"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"
         />

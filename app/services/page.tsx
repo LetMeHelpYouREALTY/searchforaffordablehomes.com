@@ -196,7 +196,7 @@ export default function ServicesPage() {
         <ContentImageSection
           h2="Book the Right Conversation"
           lead={`${agentInfo.name} · ${officeInfo.address.full} · ${agentInfo.phone}`}
-          imageKey="mission"
+          imageKey="services"
           imageSide="right"
           tone="dark"
           blocks={[

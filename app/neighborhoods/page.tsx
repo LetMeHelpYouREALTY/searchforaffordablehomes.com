@@ -235,7 +235,7 @@ export default function NeighborhoodsPage() {
         <ContentImageSection
           h2="How We Compare Neighborhoods"
           lead="Luxury-level buyer advocacy means corridor facts, not slogans. Dr. Jan Duffy compares median price bands, typical square footage, amenity density, and drive times so your shortlist matches what you can close."
-          imageKey="mission"
+          imageKey="heroNeighborhood"
           blocks={[
             {
               h3: "Payment band first",

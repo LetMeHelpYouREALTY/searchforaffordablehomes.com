@@ -218,7 +218,7 @@ export default function LuxuryHomesPage() {
         <ContentImageSection
           h2="Dual Expertise, One Standard of Care"
           lead="Luxury buyers expect discretion and flawless execution. Affordable-home buyers deserve the same offer rigor. Dr. Jan Duffy does not run a discount process for payment-fit purchases—or a disconnected boutique for $1M+ deals."
-          imageKey="mission"
+          imageKey="heroLuxuryService"
           blocks={[
             {
               h3: "Primary CTA: affordable search",

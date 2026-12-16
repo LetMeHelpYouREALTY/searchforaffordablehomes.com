@@ -102,7 +102,7 @@ export default async function Home() {
         <ContentImageSection
           h2="How Dr. Jan Duffy Finds Affordable Homes"
           lead="You get luxury-level buyer advocacy aimed at payment-fit inventory—not a discount process. Dr. Jan reverse-engineers list price from the monthly payment you can sustain, then filters live MLS and off-market options."
-          imageKey="mission"
+          imageKey="houseDetail"
           imageSide="left"
           blocks={[
             {

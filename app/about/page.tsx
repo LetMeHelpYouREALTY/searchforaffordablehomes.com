@@ -123,7 +123,7 @@ export default function AboutPage() {
         <ContentImageSection
           h2="Why Buyers Hire Dr. Jan to Search for Affordable Homes"
           lead="Value-focused buyers still deserve white-glove representation. Dr. Jan treats every payment-fit purchase with the same offer discipline, disclosure review, and negotiation rigor used on luxury transactions."
-          imageKey="mission"
+          imageKey="story"
           blocks={[
             {
               h3: "Payment-first shortlists",

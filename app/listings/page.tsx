@@ -208,7 +208,7 @@ export default function ListingsPage() {
         <ContentImageSection
           h2="How to Use These Listings"
           lead="Sticker price is only the start. Dr. Jan Duffy reverse-engineers list price from your monthly payment, then shortlists homes you can actually close—across affordable corridors and luxury addresses."
-          imageKey="mission"
+          imageKey="houseDetail"
           blocks={[
             {
               h3: "Payment-first filters",

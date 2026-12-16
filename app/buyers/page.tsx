@@ -124,7 +124,7 @@ export default function BuyersPage() {
         <ContentImageSection
           h2="Why Affordable-Home Buyers Still Need a Luxury Buyer’s Agent"
           lead="Builders and listing agents work for someone else. Your agent works for your payment comfort, contingencies, and long-term equity."
-          imageKey="mission"
+          imageKey="houseDetail"
           blocks={[
             {
               h3: "Full MLS + off-market",
