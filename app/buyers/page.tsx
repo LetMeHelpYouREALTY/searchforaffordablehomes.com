@@ -1,6 +1,4 @@
-import Navbar from "@/components/layouts/Navbar";
-import Footer from "@/components/layouts/Footer";
-import RealScoutListings from "@/components/realscout/RealScoutListings";
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Phone,
@@ -10,544 +8,254 @@ import {
   Key,
   CheckCircle,
   DollarSign,
-  Shield,
-  MapPin,
-  TrendingUp,
-  Users,
-  Award,
-  Clock,
-  ArrowRight,
 } from "lucide-react";
-import type { Metadata } from "next";
+import Navbar from "@/components/layouts/Navbar";
+import Footer from "@/components/layouts/Footer";
+import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import ContentImageSection from "@/components/sections/ContentImageSection";
+import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
 import CalendlyBookingSection from "@/components/calendly/CalendlyBookingSection";
-import BrandPortrait from "@/components/brand/BrandPortrait";
+import SchemaScript from "@/components/SchemaScript";
 import SectionExtras from "@/components/brand/SectionExtras";
+import InternalLinkHub from "@/components/seo/InternalLinkHub";
+import AuthorityLinks from "@/components/seo/AuthorityLinks";
+import { CALENDLY } from "@/lib/calendly";
+import { agentInfo, officeInfo } from "@/lib/site-config";
+import {
+  combineSchemas,
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateServiceSchema,
+  generateWebPageSchema,
+} from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Home Buying Guide Las Vegas",
+  title: "Buy Affordable Homes Las Vegas | Luxury Buyer Agent",
   description:
-    "Looking to buy a home in Las Vegas? Dr. Jan Duffy guides you through every step. Free buyer consultation. Call (702) 500-1942.",
-  keywords: [
-    "buy home Las Vegas",
-    "Las Vegas home buyer",
-    "Henderson homes for sale",
-    "first time home buyer Las Vegas",
-    "California relocation Las Vegas",
-    "55+ communities Las Vegas",
-  ],
+    "Buy an affordable home in Las Vegas with luxury buyer agent Dr. Jan Duffy. Free buyer representation, payment-fit MLS search. Call (702) 500-1942.",
 };
 
-const buyerSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Home Buying Services Las Vegas",
-  provider: {
-    "@type": "RealEstateAgent",
-    name: "Dr. Jan Duffy - Berkshire Hathaway HomeServices Nevada Properties",
-    telephone: "+17025001942",
+const faqs = [
+  {
+    question: "How does Dr. Jan Duffy help buyers find affordable homes?",
+    answer:
+      "She defines payment comfort first, filters live MLS and off-market options, sets RealScout alerts, coordinates showings, and negotiates offers with luxury-level diligence.",
   },
-  areaServed: "Las Vegas, Henderson, Summerlin, Clark County NV",
-  serviceType: "Buyer Representation",
-};
+  {
+    question: "Does a buyer’s agent cost me money?",
+    answer:
+      "Buyer representation is typically paid from the seller’s side of the commission. Dr. Jan explains compensation before you sign a buyer agreement.",
+  },
+  {
+    question: "What should I do before touring affordable homes?",
+    answer:
+      "Get a lender pre-approval, book a buyer consultation, and lock your monthly payment target so tours stay inside homes you can actually close.",
+  },
+];
 
 const buyingSteps = [
   {
     icon: DollarSign,
-    title: "Get Pre-Approved for Financing",
-    description:
-      "Know your budget before you start looking. Dr. Jan connects you with trusted local lenders who offer competitive rates and programs for every situation—FHA, VA, conventional, and down payment assistance programs.",
+    h3: "Get payment-clear pre-approval",
+    body: "Know the monthly number you can sustain before you fall for a list price.",
   },
   {
     icon: Search,
-    title: "Define Your Priorities & Search",
-    description:
-      "Dr. Jan provides access to all MLS listings, off-market opportunities, and new construction. She'll help you identify which Las Vegas neighborhoods match your lifestyle while setting up automated alerts so you never miss a new listing.",
+    h3: "Search affordable MLS inventory",
+    body: "Dr. Jan tunes RealScout filters to your band across Las Vegas and Henderson.",
   },
   {
     icon: FileText,
-    title: "Tour Properties & Make an Offer",
-    description:
-      "Dr. Jan's market expertise ensures your offer is competitive yet protects your interests. She negotiates on your behalf to get the best price and terms possible, with contingencies that protect you.",
+    h3: "Tour with comps in hand",
+    body: "Showings include recent sales context so you decide with data.",
   },
   {
     icon: Home,
-    title: "Due Diligence & Inspections",
-    description:
-      "Coordinate home inspections, review disclosures, and ensure you understand exactly what you're buying. Dr. Jan helps negotiate repairs or credits if issues arise during the inspection period.",
+    h3: "Offer & due diligence",
+    body: "Negotiation, inspections, and repair credits protect your equity.",
   },
   {
     icon: Key,
-    title: "Close & Get Your Keys",
-    description:
-      "Dr. Jan coordinates with lenders, title, and escrow to ensure a smooth closing. The typical closing process takes 30-45 days from offer acceptance—then you get the keys to your new Las Vegas home!",
+    h3: "Close with clarity",
+    body: "Coordination through escrow until keys are in your hand.",
   },
 ];
 
-const neighborhoods = [
-  {
-    name: "Summerlin",
-    price: "$625K",
-    description: "Master-planned community with Red Rock views",
-  },
-  {
-    name: "Henderson",
-    price: "$485K",
-    description: "Master-planned communities and parks",
-  },
-  {
-    name: "Green Valley",
-    price: "$520K",
-    description: "Established with mature landscaping",
-  },
-  {
-    name: "The Ridges",
-    price: "$2.5M",
-    description: "Ultra-luxury guard-gated estates",
-  },
-  {
-    name: "North Las Vegas",
-    price: "$385K",
-    description: "Affordable new construction",
-  },
-  {
-    name: "Southern Highlands",
-    price: "$750K",
-    description: "Golf course community",
-  },
-];
+const pageSchemas = combineSchemas(
+  generateWebPageSchema({
+    name: "Buy Affordable Homes Las Vegas — Luxury Buyer Agent",
+    description:
+      "Buyer representation from Dr. Jan Duffy focused on affordable homes with luxury-level advocacy.",
+    url: "/buyers",
+  }),
+  generateBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Buyers", url: "/buyers" },
+  ]),
+  generateServiceSchema({
+    name: "Affordable Homes Buyer Representation Las Vegas",
+    description:
+      "Luxury buyer agent services for searching and purchasing affordable homes.",
+    url: "/buyers",
+  }),
+  generateFAQSchema(faqs),
+);
 
 export default function BuyersPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buyerSchema) }}
-      />
+      <SchemaScript schema={pageSchemas} id="buyers-schema" />
       <Navbar />
-      <main className="pt-24 pb-16">
-        <div className="container mx-auto px-4">
-          {/* Hero */}
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-              Top 1% Las Vegas REALTOR®
+      <main>
+        <LuxuryPageHero
+          brandEyebrow="Search for Affordable Homes · Buyers"
+          h1="Buy Your Affordable Las Vegas Home with Luxury Advocacy"
+          subhead="Dr. Jan Duffy is your buyer’s agent for payment-fit MLS search—free representation for you in most transactions, white-glove process on every offer."
+          imageKey="heroAffordable"
+          primaryCalendlyUrl={CALENDLY.buyerConsultation}
+          primaryCalendlyText="Book Buyer Consultation"
+        />
+
+        <OfficeListingsUnderHero
+          title="Affordable Homes Ready to Tour"
+          subtitle="Live office listings — book a showing when a home clears your payment band."
+        />
+
+        <ContentImageSection
+          h2="Why Affordable-Home Buyers Still Need a Luxury Buyer’s Agent"
+          lead="Builders and listing agents work for someone else. Your agent works for your payment comfort, contingencies, and long-term equity."
+          imageKey="mission"
+          blocks={[
+            {
+              h3: "Full MLS + off-market",
+              body: "See what fits before the weekend open-house crowd does.",
+            },
+            {
+              h3: "Negotiation that protects you",
+              body: "Price, credits, and timelines structured for your risk tolerance.",
+            },
+            {
+              h3: "Lender & vendor network",
+              body: "Trusted local introductions without pressure tactics.",
+            },
+          ]}
+          calendlyHeadline="Book your buyer consultation"
+          calendlyUrl={CALENDLY.buyerConsultation}
+        />
+
+        <section className="bg-slate-50 py-16">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto mb-10 max-w-3xl text-center">
+              <h2 className="mb-3 font-serif text-3xl font-semibold text-slate-900">
+                The Affordable Homes Buying Path
+              </h2>
+              <p className="text-lg text-slate-600">
+                Five steps from payment clarity to keys with Dr. Jan Duffy.
+              </p>
             </div>
-            <div className="mb-6 flex justify-center">
-              <BrandPortrait size="lg" priority />
+            <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {buyingSteps.map(({ icon: Icon, h3, body }) => (
+                <div key={h3} className="border border-slate-200 bg-white p-6">
+                  <Icon className="mb-3 h-6 w-6 text-[#1e4fd6]" />
+                  <h3 className="mb-2 text-lg font-semibold text-slate-900">
+                    {h3}
+                  </h3>
+                  <p className="text-sm text-slate-600">{body}</p>
+                </div>
+              ))}
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6">
-              Buy Your Las Vegas Home with Confidence
-            </h1>
-            <p className="text-xl text-slate-600 mb-8">
-              When you work with Dr. Jan Duffy as your buyer's agent, you're
-              backed by a Top 1% Las Vegas REALTOR®—and it costs you nothing.
-              The seller pays the commission, but the representation is yours.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4 text-sm text-slate-500">
-              <span className="flex items-center">
-                <CheckCircle className="h-4 w-4 text-green-500 mr-1" /> Free
-                Buyer Representation
-              </span>
-              <span className="flex items-center">
-                <CheckCircle className="h-4 w-4 text-green-500 mr-1" /> Full MLS
-                Access
-              </span>
-              <span className="flex items-center">
-                <CheckCircle className="h-4 w-4 text-green-500 mr-1" /> Expert
-                Negotiation
-              </span>
+            <div className="mx-auto max-w-5xl">
+              <SectionExtras
+                headline="Ready to tour? Schedule a showing"
+                url={CALENDLY.showing}
+                buttonText="Schedule a Showing"
+              />
             </div>
           </div>
+        </section>
 
-          <RealScoutListings />
-
-          {/* Value Prop */}
-          <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
-            <div className="grid md:grid-cols-2 gap-8 items-center">
-              <div>
-                <h2 className="text-3xl font-bold mb-4">
-                  Why You Need a Buyer's Agent
-                </h2>
-                <p className="text-slate-300 mb-6">
-                  Here's what many buyers don't know: having your own agent
-                  costs you nothing. The seller pays the commission, but the
-                  representation is yours. Buyer's agents protect your
-                  interests, not the seller's. In a competitive market like Las
-                  Vegas, having expert representation can mean the difference
-                  between winning your dream home and losing out.
-                </p>
-                <ul className="space-y-2">
-                  {[
-                    "Full MLS access + off-market opportunities",
-                    "Expert negotiation on your behalf",
-                    "Contract and disclosure review",
-                    "Inspection coordination and repair negotiation",
-                    "Lender and service provider referrals",
-                    "Local market expertise since 1983",
-                  ].map((item) => (
-                    <li key={item} className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-green-400 mr-2 flex-shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="bg-slate-800 rounded-lg p-8 text-center">
-                <Shield className="h-16 w-16 text-blue-400 mx-auto mb-4" />
-                <p className="text-2xl font-bold mb-2">
-                  Your Agent, Your Advocate
-                </p>
-                <p className="text-slate-400 mb-4">
-                  Dr. Jan Duffy works exclusively for your interests throughout
-                  the entire transaction—from the first showing to the closing
-                  table and beyond.
-                </p>
-                <div className="text-sm text-slate-500">
-                  In real estate since 1983 | $127M+ in transactions
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Buying Process */}
-          <section className="mb-16 max-w-5xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              The Home Buying Process in Las Vegas
-            </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              Buying a home is one of the most significant financial decisions
-              you'll make. Understanding the process helps reduce stress and
-              ensures you're prepared at each step. Here's what to expect when
-              purchasing a home in Las Vegas with Dr. Jan Duffy.
-            </p>
-            <div className="space-y-6">
-              {buyingSteps.map((step, index) => {
-                const Icon = step.icon;
-                return (
-                  <div
-                    key={step.title}
-                    className="flex gap-6 items-start bg-white border border-slate-200 rounded-lg p-6"
-                  >
-                    <div className="flex-shrink-0">
-                      <div className="bg-blue-100 rounded-full p-4 w-16 h-16 flex items-center justify-center">
-                        <Icon className="h-8 w-8 text-blue-600" />
-                      </div>
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-3 mb-2">
-                        <span className="bg-blue-600 text-white text-sm font-bold px-3 py-1 rounded-full">
-                          Step {index + 1}
-                        </span>
-                        <h3 className="text-xl font-bold text-slate-900">
-                          {step.title}
-                        </h3>
-                      </div>
-                      <p className="text-slate-600">{step.description}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Neighborhood Guide */}
-          <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              Las Vegas Neighborhoods for Home Buyers
-            </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              Las Vegas offers diverse neighborhoods for every lifestyle and
-              budget. Whether you're seeking luxury estates in guard-gated
-              communities, family homes near nearby public schools, or
-              affordable new construction, Dr. Jan helps you find the perfect
-              neighborhood. Here's a quick guide to median prices and what each
-              area offers.
-            </p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {neighborhoods.map((neighborhood) => (
-                <div
-                  key={neighborhood.name}
-                  className="bg-white rounded-lg p-4 border border-slate-200"
+        <ContentImageSection
+          h2="Buyer Paths That Lead to Affordable Homes"
+          lead="Choose the guide that matches your situation, then return to live MLS listings under every hero."
+          imageKey="services"
+          imageSide="right"
+          tone="dark"
+          calendlyHeadline="Free 15-minute market strategy call"
+          calendlyUrl={CALENDLY.marketStrategy}
+        >
+          <ul className="mb-4 space-y-3">
+            {[
+              {
+                href: "/buyers/first-time-buyers",
+                label: "First-time buyers playbook",
+              },
+              {
+                href: "/affordable-homes/under-400k",
+                label: "Homes under $400K",
+              },
+              {
+                href: "/buyers/california-relocator",
+                label: "California relocators",
+              },
+              {
+                href: "/affordable-homes",
+                label: "Affordable homes pillar guide",
+              },
+            ].map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-flex items-center text-amber-200/90 no-underline hover:text-white hover:underline"
                 >
-                  <div className="flex justify-between items-center mb-2">
-                    <h3 className="font-bold text-slate-900">
-                      {neighborhood.name}
-                    </h3>
-                    <span className="text-blue-600 font-semibold">
-                      {neighborhood.price}
-                    </span>
-                  </div>
-                  <p className="text-slate-600 text-sm">
-                    {neighborhood.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <div className="text-center mt-6">
-              <Link
-                href="/neighborhoods"
-                className="text-blue-600 font-semibold hover:text-blue-700 inline-flex items-center"
-              >
-                Explore All Neighborhoods{" "}
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Link>
-            </div>
-          </section>
+                  <CheckCircle className="mr-2 h-4 w-4" />
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </ContentImageSection>
 
-          {/* Buyer Types */}
-          <section className="mb-16 max-w-5xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              Specialized Guidance for Every Buyer
+        <section className="bg-white py-16">
+          <div className="container mx-auto max-w-4xl px-4">
+            <h2 className="mb-6 font-serif text-3xl font-semibold text-slate-900">
+              Buyer FAQ
             </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              Different buyers have different needs. A first-time buyer needs
-              education and hand-holding through the process. A California
-              relocator needs tax guidance and neighborhood matching. A luxury
-              buyer needs discretion and access. Dr. Jan Duffy tailors her
-              approach to match your specific situation and goals.
-            </p>
-            <div className="grid md:grid-cols-3 gap-6">
-              <Link
-                href="/buyers/california-relocator"
-                className="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-lg transition-shadow group"
-              >
-                <div className="text-3xl mb-4">🌴</div>
-                <h3 className="font-bold text-lg text-slate-900 mb-2 group-hover:text-blue-600">
-                  California Relocators
-                </h3>
-                <p className="text-slate-600 text-sm mb-3">
-                  0% state income tax, 40-60% lower home prices. See what your
-                  CA equity buys in Las Vegas. Dr. Jan specializes in helping
-                  California families transition to Nevada.
-                </p>
-                <span className="text-blue-600 font-semibold text-sm">
-                  Learn More →
-                </span>
-              </Link>
-              <Link
-                href="/buyers/first-time-buyers"
-                className="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-lg transition-shadow group"
-              >
-                <div className="text-3xl mb-4">🔑</div>
-                <h3 className="font-bold text-lg text-slate-900 mb-2 group-hover:text-blue-600">
-                  First-Time Buyers
-                </h3>
-                <p className="text-slate-600 text-sm mb-3">
-                  Down payment assistance programs, FHA/VA loans, and builder
-                  incentives explained. Step-by-step guidance through your first
-                  home purchase.
-                </p>
-                <span className="text-blue-600 font-semibold text-sm">
-                  Learn More →
-                </span>
-              </Link>
-              <Link
-                href="/buyers/luxury-homes-las-vegas"
-                className="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-lg transition-shadow group"
-              >
-                <div className="text-3xl mb-4">💎</div>
-                <h3 className="font-bold text-lg text-slate-900 mb-2 group-hover:text-blue-600">
-                  Luxury Home Buyers
-                </h3>
-                <p className="text-slate-600 text-sm mb-3">
-                  $1M+ properties with discrete service. The Ridges, MacDonald
-                  Highlands, Southern Highlands, and Las Vegas Strip views.
-                  Off-market opportunities available.
-                </p>
-                <span className="text-blue-600 font-semibold text-sm">
-                  Learn More →
-                </span>
-              </Link>
-            </div>
-          </section>
-
-          {/* Why Dr. Jan */}
-          <section className="mb-16 max-w-5xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              Why Buy with Dr. Jan Duffy
-            </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              Not all real estate agents are created equal. When you choose Dr.
-              Jan Duffy, you're choosing an agent known for trust, ethical
-              standards, and results.
-            </p>
-            <div className="grid md:grid-cols-4 gap-6">
-              <div className="text-center">
-                <div className="bg-blue-100 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <Award className="h-7 w-7 text-blue-600" />
-                </div>
-                <h3 className="font-bold text-slate-900 mb-2">Trusted Agent</h3>{" "}
-                <p className="text-slate-600 text-sm">
-                  {" "}
-                  Top 1% Las Vegas REALTOR®{" "}
-                </p>
-              </div>
-              <div className="text-center">
-                <div className="bg-blue-100 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <Users className="h-7 w-7 text-blue-600" />
-                </div>
-                <h3 className="font-bold text-slate-900 mb-2">
-                  Global Network
-                </h3>
-                <p className="text-slate-600 text-sm">
-                  A nationwide referral network for seamless relocations
-                </p>
-              </div>
-              <div className="text-center">
-                <div className="bg-blue-100 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <MapPin className="h-7 w-7 text-blue-600" />
-                </div>
-                <h3 className="font-bold text-slate-900 mb-2">
-                  Local Expertise
-                </h3>
-                <p className="text-slate-600 text-sm">
-                  Dr. Jan has been in real estate since 1983 with $127M+ in
-                  transactions
-                </p>
-              </div>
-              <div className="text-center">
-                <div className="bg-blue-100 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <TrendingUp className="h-7 w-7 text-blue-600" />
-                </div>
-                <h3 className="font-bold text-slate-900 mb-2">
-                  Expert Negotiation
-                </h3>
-                <p className="text-slate-600 text-sm">
-                  500+ successful transactions mean proven negotiation skills
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Expert Quote */}
-          <section className="mb-16 max-w-4xl mx-auto">
-            <div className="bg-slate-50 rounded-lg p-8">
-              <blockquote className="text-lg text-slate-700 italic mb-4">
-                "My job isn't just to show you houses—it's to make sure you
-                don't overpay, that you understand what you're buying, and that
-                you're protected through every step of the transaction. That's
-                what real representation means. I treat every client like family
-                and won't stop until we find the right home for your needs."
-              </blockquote>
-              <cite className="text-slate-900 font-semibold">
-                — Dr. Jan Duffy, REALTOR® | In Real Estate Since 1983
-              </cite>
-            </div>
-          </section>
-
-          {/* Market Stats */}
-          <section className="mb-16 bg-blue-600 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
-            <h2 className="text-2xl font-bold mb-4 text-center">
-              Las Vegas Buyer Market Statistics | January 2026
-            </h2>
-            <p className="text-blue-100 text-center max-w-3xl mx-auto mb-8">
-              Understanding the current market helps you make informed decisions
-              about timing, pricing, and negotiation strategies. Here's a
-              snapshot of what buyers are facing in the Las Vegas market right
-              now.
-            </p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              <div className="text-center">
-                <div className="text-3xl font-bold mb-1">$450K</div>
-                <div className="text-blue-200 text-sm">Median Home Price</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold mb-1">4,850</div>
-                <div className="text-blue-200 text-sm">Active Listings</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold mb-1">28 Days</div>
-                <div className="text-blue-200 text-sm">Avg. Days on Market</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold mb-1">+4.2%</div>
-                <div className="text-blue-200 text-sm">Year-Over-Year</div>
-              </div>
-            </div>
-          </section>
-
-          {/* FAQ */}
-          <section className="mb-16 max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              Frequently Asked Questions About Buying in Las Vegas
-            </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              Get answers to the most common questions from Las Vegas home
-              buyers. If you don't see your question here, call Dr. Jan Duffy at
-              (702) 500-1942 for a free consultation.
-            </p>
             <div className="space-y-4">
-              {[
-                {
-                  q: "How much do I need for a down payment in Las Vegas?",
-                  a: "Down payments vary by loan type: FHA requires 3.5%, conventional loans typically 3-20%, VA loans 0% for eligible veterans, and USDA loans 0% for rural areas. Nevada also offers down payment assistance programs for first-time buyers. Dr. Jan can connect you with lenders who specialize in low down payment programs.",
-                },
-                {
-                  q: "Should I get pre-approved before looking at homes?",
-                  a: "Yes! Pre-approval shows sellers you're serious and gives you a clear budget. In competitive situations, pre-approved buyers have a significant advantage. The process typically takes 1-3 days with proper documentation.",
-                },
-                {
-                  q: "Does Dr. Jan help with new construction purchases?",
-                  a: "Yes! Dr. Jan provides free representation for new construction purchases from builders like Toll Brothers, Lennar, and Century Communities. The builder pays her commission, but she works for you—reviewing contracts, negotiating upgrades, and protecting your interests during the build process.",
-                },
-                {
-                  q: "What if I'm relocating from another state?",
-                  a: "A nationwide referral network makes relocations seamless. Dr. Jan can coordinate with agents in your current city while helping you find the perfect Las Vegas home remotely through virtual tours and video calls.",
-                },
-                {
-                  q: "How competitive is the Las Vegas housing market?",
-                  a: "The Las Vegas market is moderately competitive with 2.1 months of inventory—a slight seller's market. Well-priced homes in desirable areas like Summerlin and Henderson often receive multiple offers within the first week. Having a pre-approval and experienced agent gives you a significant advantage.",
-                },
-                {
-                  q: "What are the best neighborhoods for families in Las Vegas?",
-                  a: "Summerlin, Henderson (Green Valley, Inspirada), and Centennial Hills are top choices for families, offering nearby public schools, parks, and community amenities. Dr. Jan can match you with the right neighborhood based on your priorities—schools, commute, budget, and lifestyle.",
-                },
-              ].map((faq, index) => (
-                <div key={index} className="bg-slate-50 rounded-lg p-6">
-                  <h3 className="font-bold text-slate-900 mb-2">{faq.q}</h3>
-                  <p className="text-slate-600">{faq.a}</p>
+              {faqs.map((faq) => (
+                <div key={faq.question} className="border border-slate-200 p-5">
+                  <h3 className="mb-2 font-semibold text-slate-900">
+                    {faq.question}
+                  </h3>
+                  <p className="text-slate-600">{faq.answer}</p>
                 </div>
               ))}
             </div>
-          </section>
-
-          {/* CTA */}
-          <section className="text-center bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Ready to Find Your Las Vegas Home?
-            </h2>
-            <p className="text-xl text-slate-300 mb-8">
-              Questions about buying in Las Vegas? Call or text Dr. Jan Duffy
-              for a free buyer consultation. Get expert guidance from Dr. Jan
-              Duffy—the seller pays the commission, so representation is free
-              for you.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="mt-10 bg-[#1e4fd6] p-8 text-center text-white">
+              <h2 className="mb-3 font-serif text-2xl font-semibold">
+                Talk to Your Buyer’s Agent
+              </h2>
+              <p className="mb-4 text-blue-100">
+                {agentInfo.name} · {officeInfo.address.full}
+              </p>
               <a
-                href="tel:+17025001942"
-                className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-md font-bold text-lg transition-colors"
+                href={agentInfo.phoneTel}
+                className="inline-flex items-center rounded-md bg-white px-6 py-3 font-semibold text-[#1e4fd6] no-underline hover:no-underline"
               >
-                <Phone className="h-5 w-5 mr-2" />
-                Call (702) 500-1942
+                <Phone className="mr-2 h-5 w-5" />
+                {agentInfo.phone}
               </a>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center bg-slate-700 hover:bg-slate-600 text-white px-8 py-4 rounded-md font-bold text-lg transition-colors"
-              >
-                Schedule Consultation
-              </Link>
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
 
-        {/* Last Updated */}
-        <div className="text-center text-sm text-slate-500 mt-8">
-          Last Updated: January 2026
-        </div>
+        <InternalLinkHub />
+        <AuthorityLinks />
+        <CalendlyBookingSection
+          url={CALENDLY.buyerConsultation}
+          title="Book Your Affordable Homes Buyer Consultation"
+          subtitle="30 minutes with Dr. Jan Duffy — payment plan, corridors, and MLS next steps."
+        />
       </main>
-      <div className="container mx-auto px-4">
-        <SectionExtras headline="Talk affordable homes with Dr. Jan" />
-      </div>
-      <CalendlyBookingSection />
       <Footer />
     </>
   );

@@ -1,529 +1,234 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CheckCircle, Phone } from "lucide-react";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
-import RealScoutListings from "@/components/realscout/RealScoutListings";
-import Link from "next/link";
-import {
-  Phone,
-  Mail,
-  Award,
-  Users,
-  Home,
-  TrendingUp,
-  CheckCircle,
-  MapPin,
-  Shield,
-  Star,
-  Clock,
-  ArrowRight,
-} from "lucide-react";
-import type { Metadata } from "next";
+import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import ContentImageSection from "@/components/sections/ContentImageSection";
+import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
 import CalendlyBookingSection from "@/components/calendly/CalendlyBookingSection";
-import BrandPortrait from "@/components/brand/BrandPortrait";
+import SchemaScript from "@/components/SchemaScript";
 import SectionExtras from "@/components/brand/SectionExtras";
+import InternalLinkHub from "@/components/seo/InternalLinkHub";
+import AuthorityLinks from "@/components/seo/AuthorityLinks";
+import { CALENDLY } from "@/lib/calendly";
+import { agentInfo, officeInfo, agentStats } from "@/lib/site-config";
+import {
+  combineSchemas,
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateWebPageSchema,
+} from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "About Dr. Jan Duffy | Las Vegas",
+  title: "About Dr. Jan Duffy | Luxury Realtor for Affordable Homes",
   description:
-    "Meet Dr. Jan Duffy, your trusted agent. In real estate since 1983, $127M+ in transactions, Henderson & Summerlin specialist. Call (702) 500-1942.",
+    "Meet Dr. Jan Duffy — luxury realtor hyper-focused on helping buyers search for affordable homes in Las Vegas, Henderson, and Summerlin. Call (702) 500-1942.",
   keywords: [
     "Dr. Jan Duffy",
     "Las Vegas realtor",
+    "affordable homes realtor",
+    "luxury realtor Las Vegas",
     "Henderson real estate agent",
-    "Summerlin realtor",
   ],
 };
 
-// Person Schema for Dr. Jan Duffy
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  name: "Dr. Jan Duffy",
-  jobTitle: "REALTOR®",
-  description:
-    "Licensed real estate agent serving Las Vegas, Henderson, and Summerlin, in real estate since 1983.",
-  telephone: "+17025001942",
-  email: "homes@heyberkshire.com",
-  url: "https://www.searchforaffordablehomes.com/about",
-  worksFor: {
-    "@type": "RealEstateAgent",
-    name: "Berkshire Hathaway HomeServices Nevada Properties",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "8850 W. Sunset, Suite 200",
-      addressLocality: "Las Vegas",
-      addressRegion: "NV",
-      postalCode: "89148",
+const faqs = [
+  {
+    question: "Who is Dr. Jan Duffy?",
+    answer:
+      "Dr. Jan Duffy is a REALTOR® (license S.0197614.LLC) with Berkshire Hathaway HomeServices Nevada Properties. She provides luxury-level buyer and seller representation with a hyper-focus on searching for affordable homes across Las Vegas, Henderson, and Summerlin.",
+  },
+  {
+    question: "What does luxury realtor service mean for affordable homes?",
+    answer:
+      "It means payment-first MLS filtering, white-glove negotiation, inspection leverage, and clear communication—the same process used on higher-priced deals, applied to value-focused purchases.",
+  },
+  {
+    question: "How do I contact Dr. Jan Duffy?",
+    answer:
+      "Call (702) 500-1942, book a Calendly buyer consultation, or visit 8850 W. Sunset, Suite 200, Las Vegas, NV 89148.",
+  },
+];
+
+const pageSchemas = combineSchemas(
+  generateWebPageSchema({
+    name: "About Dr. Jan Duffy — Luxury Realtor for Affordable Homes",
+    description:
+      "About Dr. Jan Duffy and her luxury realtor services for finding affordable homes in Las Vegas.",
+    url: "/about",
+  }),
+  generateBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "About", url: "/about" },
+  ]),
+  generateFAQSchema(faqs),
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://www.searchforaffordablehomes.com/#person",
+    name: "Dr. Jan Duffy",
+    jobTitle: "REALTOR®",
+    telephone: "+1-702-500-1942",
+    email: agentInfo.email,
+    url: "https://www.searchforaffordablehomes.com/about",
+    image:
+      "https://www.searchforaffordablehomes.com/images/agent/dr-jan-duffy-portrait.png",
+    worksFor: {
+      "@type": "RealEstateAgent",
+      name: officeInfo.name,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: officeInfo.address.street,
+        addressLocality: officeInfo.address.city,
+        addressRegion: officeInfo.address.state,
+        postalCode: officeInfo.address.zip,
+      },
     },
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "Real Estate License",
+      identifier: agentInfo.license,
+    },
+    knowsAbout: [
+      "Affordable homes Las Vegas",
+      "Payment-fit MLS search",
+      "Buyer representation",
+      "Henderson real estate",
+      "Summerlin real estate",
+    ],
   },
-  hasCredential: {
-    "@type": "EducationalOccupationalCredential",
-    credentialCategory: "Real Estate License",
-    credentialNumber: "S.0197614.LLC",
-  },
-  knowsAbout: [
-    "Las Vegas real estate",
-    "Henderson properties",
-    "Summerlin homes",
-    "Luxury real estate",
-    "Investment properties",
-    "55+ communities",
-    "California relocation",
-  ],
-};
-
-const specializations = [
-  {
-    title: "Residential Home Sales",
-    description:
-      "Single-family homes, condos, and townhomes throughout Las Vegas and Henderson",
-  },
-  {
-    title: "Luxury Properties ($1M+)",
-    description:
-      "The Ridges, MacDonald Highlands, Southern Highlands, and other guard-gated communities",
-  },
-  {
-    title: "New Construction",
-    description:
-      "Free buyer representation with Toll Brothers, Lennar, Century Communities, and more",
-  },
-  {
-    title: "Investment Properties",
-    description:
-      "Rental properties, fix-and-flip opportunities, and portfolio building",
-  },
-  {
-    title: "55+ Active Adult Communities",
-    description:
-      "Sun City Summerlin, Sun City Anthem, Del Webb Lake Las Vegas expertise",
-  },
-  {
-    title: "California Relocation",
-    description:
-      "Helping CA families transition to Nevada's tax advantages and lower costs",
-  },
-];
-
-const areasServed = [
-  "Las Vegas",
-  "Henderson",
-  "Summerlin",
-  "Green Valley",
-  "North Las Vegas",
-  "Southern Highlands",
-  "Skye Canyon",
-  "Centennial Hills",
-  "The Ridges",
-  "Inspirada",
-  "Mountains Edge",
-  "Spring Valley",
-];
+);
 
 export default function AboutPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-      />
+      <SchemaScript schema={pageSchemas} id="about-schema" />
       <Navbar />
-      <main className="pt-24 pb-16">
-        <div className="container mx-auto px-4">
-          {/* Hero Section */}
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-              Top 1% Las Vegas REALTOR®
-            </div>
-            <div className="mb-6 flex justify-center">
-              <BrandPortrait size="lg" priority />
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6">
-              Meet Your Las Vegas REALTOR®
-            </h1>
-            <p className="text-xl text-slate-600">
-              Dr. Jan Duffy, Top 1% Las Vegas REALTOR®, has been in real estate
-              since 1983. Whether you're buying, selling, investing, or
-              relocating, you'll receive expert guidance with integrity and
-              professionalism.
-            </p>
-          </div>
+      <main>
+        <LuxuryPageHero
+          brandEyebrow="Search for Affordable Homes · About"
+          h1="Dr. Jan Duffy — Luxury Realtor for Affordable Homes"
+          subhead={`In real estate since 1983. ${agentStats.transactionsClosed}+ transactions and ${agentStats.volumeClosed} closed. Hyper-focused on helping buyers search for affordable homes without cutting corners on advocacy.`}
+          imageKey="about"
+          primaryCalendlyUrl={CALENDLY.buyerConsultation}
+          primaryCalendlyText="Book Buyer Consultation"
+        />
 
-          <RealScoutListings />
+        <OfficeListingsUnderHero
+          title="Homes Dr. Jan Helps Buyers Find Right Now"
+          subtitle="Live MLS office listings tuned for affordable, payment-fit searches."
+        />
 
-          {/* Agent Profile */}
-          <section className="mb-16">
-            <div className="grid md:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
-              <div>
-                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-                  Dr. Jan Duffy
-                </h2>
-                <p className="text-lg text-blue-600 mb-6">
-                  Top 1% Las Vegas REALTOR® | In Real Estate Since 1983
-                </p>
+        <ContentImageSection
+          h2="Why Buyers Hire Dr. Jan to Search for Affordable Homes"
+          lead="Value-focused buyers still deserve white-glove representation. Dr. Jan treats every payment-fit purchase with the same offer discipline, disclosure review, and negotiation rigor used on luxury transactions."
+          imageKey="mission"
+          blocks={[
+            {
+              h3: "Payment-first shortlists",
+              body: "She reverse-engineers list price from the monthly payment you can sustain—then filters RealScout MLS inventory.",
+            },
+            {
+              h3: "Direct access",
+              body: "Call (702) 500-1942. She answers her own phone and owns the next step.",
+            },
+            {
+              h3: "Berkshire Hathaway platform",
+              body: "Global brand resources with local Las Vegas execution through BHHS Nevada Properties.",
+            },
+          ]}
+          calendlyHeadline="Start with a buyer consultation"
+          calendlyUrl={CALENDLY.buyerConsultation}
+        />
 
-                <div className="prose prose-lg text-slate-700 mb-8 space-y-4">
-                  <p>
-                    When you choose to work with me, you're choosing trust,
-                    integrity, and excellence. I bring world-class resources and
-                    local expertise to every client I serve.
-                  </p>
-                  <p>
-                    I've been in real estate since 1983, closed $127M+ in
-                    transactions, and helped hundreds of families find their
-                    perfect home in Las Vegas, Henderson, Summerlin, and
-                    throughout Southern Nevada. My expertise spans luxury
-                    properties, new construction, investment real estate, 55+
-                    active adult communities, and relocations—particularly for
-                    California families seeking Nevada's tax advantages.
-                  </p>
-                  <p>
-                    What sets my practice apart? Financial strength and ethical
-                    standards. When you're making the biggest financial decision
-                    of your life, that trust matters. You deserve an agent who
-                    puts your interests first, provides honest advice, and has
-                    the resources to deliver exceptional results.
-                  </p>
-                  <p>
-                    I believe in treating every client like family. Whether
-                    you're a first-time buyer navigating the process for the
-                    first time, a luxury home seeker requiring discretion, or an
-                    investor building a rental portfolio, I provide the same
-                    level of dedication, expertise, and personalized attention.
-                    Real estate is more than a transaction—it's about helping
-                    people find their place in the world.
-                  </p>
-                </div>
+        <ContentImageSection
+          h2="Credentials That Back Every Affordable Home Search"
+          lead={`${officeInfo.address.full}. License ${agentInfo.license}. Average client rating ${agentStats.averageRating}/5 across ${agentStats.reviewCount}+ reviews.`}
+          imageKey="story"
+          imageSide="right"
+          tone="dark"
+          blocks={[
+            {
+              h3: "License & brokerage",
+              body: `${agentInfo.license} · ${agentInfo.brokerage}`,
+            },
+            {
+              h3: "Markets served",
+              body: "Las Vegas, Henderson, Summerlin, North Las Vegas, and surrounding Clark County corridors.",
+            },
+            {
+              h3: "Service mix",
+              body: "Affordable home search, first-time buyers, relocators, new construction buyer advocacy, and select luxury assignments.",
+            },
+          ]}
+          calendlyHeadline="Prefer a quick market read first?"
+          calendlyUrl={CALENDLY.marketStrategy}
+        />
 
-                {/* Contact Info */}
-                <div className="bg-slate-50 rounded-lg p-6 mb-8">
-                  <h3 className="font-bold text-slate-900 mb-4">
-                    Contact Dr. Jan Duffy
-                  </h3>
-                  <div className="space-y-3">
-                    <a
-                      href="tel:+17025001942"
-                      className="flex items-center text-slate-700 hover:text-blue-600"
-                    >
-                      <Phone className="h-5 w-5 mr-3 text-blue-600" />
-                      <span className="font-semibold">(702) 500-1942</span>
-                    </a>
-                    <a
-                      href="mailto:homes@heyberkshire.com"
-                      className="flex items-center text-slate-700 hover:text-blue-600"
-                    >
-                      <Mail className="h-5 w-5 mr-3 text-blue-600" />
-                      Homes@HeyBerkshire.com
-                    </a>
-                    <div className="flex items-start text-slate-700">
-                      <MapPin className="h-5 w-5 mr-3 text-blue-600 mt-0.5" />
-                      <address className="not-italic">
-                        8850 W. Sunset, Suite 200
-                        <br />
-                        Las Vegas, NV 89148
-                      </address>
-                    </div>
-                    <div className="flex items-center text-slate-700">
-                      <Clock className="h-5 w-5 mr-3 text-blue-600" />
-                      Mon-Fri 9am-6pm, Sat 10am-4pm, Sun by appointment
-                    </div>
-                  </div>
-                </div>
-
-                {/* Quote */}
-                <blockquote className="border-l-4 border-blue-600 pl-6 italic text-slate-700">
-                  "My job isn't just to show you houses—it's to make sure you
-                  don't overpay, that you understand what you're buying, and
-                  that you're protected through every step of the transaction. I
-                  treat every client like family and won't stop until we achieve
-                  your real estate goals."
-                  <cite className="block mt-2 text-slate-900 font-semibold not-italic">
-                    — Dr. Jan Duffy, REALTOR®
-                  </cite>
-                </blockquote>
-              </div>
-
-              {/* Stats & Credentials */}
-              <div className="space-y-6">
-                {/* Agent Photo Placeholder */}
-                <div className="bg-gradient-to-br from-blue-100 to-slate-100 rounded-lg p-8 aspect-square flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="text-6xl mb-4">👩‍💼</div>
-                    <p className="text-slate-600 font-semibold">
-                      Dr. Jan Duffy
-                    </p>
-                    <p className="text-sm text-slate-500">REALTOR®</p>
-                  </div>
-                </div>
-
-                {/* Stats Grid */}
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-blue-50 rounded-lg p-6 text-center">
-                    <div className="text-3xl font-bold text-blue-600 mb-1">
-                      Since 1983
-                    </div>{" "}
-                    <div className="text-sm text-slate-600">In Real Estate</div>
-                  </div>
-                  <div className="bg-blue-50 rounded-lg p-6 text-center">
-                    <div className="text-3xl font-bold text-blue-600 mb-1">
-                      $127M+
-                    </div>
-                    <div className="text-sm text-slate-600">Volume Closed</div>
-                  </div>
-                  <div className="bg-blue-50 rounded-lg p-6 text-center">
-                    <div className="text-3xl font-bold text-blue-600 mb-1">
-                      500+
-                    </div>
-                    <div className="text-sm text-slate-600">Transactions</div>
-                  </div>
-                  <div className="bg-blue-50 rounded-lg p-6 text-center">
-                    <div className="text-3xl font-bold text-blue-600 mb-1">
-                      4.9★
-                    </div>
-                    <div className="text-sm text-slate-600">Client Rating</div>
-                  </div>
-                </div>
-
-                {/* Quick Services */}
-                <div className="bg-white border border-slate-200 rounded-lg p-6">
-                  <h3 className="font-bold text-slate-900 mb-4">Quick Links</h3>
-                  <div className="space-y-2">
-                    <Link
-                      href="/buyers"
-                      className="flex items-center text-slate-700 hover:text-blue-600"
-                    >
-                      <ArrowRight className="h-4 w-4 mr-2 text-blue-600" />
-                      Home Buying Guide
-                    </Link>
-                    <Link
-                      href="/sellers"
-                      className="flex items-center text-slate-700 hover:text-blue-600"
-                    >
-                      <ArrowRight className="h-4 w-4 mr-2 text-blue-600" />
-                      Selling Your Home
-                    </Link>
-                    <Link
-                      href="/home-valuation"
-                      className="flex items-center text-slate-700 hover:text-blue-600"
-                    >
-                      <ArrowRight className="h-4 w-4 mr-2 text-blue-600" />
-                      Free Home Valuation
-                    </Link>
-                    <a
-                      href="http://drjanduffy.realscout.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center text-slate-700 hover:text-blue-600"
-                    >
-                      <ArrowRight className="h-4 w-4 mr-2 text-blue-600" />
-                      Browse Listings
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Specializations Section */}
-          <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4 text-center">
-              Areas of Specialization
+        <section className="bg-white py-16">
+          <div className="container mx-auto max-w-4xl px-4">
+            <h2 className="mb-6 font-serif text-3xl font-semibold text-slate-900">
+              About Dr. Jan — FAQ
             </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              Dr. Jan Duffy brings specialized expertise across multiple real
-              estate categories. Whether you're a first-time buyer, luxury home
-              seeker, investor, or retiree looking for the perfect 55+
-              community, you'll receive tailored guidance for your specific
-              needs.
-            </p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {specializations.map((spec) => (
-                <div
-                  key={spec.title}
-                  className="bg-white rounded-lg p-6 border border-slate-200"
-                >
-                  <h3 className="font-bold text-slate-900 mb-2 flex items-center">
-                    <CheckCircle className="h-5 w-5 text-green-500 mr-2" />
-                    {spec.title}
+            <div className="space-y-4">
+              {faqs.map((faq) => (
+                <div key={faq.question} className="border border-slate-200 p-5">
+                  <h3 className="mb-2 font-semibold text-slate-900">
+                    {faq.question}
                   </h3>
-                  <p className="text-slate-600 text-sm">{spec.description}</p>
+                  <p className="text-slate-600">{faq.answer}</p>
                 </div>
               ))}
             </div>
-          </section>
-
-          {/* Why Dr. Jan Section */}
-          <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-              Why Work With Dr. Jan Duffy?
-            </h2>
-            <p className="text-slate-300 text-center max-w-3xl mx-auto mb-8">
-              Dr. Jan Duffy offers financial stability, ethical standards, and a
-              commitment to client service that defines every transaction.
-            </p>
-            <div className="grid md:grid-cols-3 gap-8 mb-8">
-              <div className="text-center">
-                <div className="bg-blue-600 rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
-                  <Award className="h-8 w-8" />
-                </div>
-                <h3 className="font-bold text-xl mb-2">Trusted Agent</h3>{" "}
-                <p className="text-slate-300 text-sm">
-                  {" "}
-                  Top 1% Las Vegas REALTOR®, known for trust and integrity.
-                </p>
-              </div>
-              <div className="text-center">
-                <div className="bg-blue-600 rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
-                  <Users className="h-8 w-8" />
-                </div>
-                <h3 className="font-bold text-xl mb-2">Global Network</h3>
-                <p className="text-slate-300 text-sm">
-                  Nationwide referrals for seamless relocations. Whether you're
-                  moving from California or anywhere else, her network has you
-                  covered.
-                </p>
-              </div>
-              <div className="text-center">
-                <div className="bg-blue-600 rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
-                  <Shield className="h-8 w-8" />
-                </div>
-                <h3 className="font-bold text-xl mb-2">Ethical Standards</h3>
-                <p className="text-slate-300 text-sm">
-                  Rigorous ethical guidelines ensure your interests always come
-                  first. No pressure, no games—just honest advice and expert
-                  representation.
-                </p>
-              </div>
-            </div>
-            <div className="text-center">
-              <Link
-                href="/why-berkshire-hathaway"
-                className="inline-block bg-white text-slate-900 px-8 py-3 rounded-md font-semibold hover:bg-slate-100 transition-colors"
-              >
-                Why Brokerage Support Matters
-              </Link>
-            </div>
-          </section>
-
-          {/* Areas Served */}
-          <section className="mb-16 max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4 text-center">
-              Areas Served by Dr. Jan Duffy
-            </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              Dr. Jan Duffy serves the entire Las Vegas Valley with specialized
-              knowledge of each neighborhood's unique characteristics, price
-              points, and lifestyle offerings. From luxury estates in The Ridges
-              to affordable new construction in North Las Vegas, she provides
-              expert guidance wherever you want to buy or sell.
-            </p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {areasServed.map((area) => (
-                <div
-                  key={area}
-                  className="bg-slate-50 rounded-lg p-4 text-center hover:bg-blue-50 transition-colors"
-                >
-                  <Home className="h-5 w-5 mx-auto mb-2 text-blue-600" />
-                  <span className="text-slate-700 font-medium">{area}</span>
-                </div>
+            <ul className="mt-8 space-y-2 text-slate-700">
+              {[
+                { href: "/affordable-homes", label: "Affordable homes pillar" },
+                { href: "/services", label: "Realtor services" },
+                { href: "/buyers", label: "Buyer representation" },
+                { href: "/contact", label: "Contact & office map" },
+              ].map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="inline-flex items-center text-[#1e4fd6]"
+                  >
+                    <CheckCircle className="mr-2 h-4 w-4" />
+                    {l.label}
+                  </Link>
+                </li>
               ))}
-            </div>
-            <div className="text-center mt-6">
-              <Link
-                href="/neighborhoods"
-                className="text-blue-600 font-semibold hover:text-blue-700 inline-flex items-center"
-              >
-                Explore All Neighborhoods{" "}
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Link>
-            </div>
-          </section>
-
-          {/* Client Testimonials */}
-          <section className="mb-16 max-w-5xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4 text-center">
-              What Clients Say About Dr. Jan Duffy
-            </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              With a 4.9-star rating and hundreds of satisfied clients, Dr. Jan
-              has built a reputation for excellence, integrity, and personalized
-              service.
-            </p>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-white border border-slate-200 rounded-lg p-6">
-                <div className="flex items-center mb-3">
-                  <Star className="h-5 w-5 text-yellow-400" />
-                  <Star className="h-5 w-5 text-yellow-400" />
-                  <Star className="h-5 w-5 text-yellow-400" />
-                  <Star className="h-5 w-5 text-yellow-400" />
-                  <Star className="h-5 w-5 text-yellow-400" />
-                </div>
-                <p className="text-slate-600 italic mb-3">
-                  "Dr. Jan made our California to Las Vegas relocation seamless.
-                  She understood exactly what we were looking for and found us
-                  the perfect home in Summerlin. Her knowledge of the market is
-                  exceptional."
-                </p>
-                <p className="text-slate-900 font-semibold">
-                  — Michael & Sarah T., Summerlin
-                </p>
-              </div>
-              <div className="bg-white border border-slate-200 rounded-lg p-6">
-                <div className="flex items-center mb-3">
-                  <Star className="h-5 w-5 text-yellow-400" />
-                  <Star className="h-5 w-5 text-yellow-400" />
-                  <Star className="h-5 w-5 text-yellow-400" />
-                  <Star className="h-5 w-5 text-yellow-400" />
-                  <Star className="h-5 w-5 text-yellow-400" />
-                </div>
-                <p className="text-slate-600 italic mb-3">
-                  "As first-time home buyers, we were nervous about the process.
-                  Dr. Jan walked us through every step, explained everything
-                  clearly, and helped us get a great deal. Highly recommend!"
-                </p>
-                <p className="text-slate-900 font-semibold">
-                  — Jennifer & David K., Henderson
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* CTA */}
-          <section className="text-center bg-blue-600 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Ready to Get Started?
-            </h2>
-            <p className="text-xl text-blue-100 mb-8">
-              Questions about buying or selling in Las Vegas? Call or text Dr.
-              Jan Duffy today for a free consultation. Whether you're ready to
-              start your search or just exploring options, she's here to help.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            </ul>
+            <SectionExtras
+              headline="Talk affordable homes with Dr. Jan"
+              url={CALENDLY.buyerConsultation}
+            />
+            <div className="mt-10 bg-[#1e4fd6] p-8 text-center text-white">
+              <h2 className="mb-3 font-serif text-2xl font-semibold">
+                Ready When You Are
+              </h2>
+              <p className="mb-4 text-blue-100">
+                {agentInfo.name} · {officeInfo.address.full}
+              </p>
               <a
-                href="tel:+17025001942"
-                className="inline-flex items-center justify-center bg-white text-blue-600 px-8 py-4 rounded-md font-bold text-lg hover:bg-blue-50 transition-colors"
+                href={agentInfo.phoneTel}
+                className="inline-flex items-center rounded-md bg-white px-6 py-3 font-semibold text-[#1e4fd6] no-underline hover:no-underline"
               >
-                <Phone className="h-5 w-5 mr-2" />
-                Call (702) 500-1942
+                <Phone className="mr-2 h-5 w-5" />
+                {agentInfo.phone}
               </a>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center bg-blue-500 text-white px-8 py-4 rounded-md font-bold text-lg hover:bg-blue-400 transition-colors"
-              >
-                Schedule Consultation
-              </Link>
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
 
-        {/* Last Updated */}
-        <div className="text-center text-sm text-slate-500 mt-8">
-          Last Updated: January 2026
-        </div>
+        <InternalLinkHub />
+        <AuthorityLinks />
+        <CalendlyBookingSection
+          url={CALENDLY.buyerConsultation}
+          title="Book a Buyer Consultation with Dr. Jan"
+          subtitle="30 minutes to map your payment comfort to live Las Vegas affordable homes."
+        />
       </main>
-      <div className="container mx-auto px-4">
-        <SectionExtras headline="Talk affordable homes with Dr. Jan" />
-      </div>
-      <CalendlyBookingSection />
       <Footer />
     </>
   );
