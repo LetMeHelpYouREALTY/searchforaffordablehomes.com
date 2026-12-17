@@ -28,36 +28,39 @@ export default function Footer() {
             <div className="mb-4">
               <BrandPortrait size="md" className="ring-offset-slate-900" />
             </div>
-            <h3 className="font-bold text-xl mb-4">Dr. Jan Duffy, REALTOR®</h3>
+            <h3 className="font-bold text-xl mb-1">Affordable Homes Las Vegas</h3>
+            <p className="text-slate-400 text-sm mb-4">
+              Dr. Jan Duffy, REALTOR®
+            </p>
             <p className="text-slate-300 mb-4 text-sm">
               Search for affordable homes in Las Vegas, Henderson, and
               Summerlin. In real estate since 1983.
             </p>
             <div className="flex space-x-4">
               <a
-                href="http://drjanduffy.realscout.com/"
+                href="https://www.facebook.com/DrJanDuffyLasVegasStrip/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-400 hover:text-white transition-colors"
-                aria-label="Search Las Vegas Homes"
+                aria-label="Facebook"
               >
                 <Facebook className="h-5 w-5" />
               </a>
               <a
-                href="http://drjanduffy.realscout.com/"
+                href="https://www.instagram.com/drjanduffy/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-400 hover:text-white transition-colors"
-                aria-label="Search Las Vegas Homes"
+                aria-label="Instagram"
               >
                 <Instagram className="h-5 w-5" />
               </a>
               <a
-                href="http://drjanduffy.realscout.com/"
+                href="https://www.linkedin.com/company/drjanduffy/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-400 hover:text-white transition-colors"
-                aria-label="Search Las Vegas Homes"
+                aria-label="LinkedIn"
               >
                 <Linkedin className="h-5 w-5" />
               </a>
@@ -226,7 +229,10 @@ export default function Footer() {
 
           {/* Contact Info - NAP (Name, Address, Phone) */}
           <div>
-            <h3 className="font-bold text-lg mb-4">Contact Dr. Jan Duffy</h3>
+            <h3 className="font-bold text-lg mb-4">Contact</h3>
+            <p className="text-white text-sm font-medium mb-3">
+              Affordable Homes Las Vegas
+            </p>
             <ul className="space-y-3">
               <li className="flex items-start">
                 <MapPin className="h-5 w-5 mr-3 text-blue-400 flex-shrink-0 mt-0.5" />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BrandPortrait from "@/components/brand/BrandPortrait";
+import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -25,6 +26,9 @@ export default function NotFound() {
         That listing or URL is no longer available. Search current affordable
         homes with Dr. Jan Duffy instead.
       </p>
+      <div className="w-full">
+        <OfficeListingsUnderHero title="Current office listings" />
+      </div>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Link
           href="/affordable-homes"

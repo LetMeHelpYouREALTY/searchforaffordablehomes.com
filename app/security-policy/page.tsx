@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 
 export const metadata: Metadata = {
   title: "Security Policy",
@@ -17,6 +20,11 @@ export default function SecurityPolicyPage() {
         <h1 className="text-4xl font-bold text-gray-900 mb-8">
           Security Policy
         </h1>
+        <TopicPhoto
+          src={PAGE_IMAGES.story.src}
+          alt={PAGE_IMAGES.story.alt}
+        />
+        <OfficeListingsUnderHero title="Office listings" />
 
         <div className="prose prose-lg max-w-none">
           {/* Overview */}

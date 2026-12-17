@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
@@ -103,6 +105,7 @@ export default function TheRidgesPage() {
             </div>
             {/* Market Stats */}
             <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.valleyMarket.src} alt={PAGE_IMAGES.valleyMarket.alt} />
               <h2 className="text-2xl font-bold mb-8 text-center">
                 The Ridges Luxury Market | January 2026
               </h2>
@@ -138,6 +141,7 @@ export default function TheRidgesPage() {
 
             {/* Main Content */}
             <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.theRidges.src} alt={PAGE_IMAGES.theRidges.alt} />
               <div className="prose prose-lg max-w-none text-slate-700">
                 <h2 className="text-3xl font-bold text-slate-900 mb-6">
                   The Ridges: Las Vegas's Ultimate Address for Discerning Buyers
@@ -452,6 +456,7 @@ export default function TheRidgesPage() {
 
             {/* FAQ Section */}
             <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.theRidges.src} alt={PAGE_IMAGES.theRidges.alt} />
               <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
                 Frequently Asked Questions About The Ridges
               </h2>
@@ -506,6 +511,7 @@ export default function TheRidgesPage() {
 
             {/* CTA */}
             <section className="text-center bg-blue-600 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.theRidges.src} alt={PAGE_IMAGES.theRidges.alt} />
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
                 Experience The Ridges Luxury
               </h2>

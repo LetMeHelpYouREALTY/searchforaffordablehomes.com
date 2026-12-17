@@ -1,9 +1,31 @@
-// Google Business Profile Schema Data
-// Supports GBP ranking factors: Relevance, Distance, Prominence
+// Google Business Profile for Affordable Homes Las Vegas.
+// Public facts match the profile shared at https://share.google/lyxgS8Xi85ucSFBuQ
+// (knowledge panel kgmid /g/11kbcq98xk). Updated 2026-12-17.
+
+export const gbpProfileUrl = "https://share.google/lyxgS8Xi85ucSFBuQ";
+
+export const gbpDirectionsUrl =
+  "https://www.google.com/maps/dir/?api=1&destination=8850%20W.%20Sunset%2C%20Suite%20200%2C%20Las%20Vegas%2C%20NV%2089148";
+
+export const gbpMapEmbedUrl =
+  "https://maps.google.com/maps?q=8850%20W%20Sunset%20Suite%20200%20Las%20Vegas%20NV%2089148&z=15&output=embed";
+
+const WEEKDAYS = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+] as const;
 
 export const businessInfo = {
-  // NAP - Must match GBP exactly
-  name: "Dr. Jan Duffy - Berkshire Hathaway HomeServices Nevada Properties",
+  name: "Affordable Homes Las Vegas",
+  description:
+    "Affordable Homes Las Vegas helps buyers find homes at entry-level prices across southwest Las Vegas, including Mountain's Edge, Southern Highlands, and Rhodes Ranch. Buyers compare condos, townhomes, and single-family homes by price, square footage, and HOA dues, and get guidance on Nevada down payment assistance programs through participating lenders. New-construction buyers get representation paid by the builder. Sellers get pricing built on recent nearby sales. Book a consultation or a private tour.",
+  openingDate: "2013-09",
+  openingDateLabel: "September 2013",
   address: {
     streetAddress: "8850 W. Sunset, Suite 200",
     addressLocality: "Las Vegas",
@@ -14,244 +36,210 @@ export const businessInfo = {
   phone: {
     display: "(702) 500-1942",
     tel: "+17025001942",
+    sms: "sms:+17025001942",
   },
   email: "homes@heyberkshire.com",
   url: "https://www.searchforaffordablehomes.com",
-
-  // Business Details
+  profileUrl: gbpProfileUrl,
+  kgmid: "/g/11kbcq98xk",
   license: "S.0197614.LLC",
   priceRange: "$$",
-
-  // Hours - Match GBP exactly
+  hoursLabel: "8:00 AM–8:00 PM",
   hours: {
-    monday: "09:00-18:00",
-    tuesday: "09:00-18:00",
-    wednesday: "09:00-18:00",
-    thursday: "09:00-18:00",
-    friday: "09:00-18:00",
-    saturday: "10:00-16:00",
-    sunday: "By Appointment",
+    opens: "08:00",
+    closes: "20:00",
   },
-
-  // Geo coordinates for distance ranking
   geo: {
-    latitude: 36.1941,
-    longitude: -115.2678,
+    latitude: 36.0710488,
+    longitude: -115.2862812,
   },
-
-  // Service areas - Start focused, expand with prominence
-  serviceAreas: [
-    // Primary (immediate city)
-    "Las Vegas, NV",
-    "Summerlin, NV",
-    // Secondary (close ZIPs)
-    "Henderson, NV",
-    "North Las Vegas, NV",
-    // Tertiary (county expansion)
-    "Clark County, NV",
-  ],
-
-  // Categories - Primary + Secondary for GBP
   categories: {
-    primary: "Real Estate Agent",
-    secondary: ["Real Estate Agency", "Real Estate Consultant"],
+    primary: "Real estate agent",
+    secondary: [
+      "Real estate agency",
+      "Real estate consultant",
+      "Property management company",
+    ],
   },
-
-  // Services - Each creates searchable fields in GBP
+  serviceAreas: [
+    "Nevada, USA",
+    "Las Vegas, NV, USA",
+    "Enterprise, NV, USA",
+    "Winchester, NV, USA",
+    "Clark County, NV, USA",
+    "Desert Hills, NV, USA",
+    "Las Vegas, NV 89134, USA",
+    "Las Vegas, NV 89135, USA",
+    "Las Vegas, NV 89144, USA",
+    "Las Vegas, NV 89148, USA",
+    "Summerlin South, NV, USA",
+    "Sovana, Spring Valley, NV, USA",
+    "Arden, Enterprise, NV 89139, USA",
+    "Summerlin West, Las Vegas, NV, USA",
+    "Rhodes Ranch, Spring Valley, NV, USA",
+    "Queensridge, Las Vegas, NV 89145, USA",
+    "Boulder Junction, Paradise, NV 89118, USA",
+    "Mountain's Edge, Enterprise, NV 89139, USA",
+    "Canyon Gate Master, Las Vegas, NV 89117, USA",
+    "Southern Highlands, Enterprise, NV 89141, USA",
+  ],
+  specialHours: [
+    { date: "2026-11-11", label: "Veterans Day" },
+    { date: "2026-11-26", label: "Thanksgiving" },
+    { date: "2026-11-27", label: "Black Friday" },
+    { date: "2026-12-24", label: "Christmas Eve" },
+    { date: "2026-12-25", label: "Christmas" },
+    { date: "2026-12-31", label: "New Year's Eve" },
+    { date: "2027-01-01", label: "New Year's Day" },
+  ],
   services: [
-    // Core Services
     {
-      name: "Buyer Representation",
-      description: "Full-service home buying assistance",
+      name: "Entry-level home search",
+      description:
+        "Condos, townhomes, and single-family homes at entry-level prices across southwest Las Vegas, including Mountain's Edge, Southern Highlands, and Rhodes Ranch.",
     },
     {
-      name: "Seller Representation",
-      description: "List and sell your home for top dollar",
-    },
-    { name: "Luxury Home Sales", description: "High-end properties $1M+" },
-    // Niche Services (trigger intent phrases)
-    {
-      name: "California Relocation Services",
-      description: "Helping CA buyers transition to Las Vegas",
+      name: "Price, size, and HOA comparison",
+      description:
+        "Buyers compare homes by price, square footage, and HOA dues.",
     },
     {
-      name: "55+ Community Specialist",
-      description: "Sun City, Anthem, Del Webb communities",
+      name: "Nevada down payment assistance guidance",
+      description:
+        "Guidance on Nevada down payment assistance programs through participating lenders.",
     },
     {
-      name: "First-Time Home Buyer Guidance",
-      description: "FHA, VA, down payment assistance",
+      name: "New-construction buyer representation",
+      description:
+        "New-construction buyers get representation paid by the builder.",
     },
     {
-      name: "Probate Real Estate Sales",
-      description: "Estate and probate property transactions",
+      name: "Seller pricing",
+      description: "Sellers get pricing built on recent nearby sales.",
     },
     {
-      name: "Divorce Real Estate Sales",
-      description: "Neutral representation for marital asset division",
-    },
-    {
-      name: "Relocation Services",
-      description: "Corporate and individual relocation assistance",
-    },
-    {
-      name: "Investment Property Consulting",
-      description: "Rental properties and investment analysis",
-    },
-    {
-      name: "New Construction Representation",
-      description: "Builder negotiations and buyer protection",
-    },
-    {
-      name: "Military/VA Home Buying",
-      description: "Specialized service for veterans",
-    },
-    {
-      name: "Downsizing Consultation",
-      description: "Transition to smaller, maintenance-free living",
-    },
-    {
-      name: "Luxury Condo Sales",
-      description: "High-rise and resort-style condominiums",
+      name: "Consultation and private tour",
+      description:
+        "Book a consultation or a private tour. Online appointments are available, and an appointment is not required to visit.",
     },
   ],
-
-  // Attributes for GBP - Fill out ALL available
   attributes: {
-    // Accessibility (important for GBP)
+    fromTheBusiness: [
+      "Identifies as veteran-owned",
+      "Identifies as women-owned",
+    ],
     accessibility: [
-      "Wheelchair accessible entrance",
-      "Wheelchair accessible parking lot",
-      "Wheelchair accessible restroom",
+      "Has wheelchair accessible seating",
+      "Has wheelchair accessible restroom",
+      "Has wheelchair accessible parking lot",
+      "Has wheelchair accessible entrance",
     ],
-    // Service options
+    amenities: ["Has gender-neutral restroom"],
+    crowd: ["LGBTQ+ friendly", "Transgender safespace"],
+    planning: ["Appointment not required"],
     serviceOptions: [
-      "Online appointments",
-      "Onsite services",
-      "Same-day appointments",
+      "Onsite services available",
+      "Offers online appointments",
     ],
-    // Highlights
-    highlights: ["Identifies as women-owned", "LGBTQ+ friendly", "Veteran-led"],
-    // Offerings
-    offerings: ["Free consultation", "Free estimates"],
-    // Amenities
-    amenities: ["Free Wi-Fi", "Free parking"],
-    // Planning
-    planning: ["Appointment required", "Accepts new clients"],
-    // Payments (if applicable)
-    payments: ["Credit cards", "Checks", "Wire transfer"],
   },
-
-  // Social profiles for sameAs schema
-  socialProfiles: [
-    "https://www.facebook.com/drjanduffy",
-    "https://www.instagram.com/drjanduffy",
-    "https://www.linkedin.com/in/drjanduffy",
-    "https://www.youtube.com/@drjanduffy",
-    "https://twitter.com/drjanduffy",
+  languages: [
+    "Arabic",
+    "Mandarin",
+    "Romanian",
+    "Vietnamese",
+    "American Sign Language",
+    "Filipino",
+    "English",
+    "Spanish",
+    "Ukrainian",
+    "Russian",
   ],
-
-  // Languages spoken
-  languages: ["English", "Spanish"],
-
-  // Payment methods accepted
-  paymentAccepted: ["Credit Card", "Check", "Wire Transfer"],
-
-  // Year established
-  foundingDate: "2010",
+  socialProfiles: [
+    "https://www.linkedin.com/company/drjanduffy/",
+    "https://www.facebook.com/DrJanDuffyLasVegasStrip/",
+    "https://twitter.com/DrJanDuffy",
+    "https://www.youtube.com/@DrDuffy",
+    "https://www.pinterest.com/DrJanDuffy/",
+    "https://www.instagram.com/drjanduffy/",
+  ],
 };
 
-// 750-word GBP Description (3 sections)
 export const gbpDescription = {
-  // Section 1: Who you are/mission (~250 words)
-  whoWeAre: `Dr. Jan Duffy is a trusted REALTOR® with Berkshire Hathaway HomeServices Nevada Properties, serving the Las Vegas real estate market since 2008. Backed by Warren Buffett's Berkshire Hathaway—the most recognized name in real estate—Dr. Jan combines local expertise with world-class resources to deliver exceptional results for buyers and sellers alike.
-
-With $127 million in closed transactions and hundreds of satisfied clients, Dr. Jan has earned a reputation for integrity, market knowledge, and personalized service. Whether you're a first-time buyer navigating the process, a luxury home seeker exploring The Ridges or MacDonald Highlands, or a California family relocating for Nevada's tax advantages, Dr. Jan provides the guidance you need to make confident real estate decisions.`,
-
-  // Section 2: What/why - Value proposition (~250 words)
-  whatWeDo: `What sets Dr. Jan apart is a commitment to education and advocacy. Clients receive comprehensive market analysis, expert negotiation, and honest advice—not sales pressure. As a Berkshire Hathaway HomeServices agent, Dr. Jan offers access to a global network of 50,000+ agents, world-class marketing for sellers, and off-market opportunities for buyers.
-
-Specialized services include: buyer and seller representation, luxury home sales, 55+ active adult community expertise (Sun City Summerlin, Sun City Anthem, Del Webb Lake Las Vegas), California relocation assistance, probate and divorce real estate, investment property consulting, new construction representation, and first-time buyer programs including FHA, VA, and down payment assistance guidance.
-
-Dr. Jan's approach is simple: treat every client like family, know the market inside and out, and never stop working until the deal closes successfully.`,
-
-  // Section 3: Where - Areas served (~250 words)
-  whereWeServe: `Dr. Jan serves the entire Las Vegas Valley with specialized knowledge of Las Vegas, Summerlin, Henderson, North Las Vegas, and all of Clark County. Neighborhood expertise includes Summerlin's master-planned communities, Henderson's Green Valley and Inspirada, the luxury enclaves of The Ridges and Southern Highlands, Centennial Hills and Skye Canyon, and affordable options in Mountains Edge and North Las Vegas.
-
-55+ active adult community specialization covers Sun City Summerlin (Nevada's largest 55+ community), Sun City Anthem in Henderson, Del Webb Lake Las Vegas, and Solera at Anthem. Investment property expertise spans single-family rentals, multi-family opportunities, and short-term rental analysis across the Las Vegas metro area.
-
-Office located at 8850 W. Sunset, Suite 200, Las Vegas, NV 89148. Available Monday through Friday 9am-6pm, Saturday 10am-4pm, and Sunday by appointment. Call (702) 500-1942 for a free consultation or visit www.searchforaffordablehomes.com to start your Las Vegas real estate journey today.`,
+  whoWeAre: businessInfo.description,
+  whatWeDo:
+    "Buyers compare condos, townhomes, and single-family homes by price, square footage, and HOA dues. Guidance on Nevada down payment assistance goes through participating lenders. New-construction buyers get representation paid by the builder. Sellers get pricing built on recent nearby sales.",
+  whereWeServe: `The office is at 8850 W. Sunset, Suite 200, Las Vegas, NV 89148. The service area covers Nevada and these places: ${businessInfo.serviceAreas.join("; ")}. Open ${businessInfo.hoursLabel} every day. Call or text ${businessInfo.phone.display}.`,
 };
 
-// FAQ Schema for GBP Q&A section
 export const gbpFAQs = [
   {
-    question: "What areas does Dr. Jan Duffy serve in Las Vegas?",
+    question: "What is the business name on Google?",
     answer:
-      "Dr. Jan serves all of Las Vegas, Summerlin, Henderson, North Las Vegas, and Clark County. Specialized neighborhood expertise includes Summerlin, Green Valley, The Ridges, Southern Highlands, Centennial Hills, Skye Canyon, Inspirada, and Mountains Edge.",
+      "Affordable Homes Las Vegas. The primary category is Real estate agent. Additional categories are Real estate agency, Real estate consultant, and Property management company.",
   },
   {
-    question: "Does Dr. Jan help buyers relocating from California?",
+    question: "Where is the Affordable Homes Las Vegas office?",
     answer:
-      "Yes! California relocation is a specialty. Dr. Jan helps CA buyers understand Nevada's 0% state income tax advantage, compare home values (40-60% lower than comparable CA properties), and find the perfect Las Vegas neighborhood. Call (702) 500-1942 for California relocation assistance.",
+      "8850 W. Sunset, Suite 200, Las Vegas, NV 89148. Call or text (702) 500-1942. The website is https://www.searchforaffordablehomes.com/.",
   },
   {
-    question: "What 55+ communities does Dr. Jan specialize in?",
+    question: "What are the business hours?",
     answer:
-      "Dr. Jan specializes in Sun City Summerlin (Nevada's largest 55+ community with 7,700+ homes), Sun City Anthem in Henderson, Del Webb Lake Las Vegas, and Solera at Anthem. Each community offers different amenities and price points for active adult living.",
+      "Open 8:00 AM–8:00 PM Sunday through Saturday. An appointment is not required. Closed Veterans Day (Nov 11, 2026), Thanksgiving (Nov 26, 2026), Black Friday (Nov 27, 2026), Christmas Eve (Dec 24, 2026), Christmas (Dec 25, 2026), New Year's Eve (Dec 31, 2026), and New Year's Day (Jan 1, 2027).",
   },
   {
-    question:
-      "Does Berkshire Hathaway HomeServices help with new construction?",
-    answer:
-      "Yes! Dr. Jan provides free buyer representation for new construction purchases from builders like Toll Brothers, Lennar, and Century Communities. The builder pays the commission, but Dr. Jan works exclusively for you—protecting your interests during the build process.",
+    question: "When did Affordable Homes Las Vegas open?",
+    answer: "September 2013.",
   },
   {
-    question:
-      "How does Dr. Jan help with probate or divorce real estate sales?",
-    answer:
-      "Dr. Jan handles sensitive transactions with discretion and professionalism. For probate sales, she coordinates with estate attorneys and ensures court compliance. For divorce sales, she provides neutral representation and works with both parties' attorneys. Call (702) 500-1942 for a confidential consultation.",
+    question: "Which areas does this profile serve?",
+    answer: `The Google Business Profile service area is ${businessInfo.serviceAreas.join(", ")}.`,
   },
   {
-    question: "What is the average home price in Las Vegas in 2026?",
+    question: "How do I book a consultation or a private tour?",
     answer:
-      "As of January 2026, the Las Vegas median home price is $450,000, up 4.2% year-over-year. Henderson's median is slightly higher at $485,000. Luxury communities like Summerlin average $625,000, while The Ridges averages $2.5 million. Contact Dr. Jan for current market data.",
+      "Call or text (702) 500-1942, or book online. Online appointments are offered. An appointment is not required to visit the office at 8850 W. Sunset, Suite 200, Las Vegas, NV 89148.",
   },
   {
-    question: "Does Dr. Jan work with first-time home buyers?",
-    answer:
-      "Absolutely! Dr. Jan guides first-time buyers through every step, including pre-approval, loan programs (FHA 3.5% down, VA 0% down, conventional options), Nevada down payment assistance programs, and new construction incentives. Free buyer consultations available.",
-  },
-  {
-    question: "Why choose Berkshire Hathaway HomeServices over other agencies?",
-    answer:
-      "Berkshire Hathaway HomeServices is backed by Warren Buffett's Berkshire Hathaway Inc.—the only real estate brand with this level of financial stability and trust. You get a global network of 50,000+ agents, world-class marketing, and a name synonymous with integrity.",
-  },
-  {
-    question: "How do I schedule a consultation with Dr. Jan Duffy?",
-    answer:
-      "Call or text (702) 500-1942 for immediate assistance, or email homes@heyberkshire.com. Office visits available at 8850 W. Sunset, Suite 200, Las Vegas, NV 89148. Monday-Friday 9am-6pm, Saturday 10am-4pm, Sunday by appointment.",
-  },
-  {
-    question: "Does Dr. Jan help with investment properties in Las Vegas?",
-    answer:
-      "Yes! Dr. Jan provides investment property consulting including rental property analysis, cap rate calculations, short-term rental regulations, and multi-family opportunities across the Las Vegas Valley. Contact (702) 500-1942 for investment property guidance.",
+    question: "Where can I read reviews or leave one?",
+    answer: `Reviews for Affordable Homes Las Vegas are on the Google Business Profile: ${gbpProfileUrl}`,
   },
 ];
 
-// Generate LocalBusiness Schema
+export function generateOpeningHoursSpecification() {
+  return WEEKDAYS.map((dayOfWeek) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek,
+    opens: businessInfo.hours.opens,
+    closes: businessInfo.hours.closes,
+  }));
+}
+
+export function generateSpecialOpeningHoursSpecification() {
+  return businessInfo.specialHours.map((closure) => ({
+    "@type": "OpeningHoursSpecification",
+    validFrom: closure.date,
+    validThrough: closure.date,
+    opens: "00:00",
+    closes: "00:00",
+    description: `${closure.label} — Closed`,
+  }));
+}
+
 export function generateLocalBusinessSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
+    "@type": ["RealEstateAgent", "LocalBusiness"],
     "@id": "https://www.searchforaffordablehomes.com#business",
     name: businessInfo.name,
-    image:
-      "https://www.searchforaffordablehomes.com/images/agent/dr-jan-duffy-portrait.png",
+    description: businessInfo.description,
     url: businessInfo.url,
     telephone: businessInfo.phone.tel,
     email: businessInfo.email,
+    image:
+      "https://www.searchforaffordablehomes.com/images/agent/dr-jan-duffy-portrait.png",
     priceRange: businessInfo.priceRange,
+    foundingDate: businessInfo.openingDate,
     address: {
       "@type": "PostalAddress",
       ...businessInfo.address,
@@ -261,47 +249,25 @@ export function generateLocalBusinessSchema() {
       latitude: businessInfo.geo.latitude,
       longitude: businessInfo.geo.longitude,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Monday",
-        opens: "09:00",
-        closes: "18:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Tuesday",
-        opens: "09:00",
-        closes: "18:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Wednesday",
-        opens: "09:00",
-        closes: "18:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Thursday",
-        opens: "09:00",
-        closes: "18:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Friday",
-        opens: "09:00",
-        closes: "18:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Saturday",
-        opens: "10:00",
-        closes: "16:00",
-      },
-    ],
+    hasMap: gbpDirectionsUrl,
+    openingHoursSpecification: generateOpeningHoursSpecification(),
+    specialOpeningHoursSpecification: generateSpecialOpeningHoursSpecification(),
     areaServed: businessInfo.serviceAreas.map((area) => ({
-      "@type": "City",
+      "@type": "Place",
       name: area,
+    })),
+    additionalType: businessInfo.categories.secondary,
+    knowsLanguage: businessInfo.languages.map((name) => ({
+      "@type": "Language",
+      name,
+    })),
+    amenityFeature: [
+      ...businessInfo.attributes.accessibility,
+      ...businessInfo.attributes.amenities,
+    ].map((name) => ({
+      "@type": "LocationFeatureSpecification",
+      name,
+      value: true,
     })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -315,17 +281,10 @@ export function generateLocalBusinessSchema() {
         },
       })),
     },
-    // No aggregateRating: ratings a business shows about itself are self-serving and
-    // ineligible for review snippets (Search Console Review snippets emails, Nov 2026).
-    sameAs: [
-      "https://www.facebook.com/drjanduffy",
-      "https://www.instagram.com/drjanduffy",
-      "https://www.linkedin.com/in/drjanduffy",
-    ],
+    sameAs: [gbpProfileUrl, ...businessInfo.socialProfiles],
   };
 }
 
-// Generate FAQPage Schema
 export function generateFAQSchema(faqs = gbpFAQs) {
   return {
     "@context": "https://schema.org",

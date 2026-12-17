@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
 import { agentInfo, officeInfo } from "@/lib/site-config";
+import { businessInfo } from "@/lib/gbp-schema";
 import { PRIMARY_HOST } from "@/lib/seo-links";
 
 type GeoLocalEntitySectionProps = {
@@ -42,9 +43,14 @@ export default function GeoLocalEntitySection({
                 NAP (matches GBP)
               </h3>
               <p className="mt-2 font-medium text-slate-900">
-                {agentInfo.name}
+                {businessInfo.name}
               </p>
-              <p className="text-slate-700">{agentInfo.brokerage}</p>
+              <p className="text-slate-700">
+                {agentInfo.name}, {agentInfo.brokerage}
+              </p>
+              <p className="mt-1 text-sm text-slate-600">
+                Open {businessInfo.hoursLabel}, Sunday–Saturday
+              </p>
               <p className="mt-2 flex items-start gap-2 text-slate-700">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#1e4fd6]" />
                 <span>{officeInfo.address.full}</span>

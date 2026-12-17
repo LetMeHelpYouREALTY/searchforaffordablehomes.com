@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import RealScoutListings from "@/components/realscout/RealScoutListings";
@@ -156,12 +158,15 @@ export default function RelocationPage() {
                 Research
               </span>
             </div>
-
-            <RealScoutListings />
           </div>
+
+          <TopicPhoto src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
+
+          <RealScoutListings />
 
           {/* Why Las Vegas */}
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
             <h2 className="text-2xl font-bold mb-4 text-center">
               Why People Are Moving to Las Vegas
             </h2>
@@ -206,6 +211,7 @@ export default function RelocationPage() {
 
           {/* Expert Quote */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-6 text-center">
               Expert Relocation Guidance
             </h2>
@@ -226,6 +232,7 @@ export default function RelocationPage() {
 
           {/* Relocation Services */}
           <section className="mb-16 max-w-6xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
               Comprehensive Relocation Services
             </h2>
@@ -250,6 +257,7 @@ export default function RelocationPage() {
 
           {/* Neighborhoods */}
           <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-6xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
               Popular Relocation Destinations
             </h2>
@@ -294,6 +302,7 @@ export default function RelocationPage() {
 
           {/* School Information */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
               Las Vegas Schools & Education
             </h2>
@@ -364,6 +373,7 @@ export default function RelocationPage() {
 
           {/* Coming From California */}
           <section className="mb-16 bg-blue-600 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
             <h2 className="text-2xl font-bold mb-4 text-center">
               Moving from California?
             </h2>
@@ -433,6 +443,7 @@ export default function RelocationPage() {
 
           {/* Referral Network */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
               The Dr. Jan Duffy Advantage
             </h2>
@@ -473,6 +484,7 @@ export default function RelocationPage() {
 
           {/* FAQ */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
               Relocation Frequently Asked Questions
             </h2>
@@ -517,6 +529,7 @@ export default function RelocationPage() {
 
           {/* CTA */}
           <section className="text-center bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               Planning Your Move to Las Vegas?
             </h2>

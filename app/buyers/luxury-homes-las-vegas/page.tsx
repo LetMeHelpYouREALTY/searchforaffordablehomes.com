@@ -108,7 +108,7 @@ export default function LuxuryHomesLasVegasPage() {
         <ContentImageSection
           h2="Affordable First — Luxury When It Fits"
           lead="This page exists for buyers who want to see higher bands without losing the site’s core promise: Search for Affordable Homes. Dr. Jan runs payment math first, then opens optional luxury corridors only when the numbers work."
-          imageKey="houseDetail"
+          imageKey="luxuryKitchen"
           blocks={[
             {
               h3: "Payment comfort before prestige addresses",

@@ -105,7 +105,7 @@ export default function FirstTimeBuyersPage() {
         <ContentImageSection
           h2="Financing That Makes the First Purchase Possible"
           lead="Down payment size, rate product, and monthly payment must fit before you fall for a floor plan. Dr. Jan introduces trusted lenders and keeps the search band honest."
-          imageKey="houseDetail"
+          imageKey="townhome"
           blocks={[
             {
               h3: "Pre-approval before weekend opens",

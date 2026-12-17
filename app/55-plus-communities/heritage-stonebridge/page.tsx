@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import RealScoutListings from "@/components/realscout/RealScoutListings";
@@ -103,10 +105,13 @@ export default function HeritageAtStonebridgePage() {
             </p>
           </div>
 
+          <TopicPhoto src={PAGE_IMAGES.summerlin.src} alt={PAGE_IMAGES.summerlin.alt} />
+
           <RealScoutListings />
 
           {/* Quick Stats */}
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.summerlin.src} alt={PAGE_IMAGES.summerlin.alt} />
             <h2 className="text-2xl font-bold mb-8 text-center">
               Heritage at Stonebridge at a Glance
             </h2>
@@ -138,6 +143,7 @@ export default function HeritageAtStonebridgePage() {
 
           {/* About */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.summerlin.src} alt={PAGE_IMAGES.summerlin.alt} />
             <div className="prose prose-lg max-w-none text-slate-700">
               <h2 className="text-3xl font-bold text-slate-900 mb-6">
                 About Heritage at Stonebridge
@@ -215,6 +221,7 @@ export default function HeritageAtStonebridgePage() {
 
           {/* Amenities */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.clubhouse.src} alt={PAGE_IMAGES.clubhouse.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Community Amenities
             </h2>
@@ -264,6 +271,7 @@ export default function HeritageAtStonebridgePage() {
 
           {/* Location Benefits */}
           <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.summerlin.src} alt={PAGE_IMAGES.summerlin.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-6 text-center">
               Premium Summerlin Location
             </h2>
@@ -329,6 +337,7 @@ export default function HeritageAtStonebridgePage() {
 
           {/* Why Choose Heritage */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.summerlin.src} alt={PAGE_IMAGES.summerlin.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Why Buyers Choose Heritage at Stonebridge
             </h2>
@@ -403,6 +412,7 @@ export default function HeritageAtStonebridgePage() {
 
           {/* CTA */}
           <section className="text-center bg-purple-600 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.summerlin.src} alt={PAGE_IMAGES.summerlin.alt} />
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               Experience Guard-Gated 55+ Living
             </h2>

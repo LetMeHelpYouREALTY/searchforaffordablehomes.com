@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import RealScoutListings from "@/components/realscout/RealScoutListings";
@@ -100,12 +102,15 @@ export default function MarketUpdatePage() {
             <div className="flex items-center justify-center mt-6 text-slate-500 text-sm">
               <span>By Dr. Jan Duffy, REALTOR®</span>
             </div>
-
-            <RealScoutListings />
           </div>
+
+          <TopicPhoto src={PAGE_IMAGES.valleyMarket.src} alt={PAGE_IMAGES.valleyMarket.alt} />
+
+          <RealScoutListings />
 
           {/* Key Statistics */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.valleyMarket.src} alt={PAGE_IMAGES.valleyMarket.alt} />
             <h2 className="text-2xl font-bold text-slate-900 mb-8 text-center">
               5 Key Statistics This Week
             </h2>
@@ -195,6 +200,7 @@ export default function MarketUpdatePage() {
 
           {/* Notable Sale */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.valleyMarket.src} alt={PAGE_IMAGES.valleyMarket.alt} />
             <h2 className="text-2xl font-bold text-slate-900 mb-6">
               Notable Sale of the Week
             </h2>
@@ -233,6 +239,7 @@ export default function MarketUpdatePage() {
 
           {/* Expert Analysis */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.valleyMarket.src} alt={PAGE_IMAGES.valleyMarket.alt} />
             <h2 className="text-2xl font-bold text-slate-900 mb-6">
               Dr. Jan Duffy's Expert Analysis
             </h2>
@@ -278,6 +285,7 @@ export default function MarketUpdatePage() {
 
           {/* What This Means */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.valleyMarket.src} alt={PAGE_IMAGES.valleyMarket.alt} />
             <h2 className="text-2xl font-bold text-slate-900 mb-8 text-center">
               What This Means for You
             </h2>
@@ -379,6 +387,7 @@ export default function MarketUpdatePage() {
 
           {/* Market by Area */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.valleyMarket.src} alt={PAGE_IMAGES.valleyMarket.alt} />
             <h2 className="text-2xl font-bold text-slate-900 mb-6">
               This Week by Area
             </h2>
@@ -466,6 +475,7 @@ export default function MarketUpdatePage() {
 
           {/* CTA */}
           <section className="text-center bg-blue-600 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.valleyMarket.src} alt={PAGE_IMAGES.valleyMarket.alt} />
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               Get Personalized Market Insights
             </h2>

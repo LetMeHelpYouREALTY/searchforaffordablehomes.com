@@ -146,7 +146,7 @@ export default function AboutPage() {
         <ContentImageSection
           h2="Credentials That Back Every Affordable Home Search"
           lead={`${officeInfo.address.full}. License ${agentInfo.license}. Average client rating ${agentStats.averageRating}/5 across ${agentStats.reviewCount}+ reviews.`}
-          imageKey="story"
+          imageKey="mission"
           imageSide="right"
           tone="dark"
           blocks={[

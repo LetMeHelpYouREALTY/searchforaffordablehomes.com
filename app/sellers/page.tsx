@@ -283,7 +283,7 @@ export default function SellersPage() {
         <ContentImageSection
           h2="What’s Your Home Worth?"
           lead="Get a free, no-obligation valuation from Dr. Jan Duffy using current MLS comps and local pattern recognition—not a black-box algorithm. Office: 8850 W. Sunset, Suite 200."
-          imageKey="houseDetail"
+          imageKey="sellerCurb"
           blocks={[
             {
               h3: "Subdivision-level comps",

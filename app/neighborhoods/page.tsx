@@ -316,7 +316,7 @@ export default function NeighborhoodsPage() {
         <ContentImageSection
           h2="Value Corridors vs. Luxury Addresses"
           lead="Search for Affordable Homes focuses on payment-fit MLS search. The same luxury process covers The Ridges, Southern Highlands, and MacDonald Highlands when your goals move up-market."
-          imageKey="heroLuxuryService"
+          imageKey="southernHighlands"
           imageSide="right"
           tone="dark"
           blocks={[

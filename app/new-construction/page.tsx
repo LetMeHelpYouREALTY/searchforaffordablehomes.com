@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import RealScoutListings from "@/components/realscout/RealScoutListings";
@@ -286,12 +288,15 @@ export default function NewConstructionPage() {
                 </div>
               </div>
             </div>
-
-            <RealScoutListings />
           </div>
+
+          <TopicPhoto src={PAGE_IMAGES.newConstruction.src} alt={PAGE_IMAGES.newConstruction.alt} />
+
+          <RealScoutListings />
 
           {/* Why Free Representation */}
           <section className="mb-16 bg-blue-600 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.newConstruction.src} alt={PAGE_IMAGES.newConstruction.alt} />
             <h2 className="text-3xl font-bold mb-8 text-center">
               Why Use a Buyer's Agent for New Construction?
             </h2>
@@ -361,6 +366,7 @@ export default function NewConstructionPage() {
 
           {/* Current Incentives Alert */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.newConstruction.src} alt={PAGE_IMAGES.newConstruction.alt} />
             <div className="bg-green-50 border-2 border-green-200 rounded-2xl p-8">
               <div className="flex items-center justify-between flex-wrap gap-4 mb-6">
                 <h2 className="text-2xl font-bold text-slate-900 flex items-center">
@@ -416,6 +422,7 @@ export default function NewConstructionPage() {
 
           {/* Builders Grid */}
           <section className="mb-16 max-w-6xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.newConstruction.src} alt={PAGE_IMAGES.newConstruction.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Las Vegas New Home Builders
             </h2>
@@ -484,6 +491,7 @@ export default function NewConstructionPage() {
 
           {/* The Process */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.newConstruction.src} alt={PAGE_IMAGES.newConstruction.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               New Construction Buying Process with Dr. Jan Duffy
             </h2>
@@ -593,6 +601,7 @@ export default function NewConstructionPage() {
 
           {/* FAQ Section */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.newConstruction.src} alt={PAGE_IMAGES.newConstruction.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               New Construction FAQs
             </h2>
@@ -685,6 +694,7 @@ export default function NewConstructionPage() {
 
           {/* What We Negotiate */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.newConstruction.src} alt={PAGE_IMAGES.newConstruction.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               What Dr. Jan Negotiates for New Construction Buyers
             </h2>

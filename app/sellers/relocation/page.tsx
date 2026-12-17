@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import RealScoutListings from "@/components/realscout/RealScoutListings";
@@ -80,10 +82,13 @@ export default function RelocationPage() {
             </a>
           </div>
 
+          <TopicPhoto src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
+
           <RealScoutListings />
 
           {/* Network Advantage */}
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
             <div className="flex items-center justify-center mb-6">
               <Globe className="h-8 w-8 mr-3 text-blue-400" />
               <h2 className="text-3xl font-bold">
@@ -103,6 +108,7 @@ export default function RelocationPage() {
 
           {/* How We Help */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               How We Handle Your Relocation Sale
             </h2>
@@ -228,6 +234,7 @@ export default function RelocationPage() {
 
           {/* Timeline Options */}
           <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Relocation Timeline Options
             </h2>
@@ -343,6 +350,7 @@ export default function RelocationPage() {
 
           {/* Common Relocation Destinations */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Popular Relocation Destinations from Las Vegas
             </h2>
@@ -406,6 +414,7 @@ export default function RelocationPage() {
 
           {/* The Relocation Process */}
           <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               The Relocation Process Step by Step
             </h2>
@@ -490,6 +499,7 @@ export default function RelocationPage() {
 
           {/* FAQ Section */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Relocation FAQs
             </h2>
@@ -529,6 +539,7 @@ export default function RelocationPage() {
 
           {/* Coming TO Las Vegas */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.relocationView.src} alt={PAGE_IMAGES.relocationView.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Relocating TO Las Vegas?
             </h2>

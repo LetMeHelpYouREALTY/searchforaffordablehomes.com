@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import RealScoutListings from "@/components/realscout/RealScoutListings";
@@ -69,10 +71,13 @@ export default function DelWebbLakeLasVegasPage() {
             </p>
           </div>
 
+          <TopicPhoto src={PAGE_IMAGES.lakeLasVegas.src} alt={PAGE_IMAGES.lakeLasVegas.alt} />
+
           <RealScoutListings />
 
           {/* Quick Stats */}
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.lakeLasVegas.src} alt={PAGE_IMAGES.lakeLasVegas.alt} />
             <h2 className="text-2xl font-bold mb-8 text-center">
               Del Webb at Lake Las Vegas at a Glance
             </h2>
@@ -104,6 +109,7 @@ export default function DelWebbLakeLasVegasPage() {
 
           {/* About */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.lakeLasVegas.src} alt={PAGE_IMAGES.lakeLasVegas.alt} />
             <div className="prose prose-lg max-w-none text-slate-700">
               <h2 className="text-3xl font-bold text-slate-900 mb-6">
                 About Del Webb at Lake Las Vegas
@@ -176,6 +182,7 @@ export default function DelWebbLakeLasVegasPage() {
 
           {/* Amenities */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.clubhouse.src} alt={PAGE_IMAGES.clubhouse.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Del Webb Amenities
             </h2>
@@ -225,6 +232,7 @@ export default function DelWebbLakeLasVegasPage() {
 
           {/* Why Del Webb Lake Las Vegas */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.lakeLasVegas.src} alt={PAGE_IMAGES.lakeLasVegas.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Why Buyers Choose Del Webb Lake Las Vegas
             </h2>
@@ -299,6 +307,7 @@ export default function DelWebbLakeLasVegasPage() {
 
           {/* CTA */}
           <section className="text-center bg-blue-600 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.lakeLasVegas.src} alt={PAGE_IMAGES.lakeLasVegas.alt} />
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               Experience Lakefront 55+ Living
             </h2>

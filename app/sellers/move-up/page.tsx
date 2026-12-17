@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import RealScoutListings from "@/components/realscout/RealScoutListings";
@@ -77,10 +79,13 @@ export default function MoveUpSellerPage() {
             </a>
           </div>
 
+          <TopicPhoto src={PAGE_IMAGES.houseDetail.src} alt={PAGE_IMAGES.houseDetail.alt} />
+
           <RealScoutListings />
 
           {/* Equity Section */}
           <section className="mb-16 bg-green-600 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.sellerCurb.src} alt={PAGE_IMAGES.sellerCurb.alt} />
             <h2 className="text-3xl font-bold mb-8 text-center">
               Your Equity Position is Stronger Than You Think
             </h2>
@@ -116,6 +121,7 @@ export default function MoveUpSellerPage() {
 
           {/* Upgrade Path */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.houseDetail.src} alt={PAGE_IMAGES.houseDetail.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Common Upgrade Paths We Help With
             </h2>
@@ -180,6 +186,7 @@ export default function MoveUpSellerPage() {
 
           {/* How We Handle Both */}
           <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.houseDetail.src} alt={PAGE_IMAGES.houseDetail.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               We Handle Both Transactions Seamlessly
             </h2>
@@ -237,6 +244,7 @@ export default function MoveUpSellerPage() {
 
           {/* Timing Strategies */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.houseDetail.src} alt={PAGE_IMAGES.houseDetail.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Timing Your Move-Up: Three Proven Strategies
             </h2>
@@ -323,6 +331,7 @@ export default function MoveUpSellerPage() {
 
           {/* Financing Options */}
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.houseDetail.src} alt={PAGE_IMAGES.houseDetail.alt} />
             <h2 className="text-3xl font-bold mb-8 text-center">
               Financing Your Move-Up Purchase
             </h2>
@@ -395,6 +404,7 @@ export default function MoveUpSellerPage() {
 
           {/* FAQ Section */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.houseDetail.src} alt={PAGE_IMAGES.houseDetail.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Move-Up Seller FAQs
             </h2>
@@ -434,6 +444,7 @@ export default function MoveUpSellerPage() {
 
           {/* CTA */}
           <section className="text-center bg-blue-600 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.sellerCurb.src} alt={PAGE_IMAGES.sellerCurb.alt} />
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               What's Your Home Worth Today?
             </h2>

@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import RealScoutListings from "@/components/realscout/RealScoutListings";
@@ -116,6 +118,8 @@ export default function HomeValuationPage() {
               and $127M+ in closed transactions.
             </p>
           </div>
+
+          <TopicPhoto src={PAGE_IMAGES.sellerCurb.src} alt={PAGE_IMAGES.sellerCurb.alt} />
 
           <RealScoutListings />
 
@@ -240,6 +244,7 @@ export default function HomeValuationPage() {
 
           {/* Why Online Estimates Fall Short */}
           <section className="max-w-5xl mx-auto mb-16">
+          <TopicPhoto compact src={PAGE_IMAGES.houseDetail.src} alt={PAGE_IMAGES.houseDetail.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Why Online Home Value Estimates Often Miss the Mark
             </h2>
@@ -329,6 +334,7 @@ export default function HomeValuationPage() {
 
           {/* Factors Affecting Value */}
           <section className="max-w-5xl mx-auto mb-16 bg-slate-50 rounded-2xl p-8 md:p-12">
+          <TopicPhoto compact src={PAGE_IMAGES.houseDetail.src} alt={PAGE_IMAGES.houseDetail.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Key Factors That Affect Your Las Vegas Home's Value
             </h2>
@@ -400,6 +406,7 @@ export default function HomeValuationPage() {
 
           {/* Neighborhood Values */}
           <section className="max-w-5xl mx-auto mb-16">
+          <TopicPhoto compact src={PAGE_IMAGES.heroNeighborhood.src} alt={PAGE_IMAGES.heroNeighborhood.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Las Vegas Neighborhood Home Values | January 2026
             </h2>
@@ -485,6 +492,7 @@ export default function HomeValuationPage() {
 
           {/* The Valuation Process */}
           <section className="max-w-5xl mx-auto mb-16">
+          <TopicPhoto compact src={PAGE_IMAGES.sellerCurb.src} alt={PAGE_IMAGES.sellerCurb.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               The Home Valuation Process
             </h2>
@@ -558,6 +566,7 @@ export default function HomeValuationPage() {
 
           {/* FAQ Section */}
           <section className="max-w-4xl mx-auto mb-16">
+          <TopicPhoto compact src={PAGE_IMAGES.sellerCurb.src} alt={PAGE_IMAGES.sellerCurb.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Frequently Asked Questions About Home Valuations
             </h2>

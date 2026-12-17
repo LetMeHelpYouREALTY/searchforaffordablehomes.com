@@ -70,7 +70,7 @@ export default function ContactPage() {
           brandEyebrow="Search for Affordable Homes · Contact"
           h1="Contact Dr. Jan Duffy to Find Your Affordable Home"
           subhead="Luxury realtor service for payment-fit MLS search across Las Vegas, Henderson, and Summerlin. Call, book Calendly, or visit the office."
-          imageKey="heroNeighborhood"
+          imageKey="story"
           primaryCalendlyUrl={CALENDLY.appointment}
           primaryCalendlyText="Book In-Person Meeting"
         />

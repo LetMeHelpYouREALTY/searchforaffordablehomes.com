@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import RealScoutListings from "@/components/realscout/RealScoutListings";
@@ -73,10 +75,13 @@ export default function WhyBerkshireHathawayPage() {
             </p>
           </div>
 
+          <TopicPhoto src={PAGE_IMAGES.story.src} alt={PAGE_IMAGES.story.alt} />
+
           <RealScoutListings />
 
           {/* Brokerage Support Section */}
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.story.src} alt={PAGE_IMAGES.story.alt} />
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div>
                 <h2 className="text-3xl md:text-4xl font-bold mb-6">
@@ -107,6 +112,7 @@ export default function WhyBerkshireHathawayPage() {
 
           {/* Key Benefits */}
           <section className="mb-16 max-w-6xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.story.src} alt={PAGE_IMAGES.story.alt} />
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-12 text-center">
               The Dr. Jan Duffy Advantage
             </h2>
@@ -192,6 +198,7 @@ export default function WhyBerkshireHathawayPage() {
 
           {/* Local Expert Section */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.story.src} alt={PAGE_IMAGES.story.alt} />
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div>
                 <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
@@ -237,6 +244,7 @@ export default function WhyBerkshireHathawayPage() {
 
           {/* FAQ Section */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.story.src} alt={PAGE_IMAGES.story.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Common Brokerage Questions
             </h2>
@@ -265,6 +273,7 @@ export default function WhyBerkshireHathawayPage() {
 
           {/* CTA */}
           <section className="text-center bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.story.src} alt={PAGE_IMAGES.story.alt} />
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               Ready for a Direct Answer?
             </h2>

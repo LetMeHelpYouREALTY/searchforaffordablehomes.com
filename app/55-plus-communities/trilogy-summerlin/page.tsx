@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import RealScoutListings from "@/components/realscout/RealScoutListings";
@@ -103,10 +105,13 @@ export default function TrilogySummerlinPage() {
             </p>
           </div>
 
+          <TopicPhoto src={PAGE_IMAGES.theRidges.src} alt={PAGE_IMAGES.theRidges.alt} />
+
           <RealScoutListings />
 
           {/* Quick Stats */}
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.summerlin.src} alt={PAGE_IMAGES.summerlin.alt} />
             <h2 className="text-2xl font-bold mb-8 text-center">
               Trilogy at Summerlin at a Glance
             </h2>
@@ -138,6 +143,7 @@ export default function TrilogySummerlinPage() {
 
           {/* About */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.summerlin.src} alt={PAGE_IMAGES.summerlin.alt} />
             <div className="prose prose-lg max-w-none text-slate-700">
               <h2 className="text-3xl font-bold text-slate-900 mb-6">
                 About Trilogy at Summerlin
@@ -214,6 +220,7 @@ export default function TrilogySummerlinPage() {
 
           {/* Amenities */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.clubhouse.src} alt={PAGE_IMAGES.clubhouse.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Luxury Amenities
             </h2>
@@ -265,6 +272,7 @@ export default function TrilogySummerlinPage() {
 
           {/* Home Features */}
           <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.houseDetail.src} alt={PAGE_IMAGES.houseDetail.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-6 text-center">
               Contemporary Home Designs
             </h2>
@@ -324,6 +332,7 @@ export default function TrilogySummerlinPage() {
 
           {/* Why Choose Trilogy */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.summerlin.src} alt={PAGE_IMAGES.summerlin.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Why Buyers Choose Trilogy at Summerlin
             </h2>
@@ -398,6 +407,7 @@ export default function TrilogySummerlinPage() {
 
           {/* CTA */}
           <section className="text-center bg-gradient-to-r from-rose-600 to-pink-600 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.theRidges.src} alt={PAGE_IMAGES.theRidges.alt} />
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               Experience Luxury 55+ Living
             </h2>

@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import RealScoutListings from "@/components/realscout/RealScoutListings";
@@ -393,12 +395,15 @@ export default function FiftyFiveCommunitiesPage() {
                 <ArrowRight className="h-5 w-5 ml-2" />
               </a>
             </div>
-
-            <RealScoutListings />
           </div>
+
+          <TopicPhoto src={PAGE_IMAGES.clubhouse.src} alt={PAGE_IMAGES.clubhouse.alt} />
+
+          <RealScoutListings />
 
           {/* Quick Stats */}
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.valleyMarket.src} alt={PAGE_IMAGES.valleyMarket.alt} />
             <h2 className="text-2xl font-bold mb-8 text-center">
               Las Vegas 55+ Market Overview | January 2026
             </h2>
@@ -483,6 +488,7 @@ export default function FiftyFiveCommunitiesPage() {
 
           {/* Lifestyle Benefits */}
           <section className="mb-16 max-w-6xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.clubhouse.src} alt={PAGE_IMAGES.clubhouse.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
               Why Active Adults Choose Las Vegas
             </h2>
@@ -545,6 +551,7 @@ export default function FiftyFiveCommunitiesPage() {
 
           {/* Communities Grid */}
           <section id="communities" className="mb-16 max-w-6xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.clubhouse.src} alt={PAGE_IMAGES.clubhouse.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
               Las Vegas 55+ Communities
             </h2>
@@ -656,6 +663,7 @@ export default function FiftyFiveCommunitiesPage() {
 
           {/* Amenities Overview */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.clubhouse.src} alt={PAGE_IMAGES.clubhouse.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               What 55+ Community Amenities Include
             </h2>
@@ -729,6 +737,7 @@ export default function FiftyFiveCommunitiesPage() {
 
           {/* FAQ Section */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.clubhouse.src} alt={PAGE_IMAGES.clubhouse.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               55+ Community Buying FAQs
             </h2>
@@ -803,6 +812,7 @@ export default function FiftyFiveCommunitiesPage() {
 
           {/* Why Dr. Jan */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.clubhouse.src} alt={PAGE_IMAGES.clubhouse.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-6 text-center">
               Why Choose Dr. Jan Duffy for 55+ Communities?
             </h2>
@@ -872,6 +882,7 @@ export default function FiftyFiveCommunitiesPage() {
 
           {/* Final CTA */}
           <section className="text-center bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.clubhouse.src} alt={PAGE_IMAGES.clubhouse.alt} />
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               Let's Find Your Ideal Lifestyle Match
             </h2>

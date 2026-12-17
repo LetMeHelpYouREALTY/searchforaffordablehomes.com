@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
@@ -148,6 +150,7 @@ export default async function Home() {
         />
 
         <section className="bg-slate-50 py-16 md:py-20">
+          <TopicPhoto compact src={PAGE_IMAGES.mountainsEdge.src} alt={PAGE_IMAGES.mountainsEdge.alt} />
           <div className="container mx-auto px-4">
             <div className="mx-auto mb-10 max-w-3xl text-center">
               <h2 className="mb-3 font-serif text-3xl font-semibold text-slate-900 md:text-4xl">
@@ -210,7 +213,7 @@ export default async function Home() {
         <ContentImageSection
           h2="Tour Affordable Homes with a Clear Next Step"
           lead="When a listing clears your payment band, schedule a showing. Dr. Jan pulls street-level comps before you walk in so the tour is decision-ready—not a drive-by."
-          imageKey="houseDetail"
+          imageKey="showingKeys"
           imageSide="left"
           blocks={[
             {

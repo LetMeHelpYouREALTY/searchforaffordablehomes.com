@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import Link from "next/link";
@@ -10,13 +12,8 @@ import {
   Star,
   CheckCircle,
   MessageSquare,
-  Camera,
-  FileText,
-  Award,
   Users,
   Home,
-  Building,
-  Heart,
 } from "lucide-react";
 import type { Metadata } from "next";
 import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
@@ -26,28 +23,29 @@ import SectionExtras from "@/components/brand/SectionExtras";
 import {
   businessInfo,
   gbpDescription,
+  gbpDirectionsUrl,
   gbpFAQs,
+  gbpMapEmbedUrl,
+  gbpProfileUrl,
   generateLocalBusinessSchema,
   generateFAQSchema,
 } from "@/lib/gbp-schema";
 import { CALENDLY } from "@/lib/calendly";
 
 export const metadata: Metadata = {
-  title: "Dr. Jan Duffy, REALTOR® Las Vegas",
+  title: "Affordable Homes Las Vegas | Google Business Profile",
   description:
-    "Dr. Jan Duffy is a trusted Las Vegas REALTOR®. Specializing in Summerlin, Henderson, 55+ communities, California relocation, and luxury homes. Call (702) 500-1942.",
+    "Affordable Homes Las Vegas helps buyers find entry-level homes in southwest Las Vegas, including Mountain's Edge, Southern Highlands, and Rhodes Ranch. Call (702) 500-1942.",
   keywords: [
+    "Affordable Homes Las Vegas",
+    "Mountain's Edge homes",
+    "Southern Highlands homes",
+    "Rhodes Ranch homes",
     "Dr. Jan Duffy realtor",
-    "Las Vegas real estate agent",
-    "Summerlin realtor",
-    "Henderson real estate agent",
-    "55+ communities Las Vegas",
-    "California relocation Las Vegas",
   ],
   openGraph: {
-    title: "Dr. Jan Duffy - Las Vegas REALTOR®",
-    description:
-      "Trusted Las Vegas REALTOR® in real estate since 1983. Summerlin, Henderson, luxury homes, 55+ communities.",
+    title: "Affordable Homes Las Vegas",
+    description: businessInfo.description,
     url: "https://www.searchforaffordablehomes.com/google-business",
     type: "profile",
   },
@@ -77,23 +75,20 @@ export default function GoogleBusinessPage() {
             <div className="bg-gradient-to-br from-slate-900 to-blue-900 text-white rounded-2xl p-8 md:p-12">
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div>
-                  <div className="flex items-center gap-2 mb-4">
-                    <Award className="h-6 w-6 text-yellow-400" />
-                    <span className="text-yellow-400 font-semibold">
-                      Top 1% Las Vegas REALTOR®
-                    </span>
-                  </div>
-                  <div className="mb-6 flex justify-center">
+                  <p className="text-sm font-semibold uppercase tracking-wide text-blue-200 mb-3">
+                    {businessInfo.categories.primary}
+                  </p>
+                  <div className="mb-6 flex justify-center md:justify-start">
                     <BrandPortrait size="lg" priority />
                   </div>
                   <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                    Dr. Jan Duffy
+                    {businessInfo.name}
                   </h1>
                   <p className="text-xl text-blue-200 mb-2">
-                    REALTOR® | In Real Estate Since 1983
+                    Opened {businessInfo.openingDateLabel}
                   </p>
                   <p className="text-slate-300 mb-6">
-                    Top 1% Las Vegas REALTOR®
+                    Dr. Jan Duffy, REALTOR® · License {businessInfo.license}
                   </p>
 
                   {/* NAP - Exact match to GBP */}
@@ -121,47 +116,91 @@ export default function GoogleBusinessPage() {
                       </a>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Mail className="h-5 w-5 text-blue-400 flex-shrink-0" />
+                      <MessageSquare className="h-5 w-5 text-blue-400 flex-shrink-0" />
                       <a
-                        href={`mailto:${businessInfo.email}`}
+                        href={businessInfo.phone.sms}
                         className="hover:text-blue-300"
                       >
-                        {businessInfo.email}
+                        Text {businessInfo.phone.display}
                       </a>
                     </div>
                   </div>
                 </div>
 
-                {/* Rating & CTA */}
-                <div className="text-center bg-white/10 rounded-xl p-8">
-                  <div className="flex justify-center mb-4">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star
-                        key={star}
-                        className="h-8 w-8 text-yellow-400 fill-yellow-400"
-                      />
-                    ))}
+                <div className="bg-white/10 rounded-xl p-8">
+                  <h2 className="text-lg font-semibold mb-4">
+                    Google Business Profile
+                  </h2>
+                  <div className="grid grid-cols-1 gap-3">
+                    <a
+                      href={gbpProfileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block bg-white text-slate-900 px-4 py-3 rounded-lg font-semibold text-center"
+                    >
+                      Read reviews
+                    </a>
+                    <a
+                      href="#office-listings"
+                      className="inline-block bg-blue-600 hover:bg-blue-500 text-white px-4 py-3 rounded-lg font-semibold text-center"
+                    >
+                      Photos
+                    </a>
+                    <a
+                      href={gbpProfileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block border border-white/30 px-4 py-3 rounded-lg font-semibold text-center"
+                    >
+                      Posts
+                    </a>
+                    <a
+                      href="#gbp-qa"
+                      className="inline-block border border-white/30 px-4 py-3 rounded-lg font-semibold text-center"
+                    >
+                      Q&A
+                    </a>
+                    <a
+                      href="#gbp-services"
+                      className="inline-block border border-white/30 px-4 py-3 rounded-lg font-semibold text-center"
+                    >
+                      Services
+                    </a>
+                    <a
+                      href="#book"
+                      className="inline-block border border-white/30 px-4 py-3 rounded-lg font-semibold text-center"
+                    >
+                      Bookings
+                    </a>
+                    <a
+                      href={gbpProfileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block border border-white/30 px-4 py-3 rounded-lg font-semibold text-center"
+                    >
+                      Ask for reviews
+                    </a>
+                    <a
+                      href={gbpDirectionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block border border-white/30 px-4 py-3 rounded-lg font-semibold text-center"
+                    >
+                      Directions
+                    </a>
                   </div>
-                  <p className="text-3xl font-bold mb-2">4.9 / 5.0</p>
-                  <p className="text-blue-200 mb-6">200+ Client Reviews</p>
-                  <a
-                    href={`tel:${businessInfo.phone.tel}`}
-                    className="inline-block w-full bg-blue-600 hover:bg-blue-500 text-white px-6 py-4 rounded-lg font-bold text-lg transition-colors"
-                  >
-                    Call Now: {businessInfo.phone.display}
-                  </a>
-                  <p className="text-sm text-blue-300 mt-3">
-                    Free Consultation
-                  </p>
                 </div>
               </div>
             </div>
           </section>
 
+          <TopicPhoto src={PAGE_IMAGES.story.src} alt={PAGE_IMAGES.story.alt} />
+
           <OfficeListingsUnderHero />
 
           {/* Business Hours */}
           <section className="max-w-5xl mx-auto mb-16">
+          <TopicPhoto compact src={PAGE_IMAGES.story.src} alt={PAGE_IMAGES.story.alt} />
             <div className="bg-slate-50 rounded-xl p-6">
               <div className="flex items-center gap-2 mb-4">
                 <Clock className="h-5 w-5 text-blue-600" />
@@ -169,36 +208,41 @@ export default function GoogleBusinessPage() {
                   Business Hours
                 </h2>
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                <div>
-                  <span className="font-medium">Monday:</span> 9am - 6pm
-                </div>
-                <div>
-                  <span className="font-medium">Tuesday:</span> 9am - 6pm
-                </div>
-                <div>
-                  <span className="font-medium">Wednesday:</span> 9am - 6pm
-                </div>
-                <div>
-                  <span className="font-medium">Thursday:</span> 9am - 6pm
-                </div>
-                <div>
-                  <span className="font-medium">Friday:</span> 9am - 6pm
-                </div>
-                <div>
-                  <span className="font-medium">Saturday:</span> 10am - 4pm
-                </div>
-                <div>
-                  <span className="font-medium">Sunday:</span> By Appointment
-                </div>
-              </div>
+              <p className="text-slate-700 mb-4">
+                Sunday–Saturday: {businessInfo.hoursLabel}. Appointment not
+                required.
+              </p>
+              <h3 className="font-semibold text-slate-900 mb-2">
+                Special hours — closed
+              </h3>
+              <ul className="grid sm:grid-cols-2 gap-2 text-sm text-slate-700">
+                {businessInfo.specialHours.map((closure) => (
+                  <li key={closure.date}>
+                    {closure.label} ({closure.date}): Closed
+                  </li>
+                ))}
+              </ul>
             </div>
+          </section>
+
+          <section className="max-w-5xl mx-auto mb-16">
+            <h2 className="text-xl font-bold text-slate-900 mb-4">
+              Office map
+            </h2>
+            <iframe
+              title="Map to Affordable Homes Las Vegas, 8850 W. Sunset, Suite 200"
+              src={gbpMapEmbedUrl}
+              className="h-80 w-full rounded-xl border border-slate-200"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </section>
 
           {/* About - 750 Word Description Structure */}
           <section className="max-w-4xl mx-auto mb-16">
+          <TopicPhoto compact src={PAGE_IMAGES.mission.src} alt={PAGE_IMAGES.mission.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-              About Dr. Jan Duffy
+              About {businessInfo.name}
             </h2>
 
             {/* Section 1: Who We Are */}
@@ -236,10 +280,15 @@ export default function GoogleBusinessPage() {
           </section>
 
           {/* Services - Each creates searchable GBP field */}
-          <section className="max-w-5xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-              Real Estate Services
+          <section id="gbp-services" className="max-w-5xl mx-auto mb-16 scroll-mt-24">
+          <TopicPhoto compact src={PAGE_IMAGES.showingKeys.src} alt={PAGE_IMAGES.showingKeys.alt} />
+            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
+              Services
             </h2>
+            <p className="text-center text-slate-600 mb-8">
+              Categories: {businessInfo.categories.primary} (primary).{" "}
+              {businessInfo.categories.secondary.join(", ")}.
+            </p>
             <div className="grid md:grid-cols-3 gap-4">
               {businessInfo.services.map((service) => (
                 <div
@@ -264,90 +313,86 @@ export default function GoogleBusinessPage() {
 
           {/* Service Areas - Distance factor */}
           <section className="max-w-5xl mx-auto mb-16">
+          <TopicPhoto compact src={PAGE_IMAGES.heroNeighborhood.src} alt={PAGE_IMAGES.heroNeighborhood.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-              Service Areas
+              Service area
             </h2>
-            <div className="bg-blue-50 rounded-xl p-8">
-              <div className="grid md:grid-cols-3 gap-8">
-                <div>
-                  <h3 className="font-bold text-slate-900 mb-3">
-                    Primary Markets
-                  </h3>
-                  <ul className="space-y-2">
-                    <li className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-blue-600" /> Las Vegas, NV
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-blue-600" /> Summerlin, NV
-                    </li>
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 mb-3">
-                    Secondary Markets
-                  </h3>
-                  <ul className="space-y-2">
-                    <li className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-blue-600" /> Henderson, NV
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-blue-600" /> North Las
-                      Vegas, NV
-                    </li>
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 mb-3">
-                    Full Coverage
-                  </h3>
-                  <ul className="space-y-2">
-                    <li className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-blue-600" /> Clark County,
-                      NV
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-blue-600" /> All Las Vegas
-                      Valley
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              {/* Neighborhood Specialties */}
-              <div className="mt-8 pt-8 border-t border-blue-200">
-                <h3 className="font-bold text-slate-900 mb-4">
-                  Neighborhood Expertise
+            <ul className="flex flex-wrap gap-2">
+              {businessInfo.serviceAreas.map((area) => (
+                <li
+                  key={area}
+                  className="bg-blue-50 text-slate-800 px-3 py-1 rounded-full text-sm"
+                >
+                  {area}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 grid md:grid-cols-2 gap-6">
+              <div>
+                <h3 className="font-bold text-slate-900 mb-3">
+                  From the business
                 </h3>
-                <div className="flex flex-wrap gap-2">
+                <ul className="space-y-2 text-slate-700">
                   {[
-                    "Summerlin",
-                    "Henderson",
-                    "Green Valley",
-                    "The Ridges",
-                    "Southern Highlands",
-                    "Centennial Hills",
-                    "Skye Canyon",
-                    "Inspirada",
-                    "Mountains Edge",
-                    "North Las Vegas",
-                  ].map((area) => (
-                    <Link
-                      key={area}
-                      href={`/neighborhoods/${area.toLowerCase().replace(/\s+/g, "-")}`}
-                      className="bg-white px-3 py-1 rounded-full text-sm text-slate-700 hover:bg-blue-100 transition-colors"
-                    >
-                      {area}
-                    </Link>
+                    ...businessInfo.attributes.fromTheBusiness,
+                    ...businessInfo.attributes.accessibility,
+                    ...businessInfo.attributes.amenities,
+                    ...businessInfo.attributes.crowd,
+                    ...businessInfo.attributes.planning,
+                    ...businessInfo.attributes.serviceOptions,
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600 mt-1 flex-shrink-0" />
+                      {item}
+                    </li>
                   ))}
-                </div>
+                </ul>
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900 mb-3">Languages</h3>
+                <ul className="flex flex-wrap gap-2">
+                  {businessInfo.languages.map((language) => (
+                    <li
+                      key={language}
+                      className="bg-slate-100 px-3 py-1 rounded-full text-sm text-slate-700"
+                    >
+                      {language}
+                    </li>
+                  ))}
+                </ul>
+                <h3 className="font-bold text-slate-900 mt-6 mb-3">Profiles</h3>
+                <ul className="space-y-2 text-sm">
+                  <li>
+                    <a
+                      href={gbpProfileUrl}
+                      className="text-blue-700 hover:underline"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Google Business Profile
+                    </a>
+                  </li>
+                  {businessInfo.socialProfiles.map((href) => (
+                    <li key={href}>
+                      <a
+                        href={href}
+                        className="text-blue-700 hover:underline break-all"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {href}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </section>
 
           {/* FAQ Section - Extra ranking boost */}
-          <section className="max-w-4xl mx-auto mb-16">
+          <section id="gbp-qa" className="max-w-4xl mx-auto mb-16 scroll-mt-24">
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-              Frequently Asked Questions
+              Q&A
             </h2>
             <div className="space-y-4">
               {gbpFAQs.map((faq, index) => (
@@ -378,12 +423,12 @@ export default function GoogleBusinessPage() {
                 transaction, and what made the experience valuable.
               </p>
               <a
-                href="https://search.google.com/local/writereview?placeid=ChIJ7XLw8ta5yIARjTZPjgHJWVQ"
+                href={gbpProfileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors"
               >
-                Leave a Google Review
+                Read reviews and leave one
               </a>
             </div>
           </section>
@@ -422,7 +467,7 @@ export default function GoogleBusinessPage() {
           </section>
         </div>
         <div className="text-center text-sm text-slate-500 mt-8">
-          Last Updated: January 2026
+          Profile synced December 17, 2026
         </div>
       </main>
       <div className="container mx-auto px-4">
@@ -431,11 +476,13 @@ export default function GoogleBusinessPage() {
           url={CALENDLY.buyerConsultation}
         />
       </div>
+      <div id="book" className="scroll-mt-24">
       <CalendlyBookingSection
         title="Book Your Affordable Homes Buyer Consultation"
         subtitle="30 minutes with Dr. Jan Duffy — payment-fit search plan, live MLS options, and clear next steps."
         url={CALENDLY.buyerConsultation}
       />
+      </div>
       <RouteSeoDiscovery />
 
       <Footer />

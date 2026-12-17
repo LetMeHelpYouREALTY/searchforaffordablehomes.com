@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import RealScoutListings from "@/components/realscout/RealScoutListings";
@@ -78,10 +80,13 @@ export default function DownsizingPage() {
             </a>
           </div>
 
+          <TopicPhoto src={PAGE_IMAGES.patioHome.src} alt={PAGE_IMAGES.patioHome.alt} />
+
           <RealScoutListings />
 
           {/* Equity Extraction */}
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.sellerCurb.src} alt={PAGE_IMAGES.sellerCurb.alt} />
             <h2 className="text-3xl font-bold mb-8 text-center">
               Extract Your Equity, Enjoy Your Life
             </h2>
@@ -126,6 +131,7 @@ export default function DownsizingPage() {
 
           {/* Transition Options */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.patioHome.src} alt={PAGE_IMAGES.patioHome.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Popular Downsizing Destinations
             </h2>
@@ -197,6 +203,7 @@ export default function DownsizingPage() {
 
           {/* Dual Transaction Expertise */}
           <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.patioHome.src} alt={PAGE_IMAGES.patioHome.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-6 text-center">
               We Handle Both Sides of Your Transition
             </h2>
@@ -293,6 +300,7 @@ export default function DownsizingPage() {
 
           {/* 55+ Community Comparison */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.patioHome.src} alt={PAGE_IMAGES.patioHome.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Top 55+ Communities for Las Vegas Downsizers
             </h2>
@@ -385,6 +393,7 @@ export default function DownsizingPage() {
 
           {/* What to Consider */}
           <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.patioHome.src} alt={PAGE_IMAGES.patioHome.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Key Considerations When Downsizing
             </h2>
@@ -457,6 +466,7 @@ export default function DownsizingPage() {
 
           {/* The Downsizing Process */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.patioHome.src} alt={PAGE_IMAGES.patioHome.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               The Downsizing Process with Dr. Jan Duffy
             </h2>
@@ -531,6 +541,7 @@ export default function DownsizingPage() {
 
           {/* FAQ Section */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.patioHome.src} alt={PAGE_IMAGES.patioHome.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Downsizing FAQs
             </h2>

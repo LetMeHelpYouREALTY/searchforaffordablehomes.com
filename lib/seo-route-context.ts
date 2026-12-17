@@ -95,7 +95,7 @@ const DEFAULT_AEO: AeoPair[] = [
   },
   {
     question: "Where is the Search for Affordable Homes office?",
-    answer: `${officeInfo.address.full}. Phone ${agentInfo.phone}. Matches Berkshire Hathaway HomeServices Nevada Properties / Google Business Profile listing.`,
+    answer: `Affordable Homes Las Vegas, ${officeInfo.address.full}. Phone ${agentInfo.phone}. Open 8:00 AM–8:00 PM daily. This matches the Google Business Profile.`,
   },
 ];
 

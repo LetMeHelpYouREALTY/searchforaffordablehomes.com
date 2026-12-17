@@ -93,7 +93,7 @@ export default function CaliforniaRelocatorPage() {
           brandEyebrow="Search for Affordable Homes · California Relocators"
           h1="California to Las Vegas Relocation — Stretch Equity Into More Home"
           subhead="Zero state income tax and typically lower purchase prices mean your California equity can buy more square footage. Dr. Jan Duffy runs a payment-first MLS search with luxury-level negotiation."
-          imageKey="heroNeighborhood"
+          imageKey="relocationView"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"
         />
@@ -108,7 +108,7 @@ export default function CaliforniaRelocatorPage() {
         <ContentImageSection
           h2="Why California Equity Stretches Further Here"
           lead="Many relocators keep California payment habits and underbuy—or chase luxury before locking a payment plan. Dr. Jan starts with affordable-homes math, then opens optional inventory only when equity and cash flow support it."
-          imageKey="houseDetail"
+          imageKey="rentalHouse"
           blocks={[
             {
               h3: "No Nevada state income tax",

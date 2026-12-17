@@ -268,7 +268,7 @@ export default function ListingsPage() {
         <ContentImageSection
           h2="Las Vegas Home Price Bands"
           lead="Southern Nevada still offers more square footage per dollar than many coastal metros. Use these bands as a starting map—then lock your real monthly target with a lender and Dr. Jan."
-          imageKey="houseDetail"
+          imageKey="valleyMarket"
           imageSide="right"
           tone="dark"
           calendlyHeadline="Free 15-minute market strategy call"

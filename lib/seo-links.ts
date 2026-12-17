@@ -146,5 +146,11 @@ export const sameAsProfiles = [
   "https://calendly.com/drjanduffy/showing",
   "https://calendly.com/drjanduffy/15min",
   "http://drjanduffy.realscout.com/",
-  "https://www.linkedin.com/in/drjanduffy",
+  "https://www.linkedin.com/company/drjanduffy/",
+  "https://www.facebook.com/DrJanDuffyLasVegasStrip/",
+  "https://twitter.com/DrJanDuffy",
+  "https://www.youtube.com/@DrDuffy",
+  "https://www.pinterest.com/DrJanDuffy/",
+  "https://www.instagram.com/drjanduffy/",
+  "https://share.google/lyxgS8Xi85ucSFBuQ",
 ];

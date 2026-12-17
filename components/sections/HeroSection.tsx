@@ -9,9 +9,9 @@ export default function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
 
   const images = [
-    "/Image/hero_bg_1.jpg",
-    "/Image/hero_bg_2.jpg",
-    "/Image/hero_bg_3.jpg",
+    "/images/places/hero-affordable-las-vegas.jpg",
+    "/images/places/hero-luxury-las-vegas.jpg",
+    "/images/places/hero-neighborhood-las-vegas.jpg",
   ];
 
   useEffect(() => {

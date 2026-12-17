@@ -107,7 +107,7 @@ export default function AffordableFirstTimeBuyersPage() {
         <ContentImageSection
           h2="Your 5-Step Affordable Homes Path"
           lead="First purchases fail when buyers chase list price instead of payment. Dr. Jan sequences lender clarity, MLS filters, and protected offers so you close with eyes open."
-          imageKey="houseDetail"
+          imageKey="townhome"
           blocks={[
             {
               h3: "1. Confirm payment comfort",
@@ -137,7 +137,7 @@ export default function AffordableFirstTimeBuyersPage() {
         <ContentImageSection
           h2="Programs and Inventory That Stretch a First Purchase"
           lead="Lower down-payment products and payment-band MLS filters make entry pricing achievable—without sacrificing negotiation quality."
-          imageKey="houseDetail"
+          imageKey="townhome"
           imageSide="right"
           tone="dark"
           blocks={[

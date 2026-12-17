@@ -210,7 +210,7 @@ export default function LuxuryHomesPage() {
         <ContentImageSection
           h2="Dual Expertise, One Standard of Care"
           lead="Luxury buyers expect discretion and flawless execution. Affordable-home buyers deserve the same offer rigor. Dr. Jan Duffy does not run a discount process for payment-fit purchases—or a disconnected boutique for $1M+ deals."
-          imageKey="heroLuxuryService"
+          imageKey="luxuryKitchen"
           blocks={[
             {
               h3: "Primary CTA: affordable search",
@@ -279,7 +279,7 @@ export default function LuxuryHomesPage() {
         <ContentImageSection
           h2="Premier Las Vegas Luxury Communities"
           lead="From guard-gated custom estates to lakefront architecture—compare square footage, golf access, and view corridors before you tour."
-          imageKey="heroNeighborhood"
+          imageKey="theRidges"
           imageSide="right"
           tone="dark"
           calendlyHeadline="Free 15-minute market strategy call"
@@ -355,7 +355,7 @@ export default function LuxuryHomesPage() {
         <ContentImageSection
           h2="Luxury Buyer & Seller Services"
           lead="Buyers get off-market access and private showings. Sellers get premium media and global syndication. Payment-fit buyers still start on the affordable-homes path."
-          imageKey="houseDetail"
+          imageKey="condoBalcony"
           blocks={[
             {
               h3: "For luxury buyers",

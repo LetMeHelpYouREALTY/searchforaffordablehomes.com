@@ -186,7 +186,7 @@ export default function FAQPage() {
         <ContentImageSection
           h2="Why These Answers Focus on Payment Fit"
           lead="Search for Affordable Homes is built around luxury-level representation aimed at homes you can actually close. Every FAQ below ties back to monthly payment comfort, offer strategy, and clear next steps."
-          imageKey="houseDetail"
+          imageKey="mission"
           blocks={[
             {
               h3: "Buyer questions",
@@ -260,7 +260,7 @@ export default function FAQPage() {
         <ContentImageSection
           h2="From FAQ to Live Inventory"
           lead="When the answers are clear, the next step is a payment-fit shortlist. Dr. Jan pulls live MLS options and books showings only for homes that clear your band."
-          imageKey="services"
+          imageKey="showingKeys"
           imageSide="right"
           tone="dark"
           calendlyHeadline="Schedule a home showing"

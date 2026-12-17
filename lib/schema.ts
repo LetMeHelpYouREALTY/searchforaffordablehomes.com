@@ -8,6 +8,11 @@
 
 import { siteConfig, agentInfo, officeInfo, agentStats } from "./site-config";
 import { sameAsProfiles } from "./seo-links";
+import {
+  businessInfo,
+  generateOpeningHoursSpecification,
+  generateSpecialOpeningHoursSpecification,
+} from "./gbp-schema";
 
 // ============================================================================
 // Types
@@ -66,11 +71,12 @@ const BASE_URL = siteConfig.url;
 
 // Social media profiles (to be updated with actual URLs)
 export const socialProfiles = {
-  facebook: "https://www.facebook.com/heyberkshire",
-  instagram: "https://www.instagram.com/heyberkshire",
-  linkedin: "https://www.linkedin.com/in/drjanduffy",
-  tiktok: "https://www.tiktok.com/@heyberkshire",
-  youtube: "https://www.youtube.com/@heyberkshire",
+  facebook: "https://www.facebook.com/DrJanDuffyLasVegasStrip/",
+  instagram: "https://www.instagram.com/drjanduffy/",
+  linkedin: "https://www.linkedin.com/company/drjanduffy/",
+  youtube: "https://www.youtube.com/@DrDuffy",
+  pinterest: "https://www.pinterest.com/DrJanDuffy/",
+  twitter: "https://twitter.com/DrJanDuffy",
 };
 
 // ============================================================================
@@ -86,18 +92,17 @@ export function generateRealEstateAgentSchema() {
     "@context": "https://schema.org",
     "@type": ["RealEstateAgent", "LocalBusiness"],
     "@id": `${BASE_URL}#business`,
-    name: "Dr. Jan Duffy - Berkshire Hathaway HomeServices Nevada Properties",
+    name: businessInfo.name,
     alternateName: [
       "Search for Affordable Homes",
-      "HeyBerkshire",
-      "BHHS Nevada Properties",
-      "Berkshire Hathaway HomeServices",
+      "Dr. Jan Duffy",
+      "Berkshire Hathaway HomeServices Nevada Properties",
     ],
     url: BASE_URL,
     logo: `${BASE_URL}/images/agent/dr-jan-duffy-portrait.png`,
     image: `${BASE_URL}/images/agent/dr-jan-duffy-portrait.png`,
-    description:
-      "Search for affordable homes in Las Vegas, Henderson, and Summerlin with Dr. Jan Duffy — luxury-level representation for value-focused buyers.",
+    description: businessInfo.description,
+    foundingDate: businessInfo.openingDate,
     telephone: "+1-702-500-1942",
     email: agentInfo.email,
     employee: {
@@ -132,46 +137,12 @@ export function generateRealEstateAgentSchema() {
       latitude: officeInfo.coordinates.lat,
       longitude: officeInfo.coordinates.lng,
     },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "Las Vegas",
-        sameAs: "https://en.wikipedia.org/wiki/Las_Vegas",
-      },
-      {
-        "@type": "City",
-        name: "Henderson",
-        sameAs: "https://en.wikipedia.org/wiki/Henderson,_Nevada",
-      },
-      {
-        "@type": "Place",
-        name: "Summerlin",
-      },
-      {
-        "@type": "City",
-        name: "North Las Vegas",
-      },
-      {
-        "@type": "Place",
-        name: "Green Valley",
-      },
-    ],
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday",
-        ],
-        opens: "08:00",
-        closes: "20:00",
-      },
-    ],
+    areaServed: businessInfo.serviceAreas.map((name) => ({
+      "@type": "Place",
+      name,
+    })),
+    openingHoursSpecification: generateOpeningHoursSpecification(),
+    specialOpeningHoursSpecification: generateSpecialOpeningHoursSpecification(),
     hasCredential: {
       "@type": "EducationalOccupationalCredential",
       credentialCategory: "Real Estate License",

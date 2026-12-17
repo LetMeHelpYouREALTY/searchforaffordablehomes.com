@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import RealScoutListings from "@/components/realscout/RealScoutListings";
@@ -80,10 +82,13 @@ export default function DivorceProbatePage() {
             </a>
           </div>
 
+          <TopicPhoto src={PAGE_IMAGES.sellerCurb.src} alt={PAGE_IMAGES.sellerCurb.alt} />
+
           <RealScoutListings />
 
           {/* Situations We Help With */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.sellerCurb.src} alt={PAGE_IMAGES.sellerCurb.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Situations We Help Navigate
             </h2>
@@ -211,6 +216,7 @@ export default function DivorceProbatePage() {
 
           {/* Our Approach */}
           <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.sellerCurb.src} alt={PAGE_IMAGES.sellerCurb.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Our Approach to Sensitive Transactions
             </h2>
@@ -306,6 +312,7 @@ export default function DivorceProbatePage() {
 
           {/* Nevada-Specific Information */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.sellerCurb.src} alt={PAGE_IMAGES.sellerCurb.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Nevada-Specific Considerations
             </h2>
@@ -389,6 +396,7 @@ export default function DivorceProbatePage() {
 
           {/* The Process */}
           <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.sellerCurb.src} alt={PAGE_IMAGES.sellerCurb.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               How We Handle Sensitive Transactions
             </h2>
@@ -478,6 +486,7 @@ export default function DivorceProbatePage() {
 
           {/* FAQ Section */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.sellerCurb.src} alt={PAGE_IMAGES.sellerCurb.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Frequently Asked Questions
             </h2>
@@ -521,6 +530,7 @@ export default function DivorceProbatePage() {
 
           {/* Why Dr. Jan Matters */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.sellerCurb.src} alt={PAGE_IMAGES.sellerCurb.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Why Dr. Jan Duffy for Sensitive Sales
             </h2>
@@ -582,6 +592,7 @@ export default function DivorceProbatePage() {
 
           {/* CTA */}
           <section className="text-center bg-slate-800 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.sellerCurb.src} alt={PAGE_IMAGES.sellerCurb.alt} />
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               Confidential Consultation
             </h2>

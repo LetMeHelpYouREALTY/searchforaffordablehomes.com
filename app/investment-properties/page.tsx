@@ -1,4 +1,6 @@
 import RouteSeoDiscovery from "@/components/seo/RouteSeoDiscovery";
+import TopicPhoto from "@/components/sections/TopicPhoto";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import RealScoutListings from "@/components/realscout/RealScoutListings";
@@ -101,10 +103,13 @@ export default function InvestmentPropertiesPage() {
             </p>
           </div>
 
+          <TopicPhoto src={PAGE_IMAGES.rentalHouse.src} alt={PAGE_IMAGES.rentalHouse.alt} />
+
           <RealScoutListings />
 
           {/* Why Las Vegas */}
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.rentalHouse.src} alt={PAGE_IMAGES.rentalHouse.alt} />
             <h2 className="text-2xl font-bold mb-8 text-center">
               Why Invest in Las Vegas?
             </h2>
@@ -136,6 +141,7 @@ export default function InvestmentPropertiesPage() {
 
           {/* Market Stats */}
           <section className="mb-16 max-w-6xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.rentalHouse.src} alt={PAGE_IMAGES.rentalHouse.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Investment Property Markets | January 2026
             </h2>
@@ -210,6 +216,7 @@ export default function InvestmentPropertiesPage() {
 
           {/* Investment Services */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.rentalHouse.src} alt={PAGE_IMAGES.rentalHouse.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Investment Property Services
             </h2>
@@ -239,6 +246,7 @@ export default function InvestmentPropertiesPage() {
 
           {/* Investment Types */}
           <section className="mb-16 bg-blue-600 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.rentalHouse.src} alt={PAGE_IMAGES.rentalHouse.alt} />
             <h2 className="text-2xl font-bold mb-8 text-center">
               Investment Strategies We Support
             </h2>
@@ -270,6 +278,7 @@ export default function InvestmentPropertiesPage() {
 
           {/* Detailed Investment Analysis */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.rentalHouse.src} alt={PAGE_IMAGES.rentalHouse.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Understanding Las Vegas Investment Metrics
             </h2>
@@ -348,6 +357,7 @@ export default function InvestmentPropertiesPage() {
 
           {/* Neighborhood Deep Dives */}
           <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.rentalHouse.src} alt={PAGE_IMAGES.rentalHouse.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Las Vegas Investment Neighborhoods: Deep Dive
             </h2>
@@ -426,6 +436,7 @@ export default function InvestmentPropertiesPage() {
 
           {/* 1031 Exchange Section */}
           <section className="mb-16 max-w-5xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.rentalHouse.src} alt={PAGE_IMAGES.rentalHouse.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               1031 Exchanges in Las Vegas
             </h2>
@@ -496,6 +507,7 @@ export default function InvestmentPropertiesPage() {
 
           {/* FAQ */}
           <section className="mb-16 max-w-4xl mx-auto">
+          <TopicPhoto compact src={PAGE_IMAGES.rentalHouse.src} alt={PAGE_IMAGES.rentalHouse.alt} />
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
               Investment Property FAQs
             </h2>

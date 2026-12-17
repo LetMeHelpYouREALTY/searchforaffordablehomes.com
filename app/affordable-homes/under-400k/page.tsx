@@ -89,7 +89,7 @@ export default function Under400kPage() {
           brandEyebrow="Search for Affordable Homes · Under $400K"
           h1="Las Vegas Homes Under $400,000 — Payment-First Search"
           subhead="Luxury-level representation from Dr. Jan Duffy — live MLS capped at $400K, payment modeling before you tour, and offers that protect your equity."
-          imageKey="heroAffordable"
+          imageKey="under400k"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"
         />
@@ -104,7 +104,7 @@ export default function Under400kPage() {
         <ContentImageSection
           h2="What $400K Actually Buys in 2026"
           lead="Under-$400K inventory can include townhomes, smaller single-family footprints, and homes needing light updates. Dr. Jan maps square footage, HOA dues, and commute times to your payment target—not a wish-list sticker price."
-          imageKey="houseDetail"
+          imageKey="patioHome"
           blocks={[
             {
               h3: "Price band vs payment band",
