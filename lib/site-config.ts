@@ -22,7 +22,9 @@ export const agentInfo = {
   phone: "(702) 500-1942",
   phoneFormatted: "(702) 500-1942",
   phoneTel: "tel:+17025001942",
-  email: "homes@heyberkshire.com",
+  // Routed on searchforaffordablehomes.com to janet.duffy@bhhsnv.com.
+  // Do not publish info@ or drduffy@ until those rules forward the same way.
+  email: "homes@searchforaffordablehomes.com",
   brokerage: "Berkshire Hathaway HomeServices Nevada Properties",
 };
 

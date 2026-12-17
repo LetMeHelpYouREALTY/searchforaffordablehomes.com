@@ -8,6 +8,7 @@ import {
   Linkedin,
 } from "lucide-react";
 import BrandPortrait from "@/components/brand/BrandPortrait";
+import { agentInfo } from "@/lib/site-config";
 import SectionExtras from "@/components/brand/SectionExtras";
 
 export default function Footer() {
@@ -252,10 +253,10 @@ export default function Footer() {
               <li className="flex items-center">
                 <Mail className="h-5 w-5 mr-3 text-blue-400 flex-shrink-0" />
                 <Link
-                  href="mailto:homes@heyberkshire.com"
+                  href={`mailto:${agentInfo.email}`}
                   className="text-slate-300 hover:text-white transition-colors text-sm"
                 >
-                  Homes@HeyBerkshire.com
+                  {agentInfo.email}
                 </Link>
               </li>
             </ul>
@@ -264,7 +265,7 @@ export default function Footer() {
 
         {/* Authority / external citations */}
         <div className="mt-10 border-t border-slate-800 pt-8">
-          <p className="mb-3 text-center text-xs font-medium uppercase tracking-wide text-slate-500">
+          <p className="mb-3 text-center text-xs font-medium uppercase tracking-wide text-slate-300">
             Trusted resources
           </p>
           <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-400">
@@ -358,7 +359,7 @@ export default function Footer() {
               </a>
             </div>
           </div>
-          <p className="text-slate-500 text-xs mt-4 text-center">
+          <p className="text-slate-300 text-xs mt-4 text-center">
             Berkshire Hathaway HomeServices Nevada Properties · License
             S.0197614.LLC
           </p>

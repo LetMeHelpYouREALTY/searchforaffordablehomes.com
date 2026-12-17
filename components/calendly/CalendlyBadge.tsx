@@ -1,7 +1,3 @@
-"use client";
-
-import { useEffect } from "react";
-import "./types";
 import { CALENDLY } from "@/lib/calendly";
 
 interface CalendlyBadgeProps {
@@ -13,44 +9,19 @@ interface CalendlyBadgeProps {
 }
 
 /**
- * Floating Calendly badge — site-wide low-friction market strategy booking.
- * Relies on Calendly script loaded once in root layout.
+ * Fixed booking link. A plain link avoids loading Calendly, Stripe, and the
+ * badge script on every page view. The scheduler opens on calendly.com.
  */
 export default function CalendlyBadge({
   url = CALENDLY.marketStrategy,
   text = "Free Market Strategy Call",
-  color = "#1e4fd6",
-  textColor = "#ffffff",
-  branding = true,
 }: CalendlyBadgeProps) {
-  useEffect(() => {
-    let cancelled = false;
-    let attempts = 0;
-
-    const initBadge = () => {
-      if (cancelled || !window.Calendly) return false;
-      window.Calendly.initBadgeWidget({
-        url,
-        text,
-        color,
-        textColor,
-        branding,
-      });
-      return true;
-    };
-
-    if (initBadge()) return;
-
-    const timer = setInterval(() => {
-      attempts += 1;
-      if (initBadge() || attempts > 50) clearInterval(timer);
-    }, 200);
-
-    return () => {
-      cancelled = true;
-      clearInterval(timer);
-    };
-  }, [url, text, color, textColor, branding]);
-
-  return null;
+  return (
+    <a
+      href={url}
+      className="fixed bottom-4 right-4 z-40 max-w-[16rem] rounded-full bg-[#1e4fd6] px-4 py-3 text-center text-sm font-semibold text-white shadow-lg"
+    >
+      {text}
+    </a>
+  );
 }

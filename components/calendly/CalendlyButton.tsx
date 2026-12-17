@@ -2,6 +2,7 @@
 
 import "./types";
 import { CALENDLY } from "@/lib/calendly";
+import { loadCalendly } from "./loadCalendly";
 
 interface CalendlyButtonProps {
   url?: string;
@@ -10,9 +11,7 @@ interface CalendlyButtonProps {
   children?: React.ReactNode;
 }
 
-/**
- * Calendly popup widget trigger — uses globally loaded Calendly script from layout.
- */
+/** Popup booking. The Calendly script loads on click, not with the page. */
 export default function CalendlyButton({
   url = CALENDLY.buyerConsultation,
   text = "Schedule time with me",
@@ -21,11 +20,13 @@ export default function CalendlyButton({
 }: CalendlyButtonProps) {
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (window.Calendly) {
-      window.Calendly.initPopupWidget({ url });
-    } else {
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
+    void loadCalendly().then(() => {
+      if (window.Calendly) {
+        window.Calendly.initPopupWidget({ url });
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    });
   };
 
   return (

@@ -7,7 +7,7 @@
 > Brokerage: Berkshire Hathaway HomeServices Nevada Properties
 > Office: 8850 W. Sunset, Suite 200, Las Vegas, NV 89148
 > Phone (client CTA): (702) 500-1942
-> Email: homes@heyberkshire.com
+> Email: homes@searchforaffordablehomes.com
 
 ## What this site is for
 
@@ -25,42 +25,32 @@ white-glove negotiation, and Calendly booking.
 ## Key pages
 
 ### Hubs
-- / — Affordable homes hub + RealScout office listings under hero
-- /affordable-homes — Pillar: affordable homes Las Vegas
-- /affordable-homes/under-400k — Homes under $400K
-- /affordable-homes/first-time-buyers — First-time buyer affordable path
-- /affordable-homes/condos — Condos compared by price, size, and HOA
-- /affordable-homes/townhomes — Townhomes compared by price, size, and HOA
-- /buyers/down-payment-assistance — Nevada assistance via participating lenders
-- /buyers — Buyer representation (luxury service, affordable focus)
-- /buyers/first-time-buyers — First-time buyer guide
-- /buyers/california-relocator — California relocator guide
-- /buyers/luxury-homes-las-vegas — Luxury buyer corridor (site still affordable-focused)
-- /sellers — Sell in Las Vegas
-- /services — Dr. Jan Duffy realtor services
-- /about — About Dr. Jan Duffy
-- /contact — Contact + Calendly
-- /faq — Master FAQ
-- /listings — Live MLS listings
-- /luxury-homes — Luxury corridor context
-- /home-valuation — Seller valuation
-- /google-business — Hours, photos, reviews, and services
+- [Affordable homes in Las Vegas](https://www.searchforaffordablehomes.com/): homes for sale and live listings
+- [Affordable homes guide](https://www.searchforaffordablehomes.com/affordable-homes): homes for sale matched to a monthly payment
+- [Homes under $400,000](https://www.searchforaffordablehomes.com/affordable-homes/under-400k)
+- [Best locations for first-time home buyers](https://www.searchforaffordablehomes.com/affordable-homes/first-time-buyers): starter homes in Las Vegas
+- [Condos for sale](https://www.searchforaffordablehomes.com/affordable-homes/condos)
+- [Townhomes for sale](https://www.searchforaffordablehomes.com/affordable-homes/townhomes)
+- [Down payment assistance](https://www.searchforaffordablehomes.com/buyers/down-payment-assistance)
+- [Buyers](https://www.searchforaffordablehomes.com/buyers)
+- [First-time home buyer guide](https://www.searchforaffordablehomes.com/buyers/first-time-buyers)
+- [Sellers](https://www.searchforaffordablehomes.com/sellers)
+- [About Dr. Jan Duffy](https://www.searchforaffordablehomes.com/about)
+- [Contact](https://www.searchforaffordablehomes.com/contact)
+- [FAQ](https://www.searchforaffordablehomes.com/faq)
+- [Homes for sale](https://www.searchforaffordablehomes.com/listings)
+- [Google listing](https://share.google/lyxgS8Xi85ucSFBuQ)
 
-### Neighborhoods (GEO)
-- /neighborhoods — Index
-- /neighborhoods/north-las-vegas — Value inventory
-- /neighborhoods/centennial-hills — Northwest mid-range
-- /neighborhoods/mountains-edge — Southwest value
-- /neighborhoods/rhodes-ranch — Rhodes Ranch, Spring Valley
-- /neighborhoods/spring-valley — Spring Valley
-- /neighborhoods/enterprise — Enterprise, including Mountain's Edge and Southern Highlands
-- /neighborhoods/henderson — Henderson villages
-- /neighborhoods/green-valley — Established Henderson
-- /neighborhoods/inspirada — Newer Henderson
-- /neighborhoods/summerlin — Summerlin villages
-- /neighborhoods/skye-canyon — Northwest master-planned
-- /neighborhoods/southern-highlands — Southwest luxury band
-- /neighborhoods/the-ridges — Ultra-luxury Summerlin
+### Neighborhoods
+- [Neighborhoods](https://www.searchforaffordablehomes.com/neighborhoods)
+- [North Las Vegas homes for sale](https://www.searchforaffordablehomes.com/neighborhoods/north-las-vegas)
+- [Centennial Hills homes for sale](https://www.searchforaffordablehomes.com/neighborhoods/centennial-hills)
+- [Mountain's Edge homes for sale](https://www.searchforaffordablehomes.com/neighborhoods/mountains-edge)
+- [Rhodes Ranch homes for sale](https://www.searchforaffordablehomes.com/neighborhoods/rhodes-ranch)
+- [Spring Valley homes for sale](https://www.searchforaffordablehomes.com/neighborhoods/spring-valley)
+- [Enterprise homes for sale](https://www.searchforaffordablehomes.com/neighborhoods/enterprise)
+- [Henderson homes for sale](https://www.searchforaffordablehomes.com/neighborhoods/henderson)
+- [Summerlin homes for sale](https://www.searchforaffordablehomes.com/neighborhoods/summerlin)
 
 ### Market & other
 - /market-report — Market report

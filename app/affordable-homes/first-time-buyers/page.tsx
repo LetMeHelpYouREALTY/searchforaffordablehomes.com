@@ -24,22 +24,39 @@ import {
 } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "First-Time Buyers Affordable Homes Las Vegas",
+  title: "Best First-Time Buyer Locations",
   description:
-    "First-time buyers: search for affordable homes in Las Vegas with luxury realtor Dr. Jan Duffy. Pre-approval path, MLS shortlists, and Calendly booking. Call (702) 500-1942.",
+    "Best locations for first-time home buyers in Las Vegas: North Las Vegas, Centennial Hills, Mountain's Edge, and Henderson. Starter homes for sale. Call (702) 500-1942.",
   keywords: [
-    "first time buyer affordable homes",
+    "best locations for first-time homebuyers",
+    "best starter homes",
+    "first time home buyer near me",
+    "starter homes Las Vegas",
     "first time home buyer Las Vegas",
-    "affordable homes Las Vegas first time",
   ],
 };
 
 const faqs = [
   {
+    question: "What are the best locations for first-time home buyers in Las Vegas?",
+    answer:
+      "North Las Vegas, Centennial Hills, Mountain's Edge, and parts of Henderson. Those areas have more starter homes for sale. What is listed changes every day. Dr. Jan Duffy filters them by the monthly payment, the size, and the HOA fee.",
+  },
+  {
+    question: "Where are starter homes in Las Vegas?",
+    answer:
+      "Starter homes for sale show up most often in North Las Vegas, Centennial Hills, and Mountain's Edge. A first-time home buyer should start there, then add Henderson if the payment allows it.",
+  },
+  {
+    question: "How do I find a first-time home buyer agent near me?",
+    answer:
+      "Dr. Jan Duffy works from 8850 W. Sunset, Suite 200, Las Vegas, NV 89148. Call (702) 500-1942. She helps first-time home buyers in Las Vegas, Henderson, and Summerlin.",
+  },
+  {
     question:
       "What is the first step for first-time buyers seeking affordable homes?",
     answer:
-      "Get a lender pre-approval that states a payment comfort zone, then let Dr. Jan Duffy filter MLS inventory to that payment—not a wish-list price.",
+      "Get a lender pre-approval that states the monthly payment you can carry. Then Dr. Jan Duffy filters the listings to that payment.",
   },
   {
     question: "How long does it take to buy an affordable home in Las Vegas?",
@@ -60,9 +77,9 @@ const faqs = [
 
 const pageSchemas = combineSchemas(
   generateWebPageSchema({
-    name: "First-Time Buyers Affordable Homes Las Vegas",
+    name: "Best Locations for First-Time Home Buyers in Las Vegas",
     description:
-      "Step-by-step path for first-time buyers searching for affordable homes in Las Vegas with Dr. Jan Duffy.",
+      "Starter homes and the best locations for first-time home buyers in Las Vegas, Henderson, and Summerlin.",
     url: "/affordable-homes/first-time-buyers",
   }),
   generateBreadcrumbSchema([
@@ -74,9 +91,9 @@ const pageSchemas = combineSchemas(
     },
   ]),
   generateServiceSchema({
-    name: "First-Time Buyer Affordable Homes Las Vegas",
+    name: "First-Time Home Buyer Help in Las Vegas",
     description:
-      "Payment-first buyer representation for first-time purchasers searching affordable homes in Las Vegas and Henderson.",
+      "Help for first-time home buyers comparing starter homes in Las Vegas, Henderson, and Summerlin.",
     url: "/affordable-homes/first-time-buyers",
   }),
   generateFAQSchema(faqs),
@@ -90,19 +107,74 @@ export default function AffordableFirstTimeBuyersPage() {
       <main>
         <LuxuryPageHero
           brandEyebrow="Affordable Homes · First-Time Buyers"
-          h1="First-Time Home Buyer in Las Vegas"
-          subhead="Clear steps, live MLS listings, and advocacy from Dr. Jan Duffy so your first purchase starts with payment confidence."
+          h1="Best Locations for First-Time Home Buyers in Las Vegas"
+          subhead="Starter homes for sale in North Las Vegas, Centennial Hills, Mountain's Edge, and Henderson. Dr. Jan Duffy helps a first-time home buyer start with the monthly payment."
           imageKey="heroAffordable"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"
         />
 
         <OfficeListingsUnderHero
-          title="Starter Inventory for First-Time Buyers"
-          subtitle="Affordable homes currently listed for sale — filtered for value-focused first-time buyers."
+          title="Starter Homes for Sale in Las Vegas"
+          subtitle="Homes for sale that first-time home buyers in Las Vegas often start with."
           priceMin="200000"
           priceMax="500000"
         />
+
+        <section className="bg-white py-16">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto max-w-3xl">
+              <h2 className="mb-3 font-serif text-3xl font-semibold text-slate-900">
+                Best starter home locations in Las Vegas
+              </h2>
+              <p className="mb-6 text-lg text-slate-600">
+                First-time home buyers in Las Vegas usually start in North Las
+                Vegas, Centennial Hills, Mountain&apos;s Edge, and parts of
+                Henderson. Those areas have more starter homes for sale. Dr.
+                Jan Duffy compares the price, the size, the HOA fee, and the
+                drive before you tour. Office: 8850 W. Sunset, Suite 200, Las
+                Vegas, NV 89148. Call (702) 500-1942.
+              </p>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {[
+                  {
+                    href: "/neighborhoods/north-las-vegas",
+                    label: "North Las Vegas homes for sale",
+                  },
+                  {
+                    href: "/neighborhoods/centennial-hills",
+                    label: "Centennial Hills homes for sale",
+                  },
+                  {
+                    href: "/neighborhoods/mountains-edge",
+                    label: "Mountain's Edge homes for sale",
+                  },
+                  {
+                    href: "/neighborhoods/henderson",
+                    label: "Henderson homes for sale",
+                  },
+                  {
+                    href: "/affordable-homes/under-400k",
+                    label: "Homes under $400,000",
+                  },
+                  {
+                    href: "/buyers/down-payment-assistance",
+                    label: "Down payment assistance",
+                  },
+                ].map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="font-medium text-[#1e4fd6]"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
 
         <ContentImageSection
           h2="Your 5-Step Affordable Homes Path"
@@ -146,8 +218,8 @@ export default function AffordableFirstTimeBuyersPage() {
               body: "Dr. Jan introduces lenders who explain product fit in plain numbers—not acronym soup.",
             },
             {
-              h3: "Under-$400K and starter corridors",
-              body: "Pair this page with the under-$400K guide and North Las Vegas inventory when payment targets sit near entry pricing.",
+              h3: "Homes under $400,000",
+              body: "Pair this page with homes under $400,000 and North Las Vegas homes for sale when the payment has to stay near the entry price.",
             },
             {
               h3: "Full playbook when you need depth",
@@ -240,7 +312,7 @@ export default function AffordableFirstTimeBuyersPage() {
 
         <InternalLinkHub
           title="Next steps for first-time buyers"
-          subtitle="Programs, corridors, and live MLS paths that keep payment first."
+          subtitle="Down payment help, starter-home areas, and homes for sale."
         />
         <AuthorityLinks />
         <CalendlyBookingSection

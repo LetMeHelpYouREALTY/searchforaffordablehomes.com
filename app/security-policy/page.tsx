@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
 import TopicPhoto from "@/components/sections/TopicPhoto";
 import { PAGE_IMAGES } from "@/lib/page-images";
+import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Security Policy",
@@ -58,10 +59,10 @@ export default function SecurityPolicyPage() {
                 <li>
                   <strong>Email:</strong>{" "}
                   <a
-                    href="mailto:security@heyberkshire.com"
+                    href={`mailto:${agentInfo.email}`}
                     className="underline"
                   >
-                    security@heyberkshire.com
+                    {agentInfo.email}
                   </a>
                 </li>
                 <li>
@@ -267,10 +268,10 @@ export default function SecurityPolicyPage() {
               <p className="mb-2">
                 Email:{" "}
                 <a
-                  href="mailto:info@heyberkshire.com"
+                  href={`mailto:${agentInfo.email}`}
                   className="text-blue-600 underline"
                 >
-                  info@heyberkshire.com
+                  {agentInfo.email}
                 </a>
               </p>
               <p>

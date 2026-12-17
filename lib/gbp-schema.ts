@@ -38,7 +38,7 @@ export const businessInfo = {
     tel: "+17025001942",
     sms: "sms:+17025001942",
   },
-  email: "homes@heyberkshire.com",
+  email: "homes@searchforaffordablehomes.com",
   url: "https://www.searchforaffordablehomes.com",
   profileUrl: gbpProfileUrl,
   kgmid: "/g/11kbcq98xk",

@@ -108,12 +108,8 @@ export default function RootLayout({
       className={`${GeistSans.className} ${displaySerif.variable}`}
     >
       <head>
-        <link
-          href="https://assets.calendly.com/assets/external/widget.css"
-          rel="stylesheet"
-        />
-        {/* WidgetTracker */}
-        <Script id="widget-tracker" strategy="afterInteractive">{`
+        {/* WidgetTracker loads after the page is idle so it does not block first paint. */}
+        <Script id="widget-tracker" strategy="lazyOnload">{`
           (function(w,i,d,g,e,t){w["WidgetTrackerObject"]=g;(w[g]=w[g]||function()
           {(w[g].q=w[g].q||[]).push(arguments);}),(w[g].ds=1*new Date());(e="script"),
           (t=d.createElement(e)),(e=d.getElementsByTagName(e)[0]);t.async=1;t.src=i;
@@ -137,12 +133,6 @@ export default function RootLayout({
         {/* RealScout — load once globally. The .js path 403s; the UMD build is the file that defines the widgets. */}
         <Script
           src="https://em.realscout.com/widgets/realscout-web-components.umd.js"
-          strategy="afterInteractive"
-        />
-
-        {/* Calendly — load once globally for inline + popup widgets */}
-        <Script
-          src="https://assets.calendly.com/assets/external/widget.js"
           strategy="afterInteractive"
         />
 

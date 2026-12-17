@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import "./types";
 import { CALENDLY } from "@/lib/calendly";
+import { loadCalendly } from "./loadCalendly";
 
 interface CalendlyWidgetProps {
   url?: string;
@@ -44,22 +45,36 @@ export default function CalendlyWidget({
       });
     };
 
-    if (window.Calendly) {
-      initWidget();
+    const node = widgetRef.current;
+    if (!node) return;
+
+    let cancelled = false;
+    const start = () => {
+      if (cancelled) return;
+      void loadCalendly().then(() => {
+        if (!cancelled) initWidget();
+      });
+    };
+
+    if (typeof IntersectionObserver === "undefined") {
+      start();
       return;
     }
 
-    const checkCalendly = setInterval(() => {
-      if (window.Calendly) {
-        clearInterval(checkCalendly);
-        initWidget();
-      }
-    }, 100);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          start();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(node);
 
-    const timeout = setTimeout(() => clearInterval(checkCalendly), 10000);
     return () => {
-      clearInterval(checkCalendly);
-      clearTimeout(timeout);
+      cancelled = true;
+      observer.disconnect();
     };
   }, [url, minWidth, height]);
 

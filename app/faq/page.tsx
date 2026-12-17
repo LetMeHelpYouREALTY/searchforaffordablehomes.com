@@ -131,7 +131,7 @@ const faqCategories = [
       },
       {
         q: "How do I contact Dr. Jan Duffy?",
-        a: "Call or text (702) 500-1942 or email homes@heyberkshire.com. Office: 8850 W. Sunset, Suite 200, Las Vegas, NV 89148.",
+        a: `Call or text (702) 500-1942 or email ${agentInfo.email}. Office: 8850 W. Sunset, Suite 200, Las Vegas, NV 89148.`,
       },
       {
         q: "How do I schedule a consultation?",
