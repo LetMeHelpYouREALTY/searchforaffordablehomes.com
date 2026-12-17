@@ -42,7 +42,7 @@ const faqCategories = [
       },
       {
         q: "What areas does Dr. Jan Duffy serve?",
-        a: "Las Vegas, Henderson, North Las Vegas, Summerlin, The Ridges, Skye Canyon, Southern Highlands, Green Valley, Inspirada, Centennial Hills, Mountain’s Edge, and surrounding Clark County corridors.",
+        a: "Las Vegas, Henderson, North Las Vegas, Summerlin, The Ridges, Skye Canyon, Southern Highlands, Green Valley, Inspirada, Centennial Hills, Mountain’s Edge, and the rest of Clark County.",
       },
       {
         q: "Does using a buyer’s agent cost more on an affordable home?",

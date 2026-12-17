@@ -210,7 +210,7 @@ const faqs = [
   {
     question: "Which Las Vegas neighborhoods have more affordable homes?",
     answer:
-      "North Las Vegas, Centennial Hills, Mountain’s Edge, and select Henderson corridors often show stronger affordable homes for sale. Listings change daily—Dr. Jan Duffy filters live MLS by your monthly target.",
+      "North Las Vegas, Centennial Hills, Mountain’s Edge, and parts of Henderson often have more affordable homes for sale. Listings change daily. Dr. Jan Duffy filters them by the monthly payment you can carry.",
   },
   {
     question: "How does Dr. Jan Duffy match buyers to neighborhoods?",
@@ -220,7 +220,7 @@ const faqs = [
   {
     question: "Can I tour multiple neighborhoods in one day?",
     answer:
-      "Yes. Book a buyer consultation first so the shortlist is payment-cleared, then schedule showings across corridors that fit. Call (702) 500-1942 or use Calendly.",
+      "Yes. Book a buyer consultation first so the shortlist fits your payment, then schedule showings in the areas that fit. Call (702) 500-1942.",
   },
   {
     question: "Where is Dr. Jan Duffy’s office?",

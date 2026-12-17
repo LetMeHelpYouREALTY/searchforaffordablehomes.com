@@ -26,13 +26,13 @@ import {
 export const metadata: Metadata = {
   title: "Affordable Homes Las Vegas | Luxury Realtor Search Guide",
   description:
-    "Search for affordable homes in Las Vegas with luxury realtor Dr. Jan Duffy. Payment-fit MLS filters for Henderson and Summerlin. Call (702) 500-1942.",
+    "Affordable homes for sale in Las Vegas, Henderson, and Summerlin. Dr. Jan Duffy matches listings to your monthly payment. Call (702) 500-1942.",
   keywords: [
     "affordable homes",
     "affordable homes Las Vegas",
     "search for affordable homes",
     "homes under 500k Las Vegas",
-    "luxury realtor affordable homes",
+    "homes for sale Las Vegas",
   ],
 };
 
@@ -45,7 +45,7 @@ const faqs = [
   {
     question: "Which areas have more affordable homes?",
     answer:
-      "North Las Vegas, Centennial Hills, Mountain’s Edge, and select Henderson corridors often list more payment-friendly inventory. Availability changes daily.",
+      "North Las Vegas, Centennial Hills, Mountain’s Edge, and parts of Henderson often have more affordable homes for sale. What is listed changes every day.",
   },
   {
     question: "Do I need 20% down for an affordable home?",
@@ -53,9 +53,9 @@ const faqs = [
       "No. FHA, VA, and some conventional loans allow lower down payments. Dr. Jan introduces trusted lenders and keeps your offer strategy aligned with your payment comfort.",
   },
   {
-    question: "How does luxury realtor service help on an affordable purchase?",
+    question: "Does a lower-priced home get the same help?",
     answer:
-      "White-glove representation means tighter offers, inspection leverage, and contract protection—so a value-priced home does not mean a risky process.",
+      "Yes. Dr. Jan Duffy writes the offer, reviews the inspection, and compares recent sales on affordable homes the same way she does on higher-priced homes.",
   },
 ];
 
@@ -63,7 +63,7 @@ const pageSchemas = combineSchemas(
   generateWebPageSchema({
     name: "Affordable Homes Las Vegas — Luxury Realtor Guide",
     description:
-      "Pillar guide to searching for affordable homes in Las Vegas with luxury realtor Dr. Jan Duffy.",
+      "Guide to affordable homes for sale in Las Vegas with Dr. Jan Duffy.",
     url: "/affordable-homes",
   }),
   generateBreadcrumbSchema([
@@ -131,8 +131,8 @@ export default function AffordableHomesPage() {
                 Dr. Jan Duffy’s Affordable Homes Search Process
               </h2>
               <p className="text-lg text-slate-600">
-                Three steps from budget clarity to keys—with luxury realtor
-                discipline at every stage.
+                Three steps from your budget to keys. Dr. Jan stays on the
+                file from the first search through closing.
               </p>
             </div>
             <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
@@ -174,7 +174,7 @@ export default function AffordableHomesPage() {
 
         <ContentImageSection
           h2="Start With These Affordable Homes Guides"
-          lead="Deepen your search with payment-band and corridor guides, then book a showing when the shortlist is ready."
+          lead="Keep going with homes under $400,000, condos, townhomes, and neighborhood pages, then book a showing when a home fits."
           imageKey="services"
           imageSide="right"
           tone="dark"
