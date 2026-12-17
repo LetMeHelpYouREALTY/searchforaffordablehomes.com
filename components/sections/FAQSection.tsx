@@ -35,7 +35,7 @@ export const defaultFaqs: FAQ[] = [
   {
     question: "What makes you different from other real estate agents?",
     answer:
-      "In real estate since 1983 with 500+ successful transactions, we combine deep local market knowledge with personalized service. We have access to extensive resources and technology to serve you better.",
+      "Dr. Jan Duffy has worked in Las Vegas real estate since 1983. She helps buyers find affordable homes for sale and helps sellers price from recent nearby sales.",
   },
   {
     question: "Can you help with investment properties?",

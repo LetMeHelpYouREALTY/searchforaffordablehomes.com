@@ -11,9 +11,9 @@ const features = [
   },
   {
     icon: TrendingUp,
-    title: "Affordable Market Knowledge",
+    title: "Affordable Homes in Las Vegas",
     description:
-      "Knows which Las Vegas ZIP codes still deliver equity upside under $550K.",
+      "Searches homes for sale in North Las Vegas, Henderson, Summerlin, and Mountain's Edge.",
   },
   {
     icon: Users,
@@ -23,9 +23,9 @@ const features = [
   },
   {
     icon: Award,
-    title: "Proven Results",
+    title: "Las Vegas Realtor since 1983",
     description:
-      "500+ successful transactions and satisfied clients across the valley.",
+      "Dr. Jan Duffy has worked in Las Vegas real estate since 1983.",
   },
   {
     icon: Clock,
@@ -50,11 +50,11 @@ export default function WhyChooseUs() {
             <BrandPortrait size="md" />
           </div>
           <h2 className="mb-4 text-3xl font-bold text-slate-900 md:text-4xl lg:text-5xl">
-            Why Choose Dr. Jan for Affordable Homes
+            Why Hire a Las Vegas Realtor for Affordable Homes
           </h2>
           <p className="mx-auto max-w-3xl text-xl text-slate-600">
-            Luxury-level representation focused on value, payment comfort, and
-            long-term equity
+            Dr. Jan Duffy helps buyers find affordable homes for sale in Las
+            Vegas, Henderson, and Summerlin.
           </p>
         </div>
 
