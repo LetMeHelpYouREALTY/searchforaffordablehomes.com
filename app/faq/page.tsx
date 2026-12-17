@@ -38,7 +38,7 @@ const faqCategories = [
     faqs: [
       {
         q: "Why work with Dr. Jan Duffy to search for affordable homes?",
-        a: "Dr. Jan Duffy is a Top 1% Las Vegas REALTOR® (license S.0197614.LLC) with Berkshire Hathaway HomeServices Nevada Properties. You get luxury-level offer strategy and due diligence aimed at payment-fit inventory—not a discount process.",
+        a: "Dr. Jan Duffy is a Las Vegas REALTOR®. You get luxury-level offer strategy and due diligence aimed at payment-fit inventory—not a discount process.",
       },
       {
         q: "What areas does Dr. Jan Duffy serve?",
@@ -194,7 +194,7 @@ export default function FAQPage() {
             },
             {
               h3: "Seller questions",
-              body: "Pricing, marketing, and timeline expectations with BHHS Nevada Properties reach.",
+              body: "Pricing, marketing, and timeline expectations with national brand reach.",
             },
             {
               h3: "Still stuck?",

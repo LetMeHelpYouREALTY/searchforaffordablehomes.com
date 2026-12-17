@@ -80,7 +80,7 @@ export const pillarInternalLinks: SeoLink[] = [
 export const authorityExternalLinks: SeoLink[] = [
   {
     href: "https://www.bhhsnv.com/",
-    label: "Berkshire Hathaway HomeServices Nevada Properties",
+    label: "Brokerage website",
     description: "Official brokerage site",
     external: true,
   },

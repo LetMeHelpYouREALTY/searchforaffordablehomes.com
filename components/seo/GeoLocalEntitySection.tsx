@@ -45,9 +45,7 @@ export default function GeoLocalEntitySection({
               <p className="mt-2 font-medium text-slate-900">
                 {businessInfo.name}
               </p>
-              <p className="text-slate-700">
-                {agentInfo.name}, {agentInfo.brokerage}
-              </p>
+              <p className="text-slate-700">{agentInfo.name}, REALTOR®</p>
               <p className="mt-1 text-sm text-slate-600">
                 Open {businessInfo.hoursLabel}, Sunday–Saturday
               </p>
@@ -65,7 +63,6 @@ export default function GeoLocalEntitySection({
                 </a>
               </p>
               <p className="mt-2 text-sm text-slate-600">
-                License {agentInfo.license} ·{" "}
                 <Link
                   href="/google-business"
                   className="text-[#1e4fd6] hover:underline"

@@ -217,7 +217,7 @@ export default function CaliforniaRelocatorPage() {
                 Plan Your California to Las Vegas Move
               </h2>
               <p className="mb-2 text-blue-100">
-                {agentInfo.name} · {agentInfo.brokerage}
+                {agentInfo.name}
               </p>
               <p className="mb-6 text-blue-100">{officeInfo.address.full}</p>
               <a

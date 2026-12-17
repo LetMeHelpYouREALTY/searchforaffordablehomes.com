@@ -86,7 +86,7 @@ const PILLAR_PATHS = new Set([
 const DEFAULT_AEO: AeoPair[] = [
   {
     question: "Who helps buyers search for affordable homes in Las Vegas?",
-    answer: `${agentInfo.name}, REALTOR® (${agentInfo.license}), ${agentInfo.brokerage}. Office: ${officeInfo.address.full}. Call ${agentInfo.phone} or book a buyer consult on Calendly.`,
+    answer: `${agentInfo.name}, REALTOR®. Office: ${officeInfo.address.full}. Call ${agentInfo.phone} or book a buyer consult on Calendly.`,
   },
   {
     question: "What does affordable homes mean on Search for Affordable Homes?",
@@ -251,7 +251,7 @@ function contextualFaqs(pathname: string): AeoPair[] {
       },
       {
         question: `Where is Dr. Jan Duffy's office for ${cfg.eyebrow.split("·").pop()?.trim() ?? "Las Vegas"} buyers?`,
-        answer: `${officeInfo.address.full} · ${agentInfo.brokerage} · ${agentInfo.phone}. ${PRIMARY_HOST}${pathname}`,
+        answer: `${officeInfo.address.full} · ${agentInfo.phone}. ${PRIMARY_HOST}${pathname}`,
       },
     ];
   }
@@ -285,7 +285,7 @@ export function resolveSeoRouteContext(pathname: string): SeoRouteContext {
 
   const geoLead = slug
     ? `Hyperlocal guide for ${NEIGHBORHOOD_HERO[slug].eyebrow.split("·").pop()?.trim()} with NAP matching Google Business Profile. Dr. Jan Duffy serves Southern Nevada buyers and sellers from ${officeInfo.address.street}.`
-    : `Dr. Jan Duffy, REALTOR® (${agentInfo.license}), serves Las Vegas, Henderson, and Summerlin affordable-home searches from ${officeInfo.address.full}. NAP below matches GBP.`;
+    : `Dr. Jan Duffy, REALTOR®, serves Las Vegas, Henderson, and Summerlin affordable-home searches from ${officeInfo.address.full}. NAP below matches the Google Business Profile.`;
 
   return {
     id: normalized.replace(/\//g, "_").replace(/^_/, "") || "home",

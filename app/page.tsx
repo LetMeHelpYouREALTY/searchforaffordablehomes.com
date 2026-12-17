@@ -127,7 +127,7 @@ export default async function Home() {
 
         <ContentImageSection
           h2="Luxury Realtor Service. Affordable Home Focus."
-          lead="Berkshire Hathaway HomeServices Nevada Properties backs Dr. Jan Duffy—Top 1% Las Vegas REALTOR®, license S.0197614.LLC—with the resources buyers expect from a luxury brand and the discipline value buyers need."
+          lead="Dr. Jan Duffy brings luxury-brand resources and the discipline value buyers need when the search is for an affordable Las Vegas home."
           imageKey="heroLuxuryService"
           imageSide="right"
           tone="dark"

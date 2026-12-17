@@ -87,9 +87,7 @@ export default function GoogleBusinessPage() {
                   <p className="text-xl text-blue-200 mb-2">
                     Opened {businessInfo.openingDateLabel}
                   </p>
-                  <p className="text-slate-300 mb-6">
-                    Dr. Jan Duffy, REALTOR® · License {businessInfo.license}
-                  </p>
+                  <p className="text-slate-300 mb-6">Dr. Jan Duffy, REALTOR®</p>
 
                   {/* NAP - Exact match to GBP */}
                   <div className="space-y-3">

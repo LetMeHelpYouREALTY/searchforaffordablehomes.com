@@ -277,7 +277,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="hover:text-white"
               >
-                BHHS Nevada Properties
+                Brokerage website
               </a>
             </li>
             <li>
@@ -361,8 +361,8 @@ export default function Footer() {
             </div>
           </div>
           <p className="text-slate-500 text-xs mt-4 text-center">
-            Berkshire Hathaway HomeServices Nevada Properties since September
-            2008 · License S.0197614.LLC
+            Berkshire Hathaway HomeServices Nevada Properties · License
+            S.0197614.LLC
           </p>
         </div>
       </div>

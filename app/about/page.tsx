@@ -38,7 +38,7 @@ const faqs = [
   {
     question: "Who is Dr. Jan Duffy?",
     answer:
-      "Dr. Jan Duffy is a REALTOR® (license S.0197614.LLC) with Berkshire Hathaway HomeServices Nevada Properties. She provides luxury-level buyer and seller representation with a hyper-focus on searching for affordable homes across Las Vegas, Henderson, and Summerlin.",
+      "Dr. Jan Duffy is a Las Vegas REALTOR®. She provides luxury-level buyer and seller representation with a hyper-focus on searching for affordable homes across Las Vegas, Henderson, and Summerlin.",
   },
   {
     question: "What does luxury realtor service mean for affordable homes?",
@@ -136,7 +136,7 @@ export default function AboutPage() {
             },
             {
               h3: "Berkshire Hathaway platform",
-              body: "Global brand resources with local Las Vegas execution through BHHS Nevada Properties.",
+              body: "Global brand resources with local Las Vegas execution.",
             },
           ]}
           calendlyHeadline="Start with a buyer consultation"
@@ -145,14 +145,14 @@ export default function AboutPage() {
 
         <ContentImageSection
           h2="Credentials That Back Every Affordable Home Search"
-          lead={`${officeInfo.address.full}. License ${agentInfo.license}. Average client rating ${agentStats.averageRating}/5 across ${agentStats.reviewCount}+ reviews.`}
+          lead={`${officeInfo.address.full}. Dr. Jan Duffy answers her own phone at ${agentInfo.phone}.`}
           imageKey="mission"
           imageSide="right"
           tone="dark"
           blocks={[
             {
-              h3: "License & brokerage",
-              body: `${agentInfo.license} · ${agentInfo.brokerage}`,
+              h3: "Local execution",
+              body: `${agentInfo.name} works Las Vegas, Henderson, and Summerlin searches from ${officeInfo.address.full}.`,
             },
             {
               h3: "Markets served",

@@ -39,7 +39,7 @@ export default function CalendlyBookingSection({
           </h2>
           <p className="text-lg text-slate-600">{subtitle}</p>
           <p className="mt-3 text-sm text-slate-500">
-            {agentInfo.name} · {agentInfo.brokerage} · {officeInfo.address.full}{" "}
+            {agentInfo.name} · {officeInfo.address.full}{" "}
             ·{" "}
             <a href={agentInfo.phoneTel} className="font-medium text-[#1e4fd6]">
               {agentInfo.phone}

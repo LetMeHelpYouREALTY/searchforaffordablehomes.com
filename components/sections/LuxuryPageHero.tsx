@@ -105,7 +105,7 @@ export default function LuxuryPageHero({
         </div>
 
         <p className="mt-8 max-w-xl text-sm text-white/60">
-          {agentInfo.name} · {agentInfo.brokerage} · {officeInfo.address.full}
+          {agentInfo.name} · {officeInfo.address.full}
         </p>
       </div>
     </section>

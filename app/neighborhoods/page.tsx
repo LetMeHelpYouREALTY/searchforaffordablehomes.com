@@ -195,7 +195,7 @@ const faqs = [
   {
     question: "Where is Dr. Jan Duffy’s office?",
     answer:
-      "Berkshire Hathaway HomeServices Nevada Properties — 8850 W. Sunset, Suite 200, Las Vegas, NV 89148. Phone (702) 500-1942.",
+      "8850 W. Sunset, Suite 200, Las Vegas, NV 89148. Phone (702) 500-1942.",
   },
 ];
 

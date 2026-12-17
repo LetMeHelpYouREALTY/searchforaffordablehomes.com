@@ -87,8 +87,7 @@ export default function ContactPage() {
                 Office NAP — Matches Google Business Profile
               </h2>
               <p className="mb-6 text-lg text-slate-600">
-                {agentInfo.name}, {agentInfo.title} · License{" "}
-                {agentInfo.license}
+                {agentInfo.name}, {agentInfo.title}
               </p>
               <ul className="space-y-4 text-slate-700">
                 <li className="flex gap-3">
@@ -137,7 +136,7 @@ export default function ContactPage() {
 
               <div className="mt-8 aspect-video overflow-hidden border border-slate-200">
                 <iframe
-                  title="Google Map — Berkshire Hathaway HomeServices Nevada Properties"
+                  title="Google Map — Affordable Homes Las Vegas"
                   src={mapSrc}
                   className="h-full w-full border-0"
                   loading="lazy"
@@ -206,7 +205,7 @@ export default function ContactPage() {
         <CalendlyBookingSection
           url={CALENDLY.appointment}
           title="Meet Dr. Jan In Person"
-          subtitle="Book an in-person consultation at a BHHS Nevada Properties office near you."
+          subtitle="Book an in-person consultation at the Las Vegas office."
         />
       </main>
       <RouteSeoDiscovery />

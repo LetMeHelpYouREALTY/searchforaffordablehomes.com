@@ -236,8 +236,8 @@ export default function LuxuryHomesPage() {
                 Why Choose Dr. Jan Duffy for Luxury Real Estate
               </h2>
               <p className="text-lg text-slate-600">
-                Brand reach, global referrals, and concierge execution—backed by
-                Berkshire Hathaway HomeServices Nevada Properties.
+                Brand reach, global referrals, and concierge execution for Las
+                Vegas luxury and affordable-home searches.
               </p>
             </div>
             <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 lg:grid-cols-4">
