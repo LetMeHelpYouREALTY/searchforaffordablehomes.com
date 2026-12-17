@@ -89,7 +89,7 @@ const PILLAR_PATHS = new Set([
 const DEFAULT_AEO: AeoPair[] = [
   {
     question: "Who helps buyers search for affordable homes in Las Vegas?",
-    answer: `${agentInfo.name}, REALTOR®. Office: ${officeInfo.address.full}. Call ${agentInfo.phone} or book a buyer consult on Calendly.`,
+    answer: `${agentInfo.name}, REALTOR®. Office: ${officeInfo.address.full}. Call ${agentInfo.phone} or email ${agentInfo.email}.`,
   },
   {
     question: "What does Affordable Homes mean on this site?",
@@ -98,7 +98,7 @@ const DEFAULT_AEO: AeoPair[] = [
   },
   {
     question: "Where is the Affordable Homes office?",
-    answer: `Affordable Homes Las Vegas, ${officeInfo.address.full}. Phone ${agentInfo.phone}. Open 8:00 AM–8:00 PM daily.`,
+    answer: `Affordable Homes Las Vegas, ${officeInfo.address.full}. Phone ${agentInfo.phone}. Email ${agentInfo.email}. Open 8:00 AM–8:00 PM daily.`,
   },
 ];
 
@@ -250,11 +250,11 @@ function contextualFaqs(pathname: string): AeoPair[] {
     return [
       {
         question: `How does Dr. Jan Duffy help buyers in ${cfg.h1.replace(/ Real Estate.*/, "")}?`,
-        answer: `Dr. Jan Duffy helps you find ${cfg.h1}. The photos on this page are homes currently for sale. She confirms the address is in the neighborhood before you tour. Call ${agentInfo.phone}.`,
+        answer: `Dr. Jan Duffy helps you find ${cfg.h1}. The photos on this page are homes currently for sale. She confirms the address is in the neighborhood before you tour. Call ${agentInfo.phone} or email ${agentInfo.email}.`,
       },
       {
         question: `Where is Dr. Jan Duffy's office for ${cfg.eyebrow.split("·").pop()?.trim() ?? "Las Vegas"} buyers?`,
-        answer: `${officeInfo.address.full} · ${agentInfo.phone}. ${PRIMARY_HOST}${pathname}`,
+        answer: `${officeInfo.address.full} · ${agentInfo.phone} · ${agentInfo.email}. ${PRIMARY_HOST}${pathname}`,
       },
     ];
   }
@@ -263,7 +263,7 @@ function contextualFaqs(pathname: string): AeoPair[] {
     return [
       {
         question: "Who lists Las Vegas homes with Dr. Jan Duffy?",
-        answer: `${agentInfo.name} at ${officeInfo.address.full}. Listing consultation via Calendly listing consult or ${agentInfo.phone}.`,
+        answer: `${agentInfo.name} at ${officeInfo.address.full}. Listing consultation via Calendly, ${agentInfo.phone}, or ${agentInfo.email}.`,
       },
       {
         question: "Does this site only help buyers?",
@@ -291,8 +291,8 @@ export function resolveSeoRouteContext(pathname: string): SeoRouteContext {
     : "Office, phone, and areas we serve";
 
   const geoLead = slug
-    ? `Dr. Jan Duffy helps buyers find Affordable Homes in ${placeName ?? "Las Vegas"} from ${officeInfo.address.full}. Call ${agentInfo.phone}.`
-    : `Dr. Jan Duffy helps buyers find Affordable Homes in Las Vegas, Henderson, and Summerlin from ${officeInfo.address.full}. Call ${agentInfo.phone}.`;
+    ? `Dr. Jan Duffy helps buyers find Affordable Homes in ${placeName ?? "Las Vegas"} from ${officeInfo.address.full}. Call ${agentInfo.phone} or email ${agentInfo.email}.`
+    : `Dr. Jan Duffy helps buyers find Affordable Homes in Las Vegas, Henderson, and Summerlin from ${officeInfo.address.full}. Call ${agentInfo.phone} or email ${agentInfo.email}.`;
 
   return {
     id: normalized.replace(/\//g, "_").replace(/^_/, "") || "home",

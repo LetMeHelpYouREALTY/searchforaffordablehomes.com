@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Phone } from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
 import { agentInfo, officeInfo } from "@/lib/site-config";
 import { businessInfo } from "@/lib/gbp-schema";
 import { PRIMARY_HOST } from "@/lib/seo-links";
@@ -40,7 +40,7 @@ export default function GeoLocalEntitySection({
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-5">
               <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-                Office and phone
+                Office, phone, and email
               </h3>
               <p className="mt-2 font-medium text-slate-900">
                 {businessInfo.name}
@@ -60,6 +60,15 @@ export default function GeoLocalEntitySection({
                   className="font-medium text-[#1e4fd6] hover:underline"
                 >
                   {agentInfo.phone}
+                </a>
+              </p>
+              <p className="mt-2 flex items-center gap-2">
+                <Mail className="h-4 w-4 text-[#1e4fd6]" />
+                <a
+                  href={`mailto:${agentInfo.email}`}
+                  className="font-medium text-[#1e4fd6] hover:underline break-all"
+                >
+                  {agentInfo.email}
                 </a>
               </p>
               <p className="mt-2 text-sm text-slate-600">

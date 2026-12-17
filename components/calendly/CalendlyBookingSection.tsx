@@ -44,6 +44,13 @@ export default function CalendlyBookingSection({
             <a href={agentInfo.phoneTel} className="font-medium text-[#1e4fd6]">
               {agentInfo.phone}
             </a>
+            {" · "}
+            <a
+              href={`mailto:${agentInfo.email}`}
+              className="font-medium text-[#1e4fd6] break-all"
+            >
+              {agentInfo.email}
+            </a>
           </p>
         </div>
         <div className="mx-auto max-w-4xl overflow-hidden rounded-xl border border-slate-200 bg-slate-50">

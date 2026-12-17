@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BrandPortrait from "@/components/brand/BrandPortrait";
 import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
+import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -48,6 +49,12 @@ export default function NotFound() {
         >
           Home
         </Link>
+        <a
+          href={`mailto:${agentInfo.email}`}
+          className="text-sm font-medium text-[#1e4fd6] underline-offset-2 hover:underline"
+        >
+          {agentInfo.email}
+        </a>
       </div>
     </main>
   );

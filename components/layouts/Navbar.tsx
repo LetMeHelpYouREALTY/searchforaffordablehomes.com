@@ -3,8 +3,9 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, Mail, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { agentInfo } from "@/lib/site-config";
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -139,6 +140,12 @@ export default function Navbar() {
               )}
             </div>
 
+            <a
+              href={`mailto:${agentInfo.email}`}
+              className="hidden text-sm font-medium text-[#1e4fd6] hover:underline xl:inline"
+            >
+              {agentInfo.email}
+            </a>
             <Button asChild className="bg-blue-600 hover:bg-blue-700">
               <Link href="tel:+17025001942" className="flex items-center gap-2">
                 <Phone className="h-4 w-4" />
@@ -215,7 +222,7 @@ export default function Navbar() {
                 ))}
               </div>
 
-              <div className="pt-4">
+              <div className="pt-4 space-y-2">
                 <Button
                   asChild
                   className="bg-blue-600 hover:bg-blue-700 w-full"
@@ -227,6 +234,15 @@ export default function Navbar() {
                     <Phone className="h-4 w-4" />
                     Call Dr. Jan: (702) 500-1942
                   </Link>
+                </Button>
+                <Button asChild variant="outline" className="w-full">
+                  <a
+                    href={`mailto:${agentInfo.email}`}
+                    className="flex items-center justify-center gap-2"
+                  >
+                    <Mail className="h-4 w-4" />
+                    {agentInfo.email}
+                  </a>
                 </Button>
               </div>
             </div>

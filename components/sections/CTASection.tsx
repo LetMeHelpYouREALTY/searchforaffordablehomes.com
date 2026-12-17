@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Phone, Mail, Home } from "lucide-react";
 import BrandPortrait from "@/components/brand/BrandPortrait";
 import SectionExtras from "@/components/brand/SectionExtras";
+import { agentInfo } from "@/lib/site-config";
 
 export default function CTASection() {
   return (
@@ -62,6 +63,10 @@ export default function CTASection() {
 
           <p className="text-sm text-blue-100">
             8850 W. Sunset, Suite 200, Las Vegas, NV 89148
+            {" · "}
+            <a href={`mailto:${agentInfo.email}`} className="underline">
+              {agentInfo.email}
+            </a>
           </p>
 
           <SectionExtras
