@@ -13,7 +13,7 @@ import SectionExtras from "@/components/brand/SectionExtras";
 import InternalLinkHub from "@/components/seo/InternalLinkHub";
 import AuthorityLinks from "@/components/seo/AuthorityLinks";
 import { CALENDLY } from "@/lib/calendly";
-import { agentInfo, officeInfo, agentStats } from "@/lib/site-config";
+import { agentInfo, officeInfo } from "@/lib/site-config";
 import {
   combineSchemas,
   generateBreadcrumbSchema,
@@ -110,7 +110,7 @@ export default function AboutPage() {
         <LuxuryPageHero
           brandEyebrow="Affordable Homes · About"
           h1="Las Vegas Realtor Dr. Jan Duffy"
-          subhead={`In real estate since 1983. ${agentStats.transactionsClosed}+ transactions and ${agentStats.volumeClosed} closed. Hyper-focused on helping buyers search for affordable homes without cutting corners on advocacy.`}
+          subhead="In real estate since 1983. Dr. Jan Duffy helps buyers find affordable homes for sale in Las Vegas, Henderson, and Summerlin."
           imageKey="story"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"
@@ -118,7 +118,7 @@ export default function AboutPage() {
 
         <OfficeListingsUnderHero
           title="Homes Dr. Jan Helps Buyers Find Right Now"
-          subtitle="Live MLS office listings tuned for affordable, search for affordable homeses."
+          subtitle="Homes for sale in Las Vegas right now."
         />
 
         <ContentImageSection
@@ -156,7 +156,7 @@ export default function AboutPage() {
             },
             {
               h3: "Markets served",
-              body: "Las Vegas, Henderson, Summerlin, North Las Vegas, and surrounding Clark County corridors.",
+              body: "Las Vegas, Henderson, Summerlin, North Las Vegas, and the rest of Clark County.",
             },
             {
               h3: "Service mix",

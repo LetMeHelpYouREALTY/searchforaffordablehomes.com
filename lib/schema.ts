@@ -6,7 +6,7 @@
  * @see https://developers.google.com/search/docs/appearance/structured-data
  */
 
-import { siteConfig, agentInfo, officeInfo, agentStats } from "./site-config";
+import { siteConfig, agentInfo, officeInfo } from "./site-config";
 import { sameAsProfiles } from "./seo-links";
 import {
   businessInfo,
@@ -171,8 +171,9 @@ export function generateRealEstateAgentSchema() {
         sameAs: "https://en.wikipedia.org/wiki/Berkshire_Hathaway_HomeServices",
       },
     },
-    // No aggregateRating: ratings a business shows about itself are self-serving and
-    // ineligible for review snippets (Search Console Review snippets emails, Nov 2026).
+    // No aggregateRating. Google does not show review stars when a business
+    // marks up reviews about itself, and it rejects fake ratings (review snippet
+    // guidelines, updated July 24, 2026).
     knowsAbout: [
       "Affordable homes Las Vegas",
       "Las Vegas real estate",
@@ -320,10 +321,6 @@ export function generateReviewSchema(reviews: ReviewItem[]) {
       postalCode: officeInfo.address.zip,
       addressCountry: "US",
     },
-    aggregateRating: generateAggregateRatingSchema(
-      agentStats.averageRating,
-      agentStats.reviewCount,
-    ),
   };
 
   const reviewNodes = reviews.map((review, index) => {

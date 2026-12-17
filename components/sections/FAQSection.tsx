@@ -15,7 +15,7 @@ export const defaultFaqs: FAQ[] = [
   {
     question: "Where can I find affordable homes in Las Vegas?",
     answer:
-      "Affordable homes in Las Vegas commonly appear in North Las Vegas, Centennial Hills, Mountain's Edge, parts of Henderson, and select Summerlin-adjacent corridors. Dr. Jan Duffy filters MLS inventory by payment comfort, not just sticker price.",
+      "Affordable homes for sale in Las Vegas commonly appear in North Las Vegas, Centennial Hills, Mountain's Edge, parts of Henderson, and near Summerlin. Dr. Jan Duffy filters listings by the monthly payment you can carry, not just the list price.",
   },
   {
     question: "What areas do you serve?",

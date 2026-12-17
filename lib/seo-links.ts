@@ -16,8 +16,23 @@ export const PRIMARY_HOST = "https://www.searchforaffordablehomes.com";
 export const pillarInternalLinks: SeoLink[] = [
   {
     href: "/affordable-homes",
-    label: "Affordable Homes",
-    description: "Pillar guide for Las Vegas value MLS search",
+    label: "Affordable Homes in Las Vegas",
+    description: "Homes for sale matched to a monthly payment",
+  },
+  {
+    href: "/affordable-homes/condos",
+    label: "Condos for Sale in Las Vegas",
+    description: "Affordable condos in Las Vegas",
+  },
+  {
+    href: "/affordable-homes/townhomes",
+    label: "Townhomes for Sale in Las Vegas",
+    description: "Townhomes for sale with lower upkeep",
+  },
+  {
+    href: "/buyers/down-payment-assistance",
+    label: "Down Payment Assistance",
+    description: "Nevada down payment help for home buyers",
   },
   {
     href: "/affordable-homes/under-400k",
@@ -52,7 +67,22 @@ export const pillarInternalLinks: SeoLink[] = [
   {
     href: "/neighborhoods/mountains-edge",
     label: "Mountain’s Edge",
-    description: "Southwest Las Vegas master-planned value",
+    description: "Southwest Las Vegas homes for sale",
+  },
+  {
+    href: "/neighborhoods/rhodes-ranch",
+    label: "Rhodes Ranch Homes for Sale",
+    description: "Homes for sale in southwest Las Vegas",
+  },
+  {
+    href: "/neighborhoods/spring-valley",
+    label: "Spring Valley Homes for Sale",
+    description: "Central Las Vegas homes for sale",
+  },
+  {
+    href: "/neighborhoods/enterprise",
+    label: "Enterprise Homes for Sale",
+    description: "Southwest Las Vegas homes for sale",
   },
   {
     href: "/neighborhoods/henderson",

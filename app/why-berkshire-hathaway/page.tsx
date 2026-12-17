@@ -213,7 +213,7 @@ export default function WhyBerkshireHathawayPage() {
                   {[
                     "In real estate since 1983",
                     "$127M+ in closed transactions",
-                    "500+ satisfied clients",
+                    "Client reviews live on the Google listing",
                     "Specializing in luxury, investment, and relocation",
                     "Deep knowledge of every Las Vegas neighborhood",
                   ].map((item) => (

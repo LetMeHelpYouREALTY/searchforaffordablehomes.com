@@ -60,7 +60,7 @@ const homeFaqs = [
   {
     question: "Where are affordable homes in Las Vegas right now?",
     answer:
-      "Value inventory commonly shows up in North Las Vegas, Centennial Hills, Mountain’s Edge, and select Henderson corridors. Listings change daily—use the live RealScout office listings below the hero on every page.",
+      "Affordable homes for sale commonly show up in North Las Vegas, Centennial Hills, Mountain’s Edge, and parts of Henderson. Listings change daily. Use the live listings below the hero on every page.",
   },
   {
     question: "How do I schedule with Dr. Jan Duffy?",
@@ -200,6 +200,36 @@ export default async function Home() {
                   name: "First-Time Home Buyer",
                   note: "First-time home buyer help in Las Vegas",
                 },
+                {
+                  href: "/neighborhoods/rhodes-ranch",
+                  name: "Rhodes Ranch Homes for Sale",
+                  note: "Homes for sale in southwest Las Vegas",
+                },
+                {
+                  href: "/neighborhoods/spring-valley",
+                  name: "Spring Valley Homes for Sale",
+                  note: "Central Las Vegas homes for sale",
+                },
+                {
+                  href: "/neighborhoods/enterprise",
+                  name: "Enterprise Homes for Sale",
+                  note: "Southwest Las Vegas homes for sale",
+                },
+                {
+                  href: "/affordable-homes/condos",
+                  name: "Condos for Sale in Las Vegas",
+                  note: "Affordable condos in Las Vegas",
+                },
+                {
+                  href: "/affordable-homes/townhomes",
+                  name: "Townhomes for Sale in Las Vegas",
+                  note: "Townhomes for sale in Las Vegas",
+                },
+                {
+                  href: "/buyers/down-payment-assistance",
+                  name: "Down Payment Assistance",
+                  note: "Nevada down payment help for home buyers",
+                },
               ].map((item) => (
                 <Link
                   key={item.href}
@@ -229,7 +259,7 @@ export default async function Home() {
             },
             {
               h3: "Buyer consultation",
-              body: "30 minutes to lock budget, corridors, and search alerts before you tour.",
+              body: "30 minutes to lock your budget, the areas you want, and search alerts before you tour.",
             },
           ]}
           calendlyHeadline="Schedule a home showing"
