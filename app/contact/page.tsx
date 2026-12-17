@@ -69,7 +69,7 @@ export default function ContactPage() {
         <LuxuryPageHero
           brandEyebrow="Affordable Homes · Contact"
           h1="Contact a Las Vegas Realtor"
-          subhead="Luxury realtor service for payment-fit MLS search across Las Vegas, Henderson, and Summerlin. Call, book Calendly, or visit the office."
+          subhead="Luxury realtor service for search for affordable homes across Las Vegas, Henderson, and Summerlin. Call, book Calendly, or visit the office."
           imageKey="story"
           primaryCalendlyUrl={CALENDLY.appointment}
           primaryCalendlyText="Book In-Person Meeting"

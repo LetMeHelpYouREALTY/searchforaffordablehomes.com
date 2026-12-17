@@ -40,7 +40,7 @@ const faqs = [
   {
     question: "Is this site only for luxury buyers?",
     answer:
-      "No. Affordable Homes is the primary focus. Luxury inventory is an optional path when the payment allows. Dr. Jan Duffy represents both with the same process and connects buyers back to a payment-fit MLS search.",
+      "No. Affordable Homes is the primary focus. Luxury inventory is an optional path when the payment allows. Dr. Jan Duffy represents both with the same process and connects buyers back to a search for affordable homes.",
   },
   {
     question: "What price bands count as luxury in Las Vegas?",
@@ -92,7 +92,7 @@ export default function LuxuryHomesLasVegasPage() {
         <LuxuryPageHero
           brandEyebrow="Affordable Homes · Optional Luxury Path"
           h1="Luxury Homes for Sale in Las Vegas"
-          subhead="Dr. Jan Duffy’s dual expertise: start with payment-fit affordable search, then evaluate luxury inventory only when equity and cash flow support it."
+          subhead="Dr. Jan Duffy’s dual expertise: start with affordable search, then evaluate luxury inventory only when equity and cash flow support it."
           imageKey="heroLuxuryService"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"
@@ -144,7 +144,7 @@ export default function LuxuryHomesLasVegasPage() {
             },
             {
               h3: "Showings with both shortlists",
-              body: "Tour a luxury option beside a payment-fit affordable home so the tradeoffs stay concrete.",
+              body: "Tour a luxury option beside a affordable home so the tradeoffs stay concrete.",
             },
           ]}
           calendlyHeadline="Schedule a showing — affordable and optional luxury"

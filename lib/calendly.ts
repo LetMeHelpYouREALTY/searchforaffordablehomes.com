@@ -45,7 +45,7 @@ export function getCalendlyForIntent(intent: PageCalendlyIntent = "buyer") {
         buttonText: "Book Buyer Consultation",
         inlineTitle: "Book Your Affordable Homes Buyer Consultation",
         inlineSubtitle:
-          "30 minutes with Dr. Jan Duffy — payment-fit search plan, live MLS options, and clear next steps.",
+          "30 minutes with Dr. Jan Duffy — plan to find affordable homes, live MLS options, and clear next steps.",
       };
     case "seller":
       return {

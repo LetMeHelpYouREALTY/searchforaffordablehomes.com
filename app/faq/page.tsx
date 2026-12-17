@@ -38,7 +38,7 @@ const faqCategories = [
     faqs: [
       {
         q: "Why work with Dr. Jan Duffy to search for affordable homes?",
-        a: "Dr. Jan Duffy is a Las Vegas REALTOR®. You get luxury-level offer strategy and due diligence aimed at payment-fit inventory—not a discount process.",
+        a: "Dr. Jan Duffy is a Las Vegas realtor. She writes the offer, checks the inspection, and compares recent sales for affordable homes for sale.",
       },
       {
         q: "What areas does Dr. Jan Duffy serve?",
@@ -110,7 +110,7 @@ const faqCategories = [
     faqs: [
       {
         q: "Can Dr. Jan help with relocations?",
-        a: "Yes. A nationwide referral network coordinates the sale or purchase in your current city while Dr. Jan handles Las Vegas corridors, commute planning, and payment-fit search.",
+        a: "Yes. A nationwide referral network coordinates the sale or purchase in your current city while Dr. Jan handles Las Vegas corridors, commute planning, and search for affordable homes.",
       },
       {
         q: "How should relocators compare Las Vegas neighborhoods?",
@@ -172,7 +172,7 @@ export default function FAQPage() {
         <LuxuryPageHero
           brandEyebrow="Affordable Homes · FAQ"
           h1="Las Vegas Home Buying Questions"
-          subhead="Direct answers on payment-fit buying, selling, relocating, and working with Dr. Jan Duffy across Las Vegas, Henderson, and Summerlin."
+          subhead="Direct answers on affordable buying, selling, relocating, and working with Dr. Jan Duffy across Las Vegas, Henderson, and Summerlin."
           imageKey="services"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"
@@ -259,7 +259,7 @@ export default function FAQPage() {
 
         <ContentImageSection
           h2="From FAQ to Live Inventory"
-          lead="When the answers are clear, the next step is a payment-fit shortlist. Dr. Jan pulls live MLS options and books showings only for homes that clear your band."
+          lead="When the answers are clear, the next step is a list of affordable homes. Dr. Jan pulls live MLS options and books showings only for homes that clear your band."
           imageKey="showingKeys"
           imageSide="right"
           tone="dark"
@@ -272,7 +272,7 @@ export default function FAQPage() {
         <CalendlyBookingSection
           url={CALENDLY.buyerConsultation}
           title="Book Your Affordable Homes Buyer Consultation"
-          subtitle="30 minutes with Dr. Jan Duffy — payment-fit search plan, live MLS options, and clear next steps."
+          subtitle="Book 30 minutes to look at affordable homes for sale in Las Vegas."
         />
       </main>
       <RouteSeoDiscovery />

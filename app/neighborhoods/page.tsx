@@ -210,7 +210,7 @@ const faqs = [
   {
     question: "Which Las Vegas neighborhoods have more affordable homes?",
     answer:
-      "North Las Vegas, Centennial Hills, Mountain’s Edge, and select Henderson corridors often show stronger payment-fit inventory. Listings change daily—Dr. Jan Duffy filters live MLS by your monthly target.",
+      "North Las Vegas, Centennial Hills, Mountain’s Edge, and select Henderson corridors often show stronger affordable homes for sale. Listings change daily—Dr. Jan Duffy filters live MLS by your monthly target.",
   },
   {
     question: "How does Dr. Jan Duffy match buyers to neighborhoods?",
@@ -252,7 +252,7 @@ export default function NeighborhoodsPage() {
         <LuxuryPageHero
           brandEyebrow="Affordable Homes · Neighborhoods"
           h1="Las Vegas Neighborhoods with Homes for Sale"
-          subhead="Dr. Jan Duffy maps payment-fit inventory to square footage, parks, golf, and commute times across Las Vegas, Henderson, and Summerlin."
+          subhead="Dr. Jan Duffy maps affordable homes for sale to square footage, parks, golf, and commute times across Las Vegas, Henderson, and Summerlin."
           imageKey="heroNeighborhood"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"
@@ -264,12 +264,12 @@ export default function NeighborhoodsPage() {
         />
 
         <ContentImageSection
-          h2="How We Compare Neighborhoods"
+          h2="Compare Las Vegas Homes for Sale by Neighborhood"
           lead="Luxury-level buyer advocacy means corridor facts, not slogans. Dr. Jan Duffy compares median price bands, typical square footage, amenity density, and drive times so your shortlist matches what you can close."
           imageKey="heroNeighborhood"
           blocks={[
             {
-              h3: "Payment band first",
+              h3: "Monthly payment first",
               body: "HOA, taxes, and insurance stack into the real monthly number before we tour.",
             },
             {
@@ -346,18 +346,18 @@ export default function NeighborhoodsPage() {
         </section>
 
         <ContentImageSection
-          h2="Value Corridors vs. Luxury Addresses"
-          lead="Affordable Homes is a payment-fit MLS search. The same process covers The Ridges, Southern Highlands, and MacDonald Highlands when the payment moves up."
+          h2="Affordable Homes and Luxury Homes for Sale"
+          lead="Start with affordable homes in Las Vegas. The same help covers The Ridges, Southern Highlands, and MacDonald Highlands when your budget is higher."
           imageKey="southernHighlands"
           imageSide="right"
           tone="dark"
           blocks={[
             {
-              h3: "Affordable-home corridors",
+              h3: "Affordable homes in Las Vegas",
               body: "North Las Vegas, Centennial Hills, Mountain’s Edge, and select Henderson villages.",
             },
             {
-              h3: "Luxury corridors",
+              h3: "Luxury homes for sale",
               body: "The Ridges, Southern Highlands, Summit Club–adjacent Summerlin, and Ascaya.",
             },
             {

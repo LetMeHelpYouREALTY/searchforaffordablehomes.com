@@ -22,7 +22,7 @@ export const pillarInternalLinks: SeoLink[] = [
   {
     href: "/affordable-homes/under-400k",
     label: "Homes Under $400K",
-    description: "Payment-first shortlist under $400,000",
+    description: "Homes for sale under $400,000 in Las Vegas",
   },
   {
     href: "/affordable-homes/first-time-buyers",
@@ -42,7 +42,7 @@ export const pillarInternalLinks: SeoLink[] = [
   {
     href: "/neighborhoods/north-las-vegas",
     label: "North Las Vegas",
-    description: "Value-focused inventory corridor",
+    description: "North Las Vegas homes for sale",
   },
   {
     href: "/neighborhoods/centennial-hills",

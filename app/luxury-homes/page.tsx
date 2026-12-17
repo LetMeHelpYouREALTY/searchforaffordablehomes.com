@@ -34,7 +34,7 @@ import {
 export const metadata: Metadata = {
   title: "Las Vegas Luxury Homes | Dual Expertise Realtor",
   description:
-    "Luxury homes and affordable-home search with Dr. Jan Duffy. The Ridges, Southern Highlands, Summerlin—plus payment-fit MLS. Call (702) 500-1942.",
+    "Luxury homes and affordable-home search with Dr. Jan Duffy. The Ridges, Southern Highlands, Summerlin—plus affordable homes. Call (702) 500-1942.",
   keywords: [
     "Las Vegas luxury homes",
     "The Ridges Las Vegas",
@@ -142,7 +142,7 @@ const faqs = [
   {
     question: "Why does a luxury realtor also focus on affordable homes?",
     answer:
-      "Dr. Jan Duffy uses the same process across price bands. Affordable Homes is the primary path for payment-fit buyers. Luxury work covers The Ridges, Southern Highlands, and similar corridors when the payment moves up, or when a seller needs both audiences.",
+      "Dr. Jan Duffy uses the same process across price bands. Affordable Homes is the primary path for buyers looking for affordable homes. Luxury work covers The Ridges, Southern Highlands, and similar corridors when the payment moves up, or when a seller needs both audiences.",
   },
   {
     question: "How long do luxury homes take to sell in Las Vegas?",
@@ -180,7 +180,7 @@ const pageSchemas = combineSchemas(
   generateServiceSchema({
     name: "Las Vegas Luxury Home Services",
     description:
-      "Luxury buyer and seller representation with dual expertise in affordable-home payment-fit search.",
+      "Luxury buyer and seller representation with dual expertise in affordable-home search for affordable homes.",
     url: "/luxury-homes",
     areaServed: ["Las Vegas, NV", "Henderson, NV", "Summerlin, NV"],
   }),
@@ -196,7 +196,7 @@ export default function LuxuryHomesPage() {
         <LuxuryPageHero
           brandEyebrow="Affordable Homes · Luxury Expertise"
           h1="Luxury Homes for Sale in Las Vegas"
-          subhead="Dr. Jan Duffy represents buyers in The Ridges and Southern Highlands. Affordable Homes remains the primary path for payment-fit MLS buyers."
+          subhead="Dr. Jan Duffy represents buyers in The Ridges and Southern Highlands. Affordable Homes remains the primary path for affordable homes buyers."
           imageKey="heroLuxuryService"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"
@@ -209,11 +209,11 @@ export default function LuxuryHomesPage() {
 
         <ContentImageSection
           h2="Dual Expertise, One Standard of Care"
-          lead="Luxury buyers expect discretion and flawless execution. Affordable-home buyers deserve the same offer rigor. Dr. Jan Duffy does not run a discount process for payment-fit purchases—or a disconnected boutique for $1M+ deals."
+          lead="Luxury buyers expect discretion and flawless execution. Affordable-home buyers deserve the same offer rigor. Dr. Jan Duffy does not run a discount process for affordable homes—or a disconnected boutique for $1M+ deals."
           imageKey="luxuryKitchen"
           blocks={[
             {
-              h3: "Primary CTA: affordable search",
+              h3: "Start with affordable homes in Las Vegas",
               body: "Start with a buyer consultation that locks monthly payment comfort and live MLS filters.",
             },
             {
@@ -367,7 +367,7 @@ export default function LuxuryHomesPage() {
             },
             {
               h3: "For affordable-home buyers",
-              body: "Primary CTA remains a buyer consultation—payment plan, corridors, and MLS next steps.",
+              body: "The next step is a buyer consultation: your monthly payment, the neighborhoods, and the homes for sale to tour.",
             },
           ]}
           calendlyHeadline="Book your buyer consultation"
@@ -471,7 +471,7 @@ export default function LuxuryHomesPage() {
         <CalendlyBookingSection
           url={CALENDLY.buyerConsultation}
           title="Book Your Affordable Homes Buyer Consultation"
-          subtitle="30 minutes with Dr. Jan Duffy — payment-fit search plan first; luxury corridors when your goals require them."
+          subtitle="30 minutes with Dr. Jan Duffy — plan to find affordable homes first; luxury corridors when your goals require them."
         />
       </main>
       <RouteSeoDiscovery />

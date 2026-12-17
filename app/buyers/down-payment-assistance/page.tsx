@@ -75,7 +75,7 @@ export default function DownPaymentAssistancePage() {
         h1="Down Payment Assistance in Las Vegas"
         subhead="Assistance runs through participating lenders. Dr. Jan Duffy keeps the Las Vegas home search inside the payment that lender will actually approve."
         imageKey="showingKeys"
-        listingsTitle="Office listings for a payment-fit search"
+        listingsTitle="Office listings for a search for affordable homes"
         listingsSubtitle="Live photos. The lender’s approval, not the list price alone, decides which homes stay on the tour."
         sections={[
           {

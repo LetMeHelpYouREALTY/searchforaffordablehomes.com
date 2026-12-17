@@ -73,7 +73,7 @@ const pageSchemas = combineSchemas(
   generateServiceSchema({
     name: "Affordable Homes Search Las Vegas",
     description:
-      "Buyer representation focused on affordable homes and payment-fit MLS search with luxury-level negotiation.",
+      "Buyer representation focused on affordable homes and search for affordable homes with negotiation.",
     url: "/affordable-homes",
   }),
   generateFAQSchema(faqs),
@@ -117,7 +117,7 @@ export default function AffordableHomesPage() {
               body: "Square footage, amenities, and commute times—not vague labels.",
             },
           ]}
-          calendlyHeadline="Get your payment-fit shortlist"
+          calendlyHeadline="Get your list of affordable homes"
           calendlyUrl={CALENDLY.buyerConsultation}
         />
 
@@ -279,13 +279,13 @@ export default function AffordableHomesPage() {
 
         <InternalLinkHub
           title="Related affordable homes guides"
-          subtitle="Keep exploring payment-fit neighborhoods, programs, and live MLS inventory."
+          subtitle="Keep exploring affordable neighborhoods, programs, and live MLS inventory."
         />
         <AuthorityLinks />
         <CalendlyBookingSection
           url={CALENDLY.buyerConsultation}
           title="Book Your Affordable Homes Buyer Consultation"
-          subtitle="30 minutes — payment-fit search plan and clear next steps with Dr. Jan Duffy."
+          subtitle="30 minutes — plan to find affordable homes and clear next steps with Dr. Jan Duffy."
         />
       </main>
       <RouteSeoDiscovery />

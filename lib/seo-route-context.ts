@@ -94,7 +94,7 @@ const DEFAULT_AEO: AeoPair[] = [
   {
     question: "What does Affordable Homes mean on this site?",
     answer:
-      "Homes that fit your payment comfort—often Las Vegas Valley MLS listings roughly $200K–$550K—with luxury-level negotiation and inspection strategy from Dr. Jan Duffy.",
+      "Affordable homes in Las Vegas are homes for sale that fit the monthly payment you can afford. Dr. Jan Duffy compares the price, the size, and the HOA fees before you tour.",
   },
   {
     question: "Where is the Affordable Homes office?",
@@ -115,17 +115,17 @@ function contextualLinks(pathname: string): SeoLink[] {
       {
         href: "/neighborhoods",
         label: "All Las Vegas Neighborhoods",
-        description: "Compare corridors by price band and commute",
+        description: "Compare neighborhoods by price and drive time",
       },
       {
         href: `/neighborhoods/${slug}`,
         label: name,
-        description: "This corridor guide",
+        description: "Homes for sale in this neighborhood",
       },
       {
         href: "/affordable-homes",
         label: "Affordable Homes Guide",
-        description: "Payment-first MLS search pillar",
+        description: "Affordable homes in Las Vegas",
       },
       {
         href: "/listings",
@@ -250,7 +250,7 @@ function contextualFaqs(pathname: string): AeoPair[] {
     return [
       {
         question: `How does Dr. Jan Duffy help buyers in ${cfg.h1.replace(/ Real Estate.*/, "")}?`,
-        answer: `Luxury-level buyer representation: payment modeling, MLS shortlists, and showings. Office listings on this page filter by ${cfg.h1.replace(/ Real Estate.*/, "")} price band—not every card is inside the corridor until Dr. Jan confirms addresses. Call ${agentInfo.phone}.`,
+        answer: `Dr. Jan Duffy helps you find ${cfg.h1}. The photos on this page are homes currently for sale. She confirms the address is in the neighborhood before you tour. Call ${agentInfo.phone}.`,
       },
       {
         question: `Where is Dr. Jan Duffy's office for ${cfg.eyebrow.split("·").pop()?.trim() ?? "Las Vegas"} buyers?`,
@@ -268,7 +268,7 @@ function contextualFaqs(pathname: string): AeoPair[] {
       {
         question: "Does this site only help buyers?",
         answer:
-          "No—seller marketing, pricing, and negotiation are available; the brand emphasizes affordable homes and payment-fit search for buyers relocating or moving up.",
+          "No—seller marketing, pricing, and negotiation are available; the brand emphasizes affordable homes and search for affordable homes for buyers relocating or moving up.",
       },
     ];
   }

@@ -26,7 +26,7 @@ import {
 export const metadata: Metadata = {
   title: "California to Las Vegas Relocation | Affordable Homes",
   description:
-    "Moving from California to Las Vegas? Stretch equity into more square footage with luxury realtor Dr. Jan Duffy. Zero state income tax, payment-fit MLS search. Call (702) 500-1942.",
+    "Moving from California to Las Vegas? Stretch equity into more square footage with luxury realtor Dr. Jan Duffy. Zero state income tax, search for affordable homes. Call (702) 500-1942.",
   keywords: [
     "California to Las Vegas relocation",
     "moving from California to Nevada",
@@ -45,7 +45,7 @@ const faqs = [
   {
     question: "What areas do California relocators tour first?",
     answer:
-      "Many start in Summerlin and Henderson for master-planned amenities and commute patterns similar to coastal suburbs, then compare payment-fit inventory in North Las Vegas and Centennial Hills. Dr. Jan maps square footage and drive times—not lifestyle labels.",
+      "Many start in Summerlin and Henderson for master-planned amenities and commute patterns similar to coastal suburbs, then compare affordable homes for sale in North Las Vegas and Centennial Hills. Dr. Jan maps square footage and drive times—not lifestyle labels.",
   },
   {
     question: "How long does it take to establish Nevada residency?",
@@ -77,7 +77,7 @@ const pageSchemas = combineSchemas(
   generateServiceSchema({
     name: "California to Las Vegas Buyer Relocation",
     description:
-      "Buyer representation for California relocators — equity stretch planning, payment-fit MLS search, and dual-state closing coordination.",
+      "Buyer representation for California relocators — equity stretch planning, search for affordable homes, and dual-state closing coordination.",
     url: "/buyers/california-relocator",
   }),
   generateFAQSchema(faqs),
@@ -92,7 +92,7 @@ export default function CaliforniaRelocatorPage() {
         <LuxuryPageHero
           brandEyebrow="Affordable Homes · California Relocators"
           h1="Moving from California to Las Vegas"
-          subhead="Zero state income tax and typically lower purchase prices mean your California equity can buy more square footage. Dr. Jan Duffy runs a payment-first MLS search with luxury-level negotiation."
+          subhead="Zero state income tax and typically lower purchase prices mean your California equity can buy more square footage. Dr. Jan Duffy runs a payment-first MLS search with negotiation."
           imageKey="relocationView"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"
@@ -129,7 +129,7 @@ export default function CaliforniaRelocatorPage() {
 
         <ContentImageSection
           h2="A Relocation Search That Starts Affordable"
-          lead="This site’s primary keyword is affordable homes. Luxury corridors are an optional path when your equity supports them—Dr. Jan represents both with the same white-glove process."
+          lead="This site’s primary keyword is affordable homes. Luxury corridors are an optional path when your equity supports them—Dr. Jan represents both with the same the same careful process."
           imageKey="services"
           imageSide="right"
           tone="dark"
@@ -239,7 +239,7 @@ export default function CaliforniaRelocatorPage() {
         <CalendlyBookingSection
           url={CALENDLY.buyerConsultation}
           title="Book Your Relocation Buyer Consultation"
-          subtitle="30 minutes with Dr. Jan Duffy — California equity math, payment-fit MLS plan, and clear next steps."
+          subtitle="30 minutes with Dr. Jan Duffy — California equity math, plan to find affordable homes, and clear next steps."
         />
       </main>
       <RouteSeoDiscovery />

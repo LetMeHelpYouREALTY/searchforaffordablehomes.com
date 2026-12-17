@@ -183,7 +183,7 @@ const pageSchemas = combineSchemas(
   generateServiceSchema({
     name: "Las Vegas MLS Property Search",
     description:
-      "Live MLS property listings for Las Vegas, Henderson, and Summerlin homes for sale with payment-fit buyer representation.",
+      "Live MLS property listings for Las Vegas, Henderson, and Summerlin homes for sale with affordable buyer representation.",
     url: "/listings",
   }),
   generateFAQSchema(faqs),

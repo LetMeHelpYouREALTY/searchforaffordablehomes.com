@@ -143,7 +143,7 @@ export default function SellersPage() {
         <LuxuryPageHero
           brandEyebrow="Affordable Homes · Sellers"
           h1="Sell My House in Las Vegas"
-          subhead="Dr. Jan Duffy prices, markets, and negotiates with Berkshire Hathaway HomeServices reach—whether buyers are payment-focused or shopping $1M+ corridors."
+          subhead="Dr. Jan Duffy prices your Las Vegas home from recent nearby sales, then markets it to buyers looking for affordable homes and to buyers at higher prices."
           imageKey="heroLuxuryService"
           primaryCalendlyUrl={CALENDLY.listingConsultation}
           primaryCalendlyText="Book Listing Consultation"
@@ -155,7 +155,7 @@ export default function SellersPage() {
         />
 
         <ContentImageSection
-          h2="The Dr. Jan Duffy Selling Advantage"
+          h2="How to Sell a House in Las Vegas"
           lead="Affordable Homes attracts value buyers. Luxury marketing still reaches relocators and move-up purchasers. Your listing gets both audiences through one agent."
           imageKey="services"
           blocks={[

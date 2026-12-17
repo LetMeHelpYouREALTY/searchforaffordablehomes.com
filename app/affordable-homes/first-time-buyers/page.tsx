@@ -91,7 +91,7 @@ export default function AffordableFirstTimeBuyersPage() {
         <LuxuryPageHero
           brandEyebrow="Affordable Homes · First-Time Buyers"
           h1="First-Time Home Buyer in Las Vegas"
-          subhead="Clear steps, live MLS listings, and luxury-level advocacy from Dr. Jan Duffy so your first purchase starts with payment confidence."
+          subhead="Clear steps, live MLS listings, and advocacy from Dr. Jan Duffy so your first purchase starts with payment confidence."
           imageKey="heroAffordable"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"
@@ -118,7 +118,7 @@ export default function AffordableFirstTimeBuyersPage() {
               body: "Bedroom count, yard size, and drive times to work beat vague lifestyle labels.",
             },
             {
-              h3: "3. Tour a payment-fit shortlist",
+              h3: "3. Tour a list of affordable homes",
               body: "RealScout alerts and office listings keep you focused on homes you can actually close.",
             },
             {
@@ -246,7 +246,7 @@ export default function AffordableFirstTimeBuyersPage() {
         <CalendlyBookingSection
           url={CALENDLY.buyerConsultation}
           title="Schedule Your First-Time Buyer Consultation"
-          subtitle="30 minutes with Dr. Jan Duffy — payment-fit search plan for your first Las Vegas home."
+          subtitle="30 minutes with Dr. Jan Duffy — plan to find affordable homes for your first Las Vegas home."
         />
       </main>
       <RouteSeoDiscovery />

@@ -429,7 +429,7 @@ export default function TheRidgesPage() {
                   Working with Dr. Jan Duffy in The Ridges means working with
                   agents who understand that luxury isn't just about price—it's
                   about lifestyle, privacy, and attention to detail. Dr. Jan
-                  Duffy provides the white-glove service that Ridges buyers and
+                  Duffy provides the careful service that Ridges buyers and
                   sellers expect, from confidential off-market transactions to
                   coordination with architects, designers, and property
                   managers. When the stakes are measured in millions, her
@@ -541,7 +541,7 @@ export default function TheRidgesPage() {
       </div>
       <CalendlyBookingSection
         title="Book Your Affordable Homes Buyer Consultation"
-        subtitle="30 minutes with Dr. Jan Duffy — payment-fit search plan, live MLS options, and clear next steps."
+        subtitle="Book 30 minutes to look at affordable homes for sale in Las Vegas."
         url={CALENDLY.buyerConsultation}
       />
       <RouteSeoDiscovery />

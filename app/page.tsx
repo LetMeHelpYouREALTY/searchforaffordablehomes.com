@@ -243,13 +243,13 @@ export default async function Home() {
         <FAQSection
           faqs={homeFaqs}
           title="Affordable Homes FAQ"
-          subtitle="Direct answers for buyers searching Las Vegas value inventory with luxury-level representation"
+          subtitle="Direct answers for buyers searching Las Vegas value inventory with representation"
         />
 
         <CalendlyBookingSection
           url={CALENDLY.buyerConsultation}
           title="Book Your Affordable Homes Buyer Consultation"
-          subtitle="30 minutes with Dr. Jan Duffy — payment-fit search plan, live MLS options, and clear next steps."
+          subtitle="Book 30 minutes to look at affordable homes for sale in Las Vegas."
         />
         <CTASection />
       </main>

@@ -229,13 +229,13 @@ export default function Under400kPage() {
 
         <InternalLinkHub
           title="More affordable homes paths"
-          subtitle="Keep exploring payment-fit guides, corridors, and live MLS inventory."
+          subtitle="Keep exploring affordable guides, corridors, and live MLS inventory."
         />
         <AuthorityLinks />
         <CalendlyBookingSection
           url={CALENDLY.buyerConsultation}
           title="Book Your Under-$400K Buyer Consultation"
-          subtitle="30 minutes with Dr. Jan Duffy — payment-fit shortlist and clear next steps for homes under $400,000."
+          subtitle="30 minutes with Dr. Jan Duffy — list of affordable homes and clear next steps for homes under $400,000."
         />
       </main>
       <RouteSeoDiscovery />

@@ -26,7 +26,7 @@ import {
 export const metadata: Metadata = {
   title: "First-Time Home Buyers Las Vegas | Affordable Path",
   description:
-    "First-time buyer in Las Vegas? Down payment options, builder incentives, and luxury-level guidance from Dr. Jan Duffy for affordable homes. Call (702) 500-1942.",
+    "First-time buyer in Las Vegas? Down payment options, builder incentives, and guidance from Dr. Jan Duffy for affordable homes. Call (702) 500-1942.",
   keywords: [
     "first time home buyer Las Vegas",
     "first time buyer Nevada",
@@ -74,7 +74,7 @@ const pageSchemas = combineSchemas(
   generateServiceSchema({
     name: "First-Time Buyer Representation Las Vegas",
     description:
-      "Buyer representation for first-time purchasers — financing path, MLS shortlists, and negotiation with luxury-level discipline.",
+      "Buyer representation for first-time purchasers — financing path, MLS shortlists, and negotiation with discipline.",
     url: "/buyers/first-time-buyers",
   }),
   generateFAQSchema(faqs),
@@ -89,7 +89,7 @@ export default function FirstTimeBuyersPage() {
         <LuxuryPageHero
           brandEyebrow="Affordable Homes · First-Time Buyers"
           h1="First-Time Home Buyer Programs in Las Vegas"
-          subhead="Dr. Jan Duffy pairs payment-first MLS search with white-glove negotiation so your first purchase closes clean—without guessing on down payment, incentives, or offer strategy."
+          subhead="Dr. Jan Duffy pairs payment-first MLS search with careful negotiation so your first purchase closes clean—without guessing on down payment, incentives, or offer strategy."
           imageKey="heroAffordable"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"
@@ -236,7 +236,7 @@ export default function FirstTimeBuyersPage() {
         <CalendlyBookingSection
           url={CALENDLY.buyerConsultation}
           title="Book Your First-Time Buyer Consultation"
-          subtitle="30 minutes with Dr. Jan Duffy — financing clarity, payment-fit MLS plan, and next steps."
+          subtitle="30 minutes with Dr. Jan Duffy — financing clarity, plan to find affordable homes, and next steps."
         />
       </main>
       <RouteSeoDiscovery />

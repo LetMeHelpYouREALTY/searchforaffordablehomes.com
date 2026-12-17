@@ -455,7 +455,7 @@ export default function HeritageAtStonebridgePage() {
       </div>
       <CalendlyBookingSection
         title="Book Your Affordable Homes Buyer Consultation"
-        subtitle="30 minutes with Dr. Jan Duffy — payment-fit search plan, live MLS options, and clear next steps."
+        subtitle="Book 30 minutes to look at affordable homes for sale in Las Vegas."
         url={CALENDLY.buyerConsultation}
       />
       <RouteSeoDiscovery />

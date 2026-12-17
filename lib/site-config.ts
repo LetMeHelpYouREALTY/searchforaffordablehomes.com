@@ -12,7 +12,7 @@ export const siteConfig = {
   /** Prefer www — Vercel redirects apex → www; keep canonicals aligned. */
   url: "https://www.searchforaffordablehomes.com",
   description:
-    "Search for affordable homes in Las Vegas, Henderson, and Summerlin with luxury realtor Dr. Jan Duffy — payment-fit MLS search and white-glove negotiation.",
+    "Affordable homes in Las Vegas, Henderson, and Summerlin. Homes for sale with Dr. Jan Duffy. Call (702) 500-1942.",
 };
 
 export const agentInfo = {

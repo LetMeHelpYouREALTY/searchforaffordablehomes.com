@@ -30,7 +30,7 @@ const faqs = [
   {
     question: "Which Enterprise community fits an Affordable Homes payment?",
     answer:
-      "Mountain's Edge is the southwest value corridor buyers use for payment-fit single-family homes. Southern Highlands is the higher band in the same area. Dr. Jan sorts them by your monthly number, not by the Enterprise label.",
+      "Mountain's Edge is the southwest value corridor buyers use for affordable single-family homes. Southern Highlands is the higher band in the same area. Dr. Jan sorts them by your monthly number, not by the Enterprise label.",
   },
   {
     question: "How do I avoid touring the wrong Enterprise village?",

@@ -41,7 +41,7 @@ const faqs = [
   {
     question: "What realtor services help me find an affordable home?",
     answer:
-      "Dr. Jan Duffy provides payment-first MLS search, buyer representation, showing coordination, offer negotiation, and closing support—luxury-level process aimed at affordable inventory.",
+      "Dr. Jan Duffy helps you find affordable homes for sale in Las Vegas, schedule showings, write the offer, and get to closing.",
   },
   {
     question: "Is buyer representation free?",
@@ -51,7 +51,7 @@ const faqs = [
   {
     question: "Can Dr. Jan help if I am selling to buy an affordable home?",
     answer:
-      "Yes. She coordinates listing strategy and purchase timing so your next payment-fit home lines up with your sale.",
+      "Yes. She coordinates listing strategy and purchase timing so your next affordable home lines up with your sale.",
   },
 ];
 
@@ -104,7 +104,7 @@ const pageSchemas = combineSchemas(
   generateWebPageSchema({
     name: "Realtor Services — Affordable Homes Search Las Vegas",
     description:
-      "Dr. Jan Duffy realtor services focused on finding affordable homes with luxury-level representation.",
+      "Dr. Jan Duffy realtor services focused on finding affordable homes with representation.",
     url: "/services",
   }),
   generateBreadcrumbSchema([
@@ -129,7 +129,7 @@ export default function ServicesPage() {
         <LuxuryPageHero
           brandEyebrow="Affordable Homes · Services"
           h1="Las Vegas Realtor for Affordable Homes"
-          subhead="Dr. Jan Duffy delivers luxury realtor service with a hyper-focus on payment-fit MLS search, negotiation, and closing support across Las Vegas, Henderson, and Summerlin."
+          subhead="Dr. Jan Duffy delivers luxury realtor service with a hyper-focus on search for affordable homes, negotiation, and closing support across Las Vegas, Henderson, and Summerlin."
           imageKey="services"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"

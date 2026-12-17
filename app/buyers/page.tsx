@@ -33,14 +33,14 @@ import {
 export const metadata: Metadata = {
   title: "Buy Affordable Homes Las Vegas | Luxury Buyer Agent",
   description:
-    "Buy an affordable home in Las Vegas with luxury buyer agent Dr. Jan Duffy. Free buyer representation, payment-fit MLS search. Call (702) 500-1942.",
+    "Buy an affordable home in Las Vegas with luxury buyer agent Dr. Jan Duffy. Free buyer representation, search for affordable homes. Call (702) 500-1942.",
 };
 
 const faqs = [
   {
     question: "How does Dr. Jan Duffy help buyers find affordable homes?",
     answer:
-      "She defines payment comfort first, filters live MLS and off-market options, sets RealScout alerts, coordinates showings, and negotiates offers with luxury-level diligence.",
+      "She defines payment comfort first, filters live MLS and off-market options, sets RealScout alerts, coordinates showings, and negotiates offers with diligence.",
   },
   {
     question: "Does a buyer’s agent cost me money?",
@@ -86,7 +86,7 @@ const pageSchemas = combineSchemas(
   generateWebPageSchema({
     name: "Buy Affordable Homes Las Vegas — Luxury Buyer Agent",
     description:
-      "Buyer representation from Dr. Jan Duffy focused on affordable homes with luxury-level advocacy.",
+      "Buyer representation from Dr. Jan Duffy focused on affordable homes with advocacy.",
     url: "/buyers",
   }),
   generateBreadcrumbSchema([

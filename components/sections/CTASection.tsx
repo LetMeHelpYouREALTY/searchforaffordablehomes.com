@@ -16,8 +16,8 @@ export default function CTASection() {
             Ready to Find Affordable Homes That Fit?
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-xl text-blue-100">
-            Dr. Jan Duffy pairs luxury-level advocacy with value-focused MLS
-            search so you buy the right home—not just the cheapest listing.
+            Dr. Jan Duffy helps you find affordable homes for sale in Las Vegas,
+            Henderson, and Summerlin. Call (702) 500-1942.
           </p>
 
           <div className="mb-8 flex flex-col items-center justify-center gap-4 sm:flex-row">

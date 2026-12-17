@@ -38,12 +38,12 @@ const faqs = [
   {
     question: "Who is Dr. Jan Duffy?",
     answer:
-      "Dr. Jan Duffy is a Las Vegas REALTOR®. She provides luxury-level buyer and seller representation with a hyper-focus on searching for affordable homes across Las Vegas, Henderson, and Summerlin.",
+      "Dr. Jan Duffy is a Las Vegas REALTOR®. She provides buyer and seller representation with a hyper-focus on searching for affordable homes across Las Vegas, Henderson, and Summerlin.",
   },
   {
     question: "What does luxury realtor service mean for affordable homes?",
     answer:
-      "It means payment-first MLS filtering, white-glove negotiation, inspection leverage, and clear communication—the same process used on higher-priced deals, applied to value-focused purchases.",
+      "It means payment-first MLS filtering, careful negotiation, inspection leverage, and clear communication—the same process used on higher-priced deals, applied to value-focused purchases.",
   },
   {
     question: "How do I contact Dr. Jan Duffy?",
@@ -118,12 +118,12 @@ export default function AboutPage() {
 
         <OfficeListingsUnderHero
           title="Homes Dr. Jan Helps Buyers Find Right Now"
-          subtitle="Live MLS office listings tuned for affordable, payment-fit searches."
+          subtitle="Live MLS office listings tuned for affordable, search for affordable homeses."
         />
 
         <ContentImageSection
           h2="Why Buyers Hire Dr. Jan for Affordable Homes"
-          lead="Value-focused buyers still deserve white-glove representation. Dr. Jan treats every payment-fit purchase with the same offer discipline, disclosure review, and negotiation rigor used on luxury transactions."
+          lead="Value-focused buyers still deserve careful help. Dr. Jan treats every affordable purchase with the same offer discipline, disclosure review, and negotiation rigor used on luxury transactions."
           imageKey="story"
           blocks={[
             {

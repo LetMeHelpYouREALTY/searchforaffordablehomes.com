@@ -186,7 +186,7 @@ export function generateRealEstateAgentSchema() {
       "First-time homebuyers",
       "Budget-friendly MLS search",
     ],
-    slogan: "Search for affordable homes with luxury-level representation",
+    slogan: "Affordable homes in Las Vegas",
   };
 }
 
