@@ -196,8 +196,8 @@ export default function ListingsPage() {
       <Navbar />
       <main>
         <LuxuryPageHero
-          brandEyebrow="Search for Affordable Homes · Listings"
-          h1="Las Vegas Homes for Sale—Payment-Fit MLS Search"
+          brandEyebrow="Affordable Homes · Listings"
+          h1="Las Vegas Homes for Sale"
           subhead="Live MLS inventory across Las Vegas, Henderson, and Summerlin. Luxury realtor Dr. Jan Duffy filters for the monthly payment you can sustain—then books the showing."
           imageKey="heroAffordable"
           showSearch

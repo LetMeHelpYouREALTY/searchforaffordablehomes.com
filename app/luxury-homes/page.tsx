@@ -142,7 +142,7 @@ const faqs = [
   {
     question: "Why does a luxury realtor also focus on affordable homes?",
     answer:
-      "Dr. Jan Duffy applies the same white-glove process across price bands. Search for Affordable Homes is the primary CTA for payment-fit buyers; luxury expertise covers The Ridges, Southern Highlands, and similar corridors when goals move up-market—or when sellers need both audiences.",
+      "Dr. Jan Duffy uses the same process across price bands. Affordable Homes is the primary path for payment-fit buyers. Luxury work covers The Ridges, Southern Highlands, and similar corridors when the payment moves up, or when a seller needs both audiences.",
   },
   {
     question: "How long do luxury homes take to sell in Las Vegas?",
@@ -194,9 +194,9 @@ export default function LuxuryHomesPage() {
       <Navbar />
       <main>
         <LuxuryPageHero
-          brandEyebrow="Search for Affordable Homes · Luxury Expertise"
-          h1="Luxury Homes—and Affordable Search—with One Realtor"
-          subhead="Dr. Jan Duffy brings white-glove representation to The Ridges and Southern Highlands while Search for Affordable Homes remains the primary path for payment-fit MLS buyers."
+          brandEyebrow="Affordable Homes · Luxury Expertise"
+          h1="Luxury Homes for Sale in Las Vegas"
+          subhead="Dr. Jan Duffy represents buyers in The Ridges and Southern Highlands. Affordable Homes remains the primary path for payment-fit MLS buyers."
           imageKey="heroLuxuryService"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"

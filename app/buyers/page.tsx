@@ -109,9 +109,9 @@ export default function BuyersPage() {
       <Navbar />
       <main>
         <LuxuryPageHero
-          brandEyebrow="Search for Affordable Homes · Buyers"
-          h1="Buy Your Affordable Las Vegas Home with Luxury Advocacy"
-          subhead="Dr. Jan Duffy is your buyer’s agent for payment-fit MLS search—free representation for you in most transactions, white-glove process on every offer."
+          brandEyebrow="Affordable Homes · Buyers"
+          h1="Buy a Home in Las Vegas"
+          subhead="Dr. Jan Duffy helps you buy affordable homes in Las Vegas, Henderson, and Summerlin. In most sales, the seller pays her fee. Call (702) 500-1942."
           imageKey="heroAffordable"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"
@@ -123,16 +123,16 @@ export default function BuyersPage() {
         />
 
         <ContentImageSection
-          h2="Why Affordable-Home Buyers Still Need a Luxury Buyer’s Agent"
+          h2="Why Use a Las Vegas Realtor to Buy a Home"
           lead="Builders and listing agents work for someone else. Your agent works for your payment comfort, contingencies, and long-term equity."
           imageKey="townhome"
           blocks={[
             {
-              h3: "Full MLS + off-market",
+              h3: "Las Vegas homes for sale",
               body: "See what fits before the weekend open-house crowd does.",
             },
             {
-              h3: "Negotiation that protects you",
+              h3: "Help with the offer",
               body: "Price, credits, and timelines structured for your risk tolerance.",
             },
             {
@@ -201,6 +201,18 @@ export default function BuyersPage() {
               {
                 href: "/affordable-homes",
                 label: "Affordable homes pillar guide",
+              },
+              {
+                href: "/buyers/down-payment-assistance",
+                label: "Nevada down payment assistance",
+              },
+              {
+                href: "/affordable-homes/condos",
+                label: "Las Vegas condos",
+              },
+              {
+                href: "/neighborhoods/enterprise",
+                label: "Enterprise Affordable Homes",
               },
             ].map((item) => (
               <li key={item.href}>

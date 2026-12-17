@@ -15,122 +15,158 @@ export type NeighborhoodHeroConfig = {
 /** RealScout price bands + hero copy for neighborhood detail pages */
 export const NEIGHBORHOOD_HERO: Record<string, NeighborhoodHeroConfig> = {
   summerlin: {
-    eyebrow: "Search for Affordable Homes · Summerlin",
-    h1: "Summerlin Real Estate",
+    eyebrow: "Affordable Homes · Summerlin",
+    h1: "Summerlin Homes for Sale",
     subhead:
-      "Discover Las Vegas's premier master-planned community with Dr. Jan Duffy—luxury-level advocacy and payment-fit MLS search across Summerlin villages.",
+      "Affordable homes in Summerlin. Compare the price, the size, and the HOA fees with Dr. Jan Duffy before you tour.",
     imageKey: "summerlin",
-    listingsTitle: "MLS Listings — Summerlin Price Band",
+    listingsTitle: "Summerlin Homes for Sale",
     listingsSubtitle:
-      "Office MLS feed filtered to typical Summerlin pricing. Dr. Jan Duffy shortlists exact villages and addresses after your buyer consult.",
+      "Photos of homes currently for sale. Dr. Jan Duffy confirms the address before you tour.",
     priceMin: "350000",
     priceMax: "950000",
   },
   henderson: {
-    eyebrow: "Search for Affordable Homes · Henderson",
-    h1: "Henderson Real Estate",
+    eyebrow: "Affordable Homes · Henderson",
+    h1: "Henderson Homes for Sale",
     subhead:
-      "Nevada's second-largest city, with master-planned villages and payment bands from value corridors to lake and golf communities—guided by Dr. Jan Duffy.",
+      "Affordable homes in Henderson. Compare the price, the size, and the HOA fees with Dr. Jan Duffy before you tour.",
     imageKey: "henderson",
-    listingsTitle: "MLS Listings — Henderson Price Band",
+    listingsTitle: "Henderson Homes for Sale",
     listingsSubtitle:
-      "Office MLS filtered to typical Henderson pricing—not every card is inside Henderson city limits until Dr. Jan narrows your shortlist.",
+      "Photos of homes currently for sale. Dr. Jan Duffy confirms the address before you tour.",
     priceMin: "300000",
     priceMax: "750000",
   },
   "green-valley": {
-    eyebrow: "Search for Affordable Homes · Green Valley",
-    h1: "Green Valley Real Estate",
+    eyebrow: "Affordable Homes · Green Valley",
+    h1: "Green Valley Homes for Sale",
     subhead:
-      "Henderson's established corridor with golf, trails, and The District retail—luxury realtor service for payment-fit Green Valley homes.",
+      "Affordable homes in Green Valley. Compare the price, the size, and the HOA fees with Dr. Jan Duffy before you tour.",
     imageKey: "greenValley",
-    listingsTitle: "MLS Listings — Green Valley Price Band",
+    listingsTitle: "Green Valley Homes for Sale",
     listingsSubtitle:
-      "Typical Green Valley price range on live office MLS. Village-specific tours after payment-fit consult with Dr. Jan Duffy.",
+      "Photos of homes currently for sale. Dr. Jan Duffy confirms the address before you tour.",
     priceMin: "380000",
     priceMax: "750000",
   },
   "the-ridges": {
-    eyebrow: "Search for Affordable Homes · The Ridges",
-    h1: "The Ridges Luxury Real Estate",
+    eyebrow: "Affordable Homes · The Ridges",
+    h1: "The Ridges Homes for Sale",
     subhead:
-      "Guard-gated Summerlin estates with Strip and Red Rock views—white-glove representation for luxury buyers and sellers with Dr. Jan Duffy.",
+      "Affordable homes in The Ridges. Compare the price, the size, and the HOA fees with Dr. Jan Duffy before you tour.",
     imageKey: "theRidges",
-    listingsTitle: "MLS Listings — The Ridges Price Band",
+    listingsTitle: "The Ridges Homes for Sale",
     listingsSubtitle:
-      "Luxury office MLS filtered to typical Ridges pricing. Dr. Jan Duffy confirms guard-gated inventory and books private showings.",
+      "Photos of homes currently for sale. Dr. Jan Duffy confirms the address before you tour.",
     priceMin: "1200000",
     priceMax: "15000000",
   },
   "southern-highlands": {
-    eyebrow: "Search for Affordable Homes · Southern Highlands",
-    h1: "Southern Highlands Real Estate",
+    eyebrow: "Affordable Homes · Southern Highlands",
+    h1: "Southern Highlands Homes for Sale",
     subhead:
-      "Championship golf and guard-gated villages in southwest Las Vegas—luxury-level search across Southern Highlands price bands.",
+      "Affordable homes in Southern Highlands. Compare the price, the size, and the HOA fees with Dr. Jan Duffy before you tour.",
     imageKey: "southernHighlands",
-    listingsTitle: "MLS Listings — Southern Highlands Price Band",
+    listingsTitle: "Southern Highlands Homes for Sale",
     listingsSubtitle:
-      "Office MLS filtered to typical Southern Highlands pricing ($500K–$3M band). Dr. Jan matches villages and HOA on consult.",
+      "Photos of homes currently for sale. Dr. Jan Duffy confirms the address before you tour.",
     priceMin: "500000",
     priceMax: "3000000",
   },
   "north-las-vegas": {
-    eyebrow: "Search for Affordable Homes · North Las Vegas",
-    h1: "North Las Vegas Real Estate",
+    eyebrow: "Affordable Homes · North Las Vegas",
+    h1: "North Las Vegas Homes for Sale",
     subhead:
-      "Strong entry-price inventory and new construction—affordable homes search with luxury realtor negotiation from Dr. Jan Duffy.",
+      "Affordable homes in North Las Vegas. Compare the price, the size, and the HOA fees with Dr. Jan Duffy before you tour.",
     imageKey: "northLasVegas",
-    listingsTitle: "MLS Listings — North Las Vegas Price Band",
+    listingsTitle: "North Las Vegas Homes for Sale",
     listingsSubtitle:
-      "Entry-price office MLS including new construction up to $550K. Dr. Jan Duffy maps Aliante and North Las Vegas corridors on consult.",
+      "Photos of homes currently for sale. Dr. Jan Duffy confirms the address before you tour.",
     priceMin: "250000",
     priceMax: "550000",
   },
   "skye-canyon": {
-    eyebrow: "Search for Affordable Homes · Skye Canyon",
-    h1: "Skye Canyon Real Estate",
+    eyebrow: "Affordable Homes · Skye Canyon",
+    h1: "Skye Canyon Homes for Sale",
     subhead:
-      "Northwest master-planned living with mountain views and newer floor plans—Dr. Jan Duffy maps Skye Canyon listings to your payment target.",
+      "Affordable homes in Skye Canyon. Compare the price, the size, and the HOA fees with Dr. Jan Duffy before you tour.",
     imageKey: "skyeCanyon",
-    listingsTitle: "MLS Listings — Skye Canyon Price Band",
+    listingsTitle: "Skye Canyon Homes for Sale",
     listingsSubtitle:
-      "Typical Skye Canyon pricing on live office MLS. Buyer consult before touring for address-level shortlists.",
+      "Photos of homes currently for sale. Dr. Jan Duffy confirms the address before you tour.",
     priceMin: "400000",
     priceMax: "800000",
   },
   "centennial-hills": {
-    eyebrow: "Search for Affordable Homes · Centennial Hills",
-    h1: "Centennial Hills Real Estate",
+    eyebrow: "Affordable Homes · Centennial Hills",
+    h1: "Centennial Hills Homes for Sale",
     subhead:
-      "Northwest Las Vegas near parks, trails, and shopping—mid-range pricing with luxury-level buyer advocacy from Dr. Jan Duffy.",
+      "Affordable homes in Centennial Hills. Compare the price, the size, and the HOA fees with Dr. Jan Duffy before you tour.",
     imageKey: "centennialHills",
-    listingsTitle: "MLS Listings — Centennial Hills Price Band",
+    listingsTitle: "Centennial Hills Homes for Sale",
     listingsSubtitle:
-      "Northwest valley pricing band on office MLS. Dr. Jan Duffy confirms Centennial Hills addresses before showings.",
+      "Photos of homes currently for sale. Dr. Jan Duffy confirms the address before you tour.",
     priceMin: "350000",
     priceMax: "650000",
   },
   inspirada: {
-    eyebrow: "Search for Affordable Homes · Inspirada",
-    h1: "Inspirada Real Estate",
+    eyebrow: "Affordable Homes · Inspirada",
+    h1: "Inspirada Homes for Sale",
     subhead:
-      "Resort-style pools and newer Henderson construction—find Inspirada homes that fit your monthly comfort with Dr. Jan Duffy.",
+      "Affordable homes in Inspirada. Compare the price, the size, and the HOA fees with Dr. Jan Duffy before you tour.",
     imageKey: "inspirada",
-    listingsTitle: "MLS Listings — Inspirada Price Band",
+    listingsTitle: "Inspirada Homes for Sale",
     listingsSubtitle:
-      "Typical Inspirada pricing on live office MLS. Resort-village shortlists after your buyer consult.",
+      "Photos of homes currently for sale. Dr. Jan Duffy confirms the address before you tour.",
     priceMin: "400000",
     priceMax: "750000",
   },
-  "mountains-edge": {
-    eyebrow: "Search for Affordable Homes · Mountain's Edge",
-    h1: "Mountain's Edge Real Estate",
+  "rhodes-ranch": {
+    eyebrow: "Affordable Homes · Rhodes Ranch",
+    h1: "Rhodes Ranch Homes for Sale",
     subhead:
-      "Southwest Las Vegas value corridor with parks and mountain views—affordable homes search with full-service representation.",
-    imageKey: "mountainsEdge",
-    listingsTitle: "MLS Listings — Mountain's Edge Price Band",
+      "Affordable homes in Rhodes Ranch. Compare the price, the size, and the HOA fees with Dr. Jan Duffy before you tour.",
+    imageKey: "rhodesRanch",
+    listingsTitle: "Rhodes Ranch Homes for Sale",
     listingsSubtitle:
-      "Southwest value pricing on office MLS. Dr. Jan Duffy filters Mountain's Edge inventory after payment modeling.",
+      "Photos of homes currently for sale. Dr. Jan Duffy confirms the address before you tour.",
+    priceMin: "",
+    priceMax: "",
+  },
+  "spring-valley": {
+    eyebrow: "Affordable Homes · Spring Valley",
+    h1: "Spring Valley Homes for Sale",
+    subhead:
+      "Affordable homes in Spring Valley. Compare the price, the size, and the HOA fees with Dr. Jan Duffy before you tour.",
+    imageKey: "heroNeighborhood",
+    listingsTitle: "Spring Valley Homes for Sale",
+    listingsSubtitle:
+      "Photos of homes currently for sale. Dr. Jan Duffy confirms the address before you tour.",
+    priceMin: "",
+    priceMax: "",
+  },
+  enterprise: {
+    eyebrow: "Affordable Homes · Enterprise",
+    h1: "Enterprise Homes for Sale",
+    subhead:
+      "Affordable homes in Enterprise. Compare the price, the size, and the HOA fees with Dr. Jan Duffy before you tour.",
+    imageKey: "mountainsEdge",
+    listingsTitle: "Enterprise Homes for Sale",
+    listingsSubtitle:
+      "Photos of homes currently for sale. Dr. Jan Duffy confirms the address before you tour.",
+    priceMin: "",
+    priceMax: "",
+  },
+  "mountains-edge": {
+    eyebrow: "Affordable Homes · Mountain's Edge",
+    h1: "Mountain's Edge Homes for Sale",
+    subhead:
+      "Affordable homes in Mountain's Edge. Compare the price, the size, and the HOA fees with Dr. Jan Duffy before you tour.",
+    imageKey: "mountainsEdge",
+    listingsTitle: "Mountain's Edge Homes for Sale",
+    listingsSubtitle:
+      "Photos of homes currently for sale. Dr. Jan Duffy confirms the address before you tour.",
     priceMin: "350000",
     priceMax: "600000",
   },

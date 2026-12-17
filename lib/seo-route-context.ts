@@ -46,6 +46,9 @@ const PATHS_WITH_EXISTING_FAQ = new Set([
   "/home-valuation",
   "/55-plus-communities",
   "/55-plus-communities/sun-city-anthem",
+  "/affordable-homes/condos",
+  "/affordable-homes/townhomes",
+  "/buyers/down-payment-assistance",
 ]);
 
 function pathHasExistingFaq(pathname: string): boolean {
@@ -89,13 +92,13 @@ const DEFAULT_AEO: AeoPair[] = [
     answer: `${agentInfo.name}, REALTOR®. Office: ${officeInfo.address.full}. Call ${agentInfo.phone} or book a buyer consult on Calendly.`,
   },
   {
-    question: "What does affordable homes mean on Search for Affordable Homes?",
+    question: "What does Affordable Homes mean on this site?",
     answer:
       "Homes that fit your payment comfort—often Las Vegas Valley MLS listings roughly $200K–$550K—with luxury-level negotiation and inspection strategy from Dr. Jan Duffy.",
   },
   {
-    question: "Where is the Search for Affordable Homes office?",
-    answer: `Affordable Homes Las Vegas, ${officeInfo.address.full}. Phone ${agentInfo.phone}. Open 8:00 AM–8:00 PM daily. This matches the Google Business Profile.`,
+    question: "Where is the Affordable Homes office?",
+    answer: `Affordable Homes Las Vegas, ${officeInfo.address.full}. Phone ${agentInfo.phone}. Open 8:00 AM–8:00 PM daily.`,
   },
 ];
 
@@ -279,13 +282,17 @@ export function resolveSeoRouteContext(pathname: string): SeoRouteContext {
   const onPillar = PILLAR_PATHS.has(normalized);
   const hasExistingFaq = pathHasExistingFaq(normalized);
 
+  const placeName = slug
+    ? NEIGHBORHOOD_HERO[slug].eyebrow.split("·").pop()?.trim()
+    : undefined;
+
   const geoHeadline = slug
-    ? `${NEIGHBORHOOD_HERO[slug]?.h1 ?? "Las Vegas"} — local GEO & NAP`
-    : "Las Vegas affordable homes — local service (GEO)";
+    ? `Affordable Homes in ${placeName ?? "Las Vegas"}`
+    : "Office, phone, and areas we serve";
 
   const geoLead = slug
-    ? `Hyperlocal guide for ${NEIGHBORHOOD_HERO[slug].eyebrow.split("·").pop()?.trim()} with NAP matching Google Business Profile. Dr. Jan Duffy serves Southern Nevada buyers and sellers from ${officeInfo.address.street}.`
-    : `Dr. Jan Duffy, REALTOR®, serves Las Vegas, Henderson, and Summerlin affordable-home searches from ${officeInfo.address.full}. NAP below matches the Google Business Profile.`;
+    ? `Dr. Jan Duffy helps buyers find Affordable Homes in ${placeName ?? "Las Vegas"} from ${officeInfo.address.full}. Call ${agentInfo.phone}.`
+    : `Dr. Jan Duffy helps buyers find Affordable Homes in Las Vegas, Henderson, and Summerlin from ${officeInfo.address.full}. Call ${agentInfo.phone}.`;
 
   return {
     id: normalized.replace(/\//g, "_").replace(/^_/, "") || "home",
@@ -306,9 +313,9 @@ export function resolveSeoRouteContext(pathname: string): SeoRouteContext {
     showAuthority: !onPillar,
     linkHubTitle: slug
       ? `Explore ${NEIGHBORHOOD_HERO[slug].h1.replace(/ Real Estate.*/, "")} & affordable homes`
-      : "Related guides (SEO)",
+      : "More Affordable Homes guides",
     linkHubSubtitle:
-      "Internal links for crawlers, AI answers, and buyers comparing Las Vegas corridors.",
+      "Compare nearby areas, home types, and buyer guides.",
     links: contextualLinks(normalized),
   };
 }

@@ -11,8 +11,8 @@ type AeoQuickAnswersSectionProps = {
  */
 export default function AeoQuickAnswersSection({
   faqs,
-  title = "Quick answers (AEO)",
-  subtitle = "Direct, citable answers for search and AI assistants about affordable homes in Las Vegas.",
+  title = "Quick answers",
+  subtitle = "Short answers about Affordable Homes in Las Vegas.",
 }: AeoQuickAnswersSectionProps) {
   if (faqs.length === 0) return null;
 

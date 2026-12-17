@@ -1,11 +1,11 @@
-# Search for Affordable Homes — llms.txt
+# Affordable Homes by Dr. Jan Duffy — llms.txt
 # https://www.searchforaffordablehomes.com
 
 > Primary topic: affordable homes in Las Vegas, Henderson, and Summerlin, NV.
 > Positioning: luxury realtor service hyper-focused on finding affordable homes.
 > Agent: Dr. Jan Duffy, REALTOR® (License S.0197614.LLC)
 > Brokerage: Berkshire Hathaway HomeServices Nevada Properties
-> Office (NAP / GBP): 8850 W. Sunset, Suite 200, Las Vegas, NV 89148
+> Office: 8850 W. Sunset, Suite 200, Las Vegas, NV 89148
 > Phone (client CTA): (702) 500-1942
 > Email: homes@heyberkshire.com
 
@@ -17,8 +17,8 @@ white-glove negotiation, and Calendly booking.
 
 ## Site-wide SEO / GEO / AEO
 
-- Every page includes a visible GEO block with NAP matching Google Business Profile.
-- Pages without pillar FAQ sections include an “Quick answers (AEO)” block with citable Q&A.
+- Every page shows the office address, phone, hours, and areas served in plain language.
+- Pages without their own FAQ include a “Quick answers” block.
 - Internal link hubs connect affordable-homes intent, neighborhoods, buyers, sellers, and listings.
 - JSON-LD: RealEstateAgent, Organization, WebSite (global); page-level Breadcrumb, FAQ, Place where applicable.
 
@@ -29,6 +29,9 @@ white-glove negotiation, and Calendly booking.
 - /affordable-homes — Pillar: affordable homes Las Vegas
 - /affordable-homes/under-400k — Homes under $400K
 - /affordable-homes/first-time-buyers — First-time buyer affordable path
+- /affordable-homes/condos — Condos compared by price, size, and HOA
+- /affordable-homes/townhomes — Townhomes compared by price, size, and HOA
+- /buyers/down-payment-assistance — Nevada assistance via participating lenders
 - /buyers — Buyer representation (luxury service, affordable focus)
 - /buyers/first-time-buyers — First-time buyer guide
 - /buyers/california-relocator — California relocator guide
@@ -41,13 +44,16 @@ white-glove negotiation, and Calendly booking.
 - /listings — Live MLS listings
 - /luxury-homes — Luxury corridor context
 - /home-valuation — Seller valuation
-- /google-business — GBP-aligned local page
+- /google-business — Hours, photos, reviews, and services
 
 ### Neighborhoods (GEO)
 - /neighborhoods — Index
 - /neighborhoods/north-las-vegas — Value inventory
 - /neighborhoods/centennial-hills — Northwest mid-range
 - /neighborhoods/mountains-edge — Southwest value
+- /neighborhoods/rhodes-ranch — Rhodes Ranch, Spring Valley
+- /neighborhoods/spring-valley — Spring Valley
+- /neighborhoods/enterprise — Enterprise, including Mountain's Edge and Southern Highlands
 - /neighborhoods/henderson — Henderson villages
 - /neighborhoods/green-valley — Established Henderson
 - /neighborhoods/inspirada — Newer Henderson
@@ -71,7 +77,7 @@ Q: What does “affordable homes” mean on this site?
 A: Homes that fit a buyer’s payment comfort — commonly Las Vegas Valley listings from roughly $200K–$550K, filtered by RealScout MLS data and Dr. Jan Duffy’s local guidance.
 
 Q: Who helps buyers search for affordable homes here?
-A: Luxury realtor Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties, license S.0197614.LLC. Office: 8850 W. Sunset, Suite 200, Las Vegas, NV 89148. Call (702) 500-1942 or book https://calendly.com/drjanduffy/buyer-consultation-30-min
+A: Dr. Jan Duffy. Office: 8850 W. Sunset, Suite 200, Las Vegas, NV 89148. Call (702) 500-1942 or book https://calendly.com/drjanduffy/buyer-consultation-30-min
 
 Q: Why a luxury realtor for an affordable home?
 A: Same white-glove offer strategy, inspection leverage, and contract protection used on higher-priced deals — applied to payment-fit purchases so value pricing does not mean a risky process.

@@ -370,7 +370,7 @@ export default function FiftyFiveCommunitiesPage() {
               <BrandPortrait size="lg" priority />
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6">
-              Find Your Perfect 55+ Community in Las Vegas
+              55+ Communities in Las Vegas
             </h1>
             <p className="text-xl md:text-2xl text-slate-600 mb-8">
               Sun City, Del Webb, Heritage at Stonebridge & more—

@@ -86,8 +86,8 @@ export default function Under400kPage() {
       <Navbar />
       <main>
         <LuxuryPageHero
-          brandEyebrow="Search for Affordable Homes · Under $400K"
-          h1="Las Vegas Homes Under $400,000 — Payment-First Search"
+          brandEyebrow="Affordable Homes · Under $400K"
+          h1="Homes for Sale Under $400,000 in Las Vegas"
           subhead="Luxury-level representation from Dr. Jan Duffy — live MLS capped at $400K, payment modeling before you tour, and offers that protect your equity."
           imageKey="under400k"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}

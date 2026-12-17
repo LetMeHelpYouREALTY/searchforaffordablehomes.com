@@ -108,8 +108,8 @@ export default function AboutPage() {
       <Navbar />
       <main>
         <LuxuryPageHero
-          brandEyebrow="Search for Affordable Homes · About"
-          h1="Dr. Jan Duffy — Luxury Realtor for Affordable Homes"
+          brandEyebrow="Affordable Homes · About"
+          h1="Las Vegas Realtor Dr. Jan Duffy"
           subhead={`In real estate since 1983. ${agentStats.transactionsClosed}+ transactions and ${agentStats.volumeClosed} closed. Hyper-focused on helping buyers search for affordable homes without cutting corners on advocacy.`}
           imageKey="story"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
@@ -122,7 +122,7 @@ export default function AboutPage() {
         />
 
         <ContentImageSection
-          h2="Why Buyers Hire Dr. Jan to Search for Affordable Homes"
+          h2="Why Buyers Hire Dr. Jan for Affordable Homes"
           lead="Value-focused buyers still deserve white-glove representation. Dr. Jan treats every payment-fit purchase with the same offer discipline, disclosure review, and negotiation rigor used on luxury transactions."
           imageKey="story"
           blocks={[

@@ -28,13 +28,11 @@ export default function Footer() {
             <div className="mb-4">
               <BrandPortrait size="md" className="ring-offset-slate-900" />
             </div>
-            <h3 className="font-bold text-xl mb-1">Affordable Homes Las Vegas</h3>
-            <p className="text-slate-400 text-sm mb-4">
-              Dr. Jan Duffy, REALTOR®
-            </p>
+            <h3 className="font-bold text-xl mb-1">Affordable Homes</h3>
+            <p className="text-slate-400 text-sm mb-4">by Dr. Jan Duffy</p>
             <p className="text-slate-300 mb-4 text-sm">
-              Search for affordable homes in Las Vegas, Henderson, and
-              Summerlin. In real estate since 1983.
+              Affordable Homes in Las Vegas, Henderson, and Summerlin. In real
+              estate since 1983.
             </p>
             <div className="flex space-x-4">
               <a

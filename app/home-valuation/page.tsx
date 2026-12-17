@@ -110,7 +110,7 @@ export default function HomeValuationPage() {
               <BrandPortrait size="lg" priority />
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6">
-              What's Your Las Vegas Home Worth?
+              What's My Home Worth in Las Vegas?
             </h1>
             <p className="text-xl text-slate-600">
               Get a free, no-obligation home valuation from Dr. Jan Duffy.
@@ -177,7 +177,7 @@ export default function HomeValuationPage() {
               {/* Market Stats */}
               <div className="bg-blue-50 rounded-lg p-8">
                 <h3 className="font-bold text-slate-900 mb-4">
-                  Las Vegas Market | January 2026
+                  Las Vegas Home Prices
                 </h3>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="text-center">

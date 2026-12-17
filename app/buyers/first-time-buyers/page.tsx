@@ -87,8 +87,8 @@ export default function FirstTimeBuyersPage() {
       <Navbar />
       <main>
         <LuxuryPageHero
-          brandEyebrow="Search for Affordable Homes · First-Time Buyers"
-          h1="First-Time Home Buyers in Las Vegas — Luxury Guidance, Entry Pricing"
+          brandEyebrow="Affordable Homes · First-Time Buyers"
+          h1="First-Time Home Buyer Programs in Las Vegas"
           subhead="Dr. Jan Duffy pairs payment-first MLS search with white-glove negotiation so your first purchase closes clean—without guessing on down payment, incentives, or offer strategy."
           imageKey="heroAffordable"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}

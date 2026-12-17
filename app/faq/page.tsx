@@ -170,8 +170,8 @@ export default function FAQPage() {
       <Navbar />
       <main>
         <LuxuryPageHero
-          brandEyebrow="Search for Affordable Homes · FAQ"
-          h1="Affordable Homes FAQ with Luxury Realtor Answers"
+          brandEyebrow="Affordable Homes · FAQ"
+          h1="Las Vegas Home Buying Questions"
           subhead="Direct answers on payment-fit buying, selling, relocating, and working with Dr. Jan Duffy across Las Vegas, Henderson, and Summerlin."
           imageKey="services"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
@@ -185,7 +185,7 @@ export default function FAQPage() {
 
         <ContentImageSection
           h2="Why These Answers Focus on Payment Fit"
-          lead="Search for Affordable Homes is built around luxury-level representation aimed at homes you can actually close. Every FAQ below ties back to monthly payment comfort, offer strategy, and clear next steps."
+          lead="Affordable Homes is built around representation aimed at homes you can actually close. Every FAQ below ties back to monthly payment, offer strategy, and a clear next step."
           imageKey="mission"
           blocks={[
             {

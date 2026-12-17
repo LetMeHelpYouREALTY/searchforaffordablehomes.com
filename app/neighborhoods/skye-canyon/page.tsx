@@ -20,7 +20,7 @@ import SectionExtras from "@/components/brand/SectionExtras";
 import { CALENDLY } from "@/lib/calendly";
 
 export const metadata: Metadata = {
-  title: "Skye Canyon | Northwest Las Vegas",
+  title: "Skye Canyon Homes for Sale",
   description:
     "Find Skye Canyon homes with Dr. Jan Duffy. She specializes in this premier northwest community. Median price $550K. Call (702) 500-1942.",
   keywords: [
@@ -113,7 +113,7 @@ export default function SkyeCanyonPage() {
             <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
           <TopicPhoto compact src={PAGE_IMAGES.valleyMarket.src} alt={PAGE_IMAGES.valleyMarket.alt} />
               <h2 className="text-2xl font-bold mb-8 text-center">
-                Skye Canyon Real Estate Market | January 2026
+                Skye Canyon Home Prices
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div className="text-center">

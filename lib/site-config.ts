@@ -2,12 +2,11 @@
 // Berkshire Hathaway HomeServices Nevada Properties
 
 export const siteConfig = {
-  name: "Search for Affordable Homes",
+  name: "Affordable Homes by Dr. Jan Duffy",
   fullName: "Berkshire Hathaway HomeServices Nevada Properties",
-  tagline: "Affordable Homes · Luxury Realtor Service",
-  /** Full brand line for titles and OG */
-  brandLine:
-    "Search for Affordable Homes | Berkshire Hathaway HomeServices Nevada Properties",
+  tagline: "Affordable Homes",
+  /** Full brand line for titles and OG. Keyword first: Affordable Homes. */
+  brandLine: "Affordable Homes by Dr. Jan Duffy",
   brandName: "Berkshire Hathaway HomeServices",
   shortName: "BHHS",
   /** Prefer www — Vercel redirects apex → www; keep canonicals aligned. */

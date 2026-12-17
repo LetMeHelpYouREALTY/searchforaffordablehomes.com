@@ -29,7 +29,7 @@ type LuxuryPageHeroProps = {
  * RealScout office listings belong in the next section (OfficeListingsUnderHero).
  */
 export default function LuxuryPageHero({
-  brandEyebrow = "Search for Affordable Homes",
+  brandEyebrow = "Affordable Homes",
   h1,
   subhead,
   imageKey = "heroAffordable",

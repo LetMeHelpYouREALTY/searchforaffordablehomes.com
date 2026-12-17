@@ -40,7 +40,7 @@ export default function GeoLocalEntitySection({
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-5">
               <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-                NAP (matches GBP)
+                Office and phone
               </h3>
               <p className="mt-2 font-medium text-slate-900">
                 {businessInfo.name}
@@ -67,13 +67,13 @@ export default function GeoLocalEntitySection({
                   href="/google-business"
                   className="text-[#1e4fd6] hover:underline"
                 >
-                  Google Business Profile
+                  Hours, photos, and reviews
                 </Link>
               </p>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-5">
               <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-                Service area (GEO)
+                Areas we serve
               </h3>
               <ul className="mt-2 list-inside list-disc space-y-1 text-slate-700">
                 {serviceAreas.map((area) => (
@@ -81,7 +81,7 @@ export default function GeoLocalEntitySection({
                 ))}
               </ul>
               <p className="mt-4 text-sm text-slate-600">
-                Canonical page:{" "}
+                This page:{" "}
                 <a
                   href={pageUrl}
                   className="text-[#1e4fd6] hover:underline break-all"

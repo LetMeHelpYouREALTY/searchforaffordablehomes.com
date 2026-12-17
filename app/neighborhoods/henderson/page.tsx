@@ -14,7 +14,7 @@ import SectionExtras from "@/components/brand/SectionExtras";
 import { CALENDLY } from "@/lib/calendly";
 
 export const metadata: Metadata = {
-  title: "Henderson | Nevada Real Estate",
+  title: "Henderson Homes for Sale",
   description:
     "Find Henderson homes with Dr. Jan Duffy. She specializes in Henderson's master-planned communities. Median price $485K. Call (702) 500-1942.",
   keywords: [
@@ -124,7 +124,7 @@ export default function HendersonPage() {
             <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
           <TopicPhoto compact src={PAGE_IMAGES.valleyMarket.src} alt={PAGE_IMAGES.valleyMarket.alt} />
               <h2 className="text-2xl font-bold mb-8 text-center">
-                Henderson Real Estate Market | January 2026
+                Henderson Home Prices
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div className="text-center">

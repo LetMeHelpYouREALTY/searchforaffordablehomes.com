@@ -67,8 +67,8 @@ export default function ContactPage() {
       <Navbar />
       <main>
         <LuxuryPageHero
-          brandEyebrow="Search for Affordable Homes · Contact"
-          h1="Contact Dr. Jan Duffy to Find Your Affordable Home"
+          brandEyebrow="Affordable Homes · Contact"
+          h1="Contact a Las Vegas Realtor"
           subhead="Luxury realtor service for payment-fit MLS search across Las Vegas, Henderson, and Summerlin. Call, book Calendly, or visit the office."
           imageKey="story"
           primaryCalendlyUrl={CALENDLY.appointment}
@@ -84,7 +84,7 @@ export default function ContactPage() {
           <div className="container mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-2">
             <div>
               <h2 className="mb-4 font-serif text-3xl font-semibold text-slate-900">
-                Office NAP — Matches Google Business Profile
+                Office address and phone
               </h2>
               <p className="mb-6 text-lg text-slate-600">
                 {agentInfo.name}, {agentInfo.title}
@@ -104,7 +104,7 @@ export default function ContactPage() {
                 </li>
                 <li className="flex gap-3">
                   <Clock className="mt-1 h-5 w-5 text-[#1e4fd6]" />
-                  <span>By appointment · 7 days a week</span>
+                  <span>Open 8:00 AM–8:00 PM, every day</span>
                 </li>
               </ul>
 

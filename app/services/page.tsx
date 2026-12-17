@@ -127,8 +127,8 @@ export default function ServicesPage() {
       <Navbar />
       <main>
         <LuxuryPageHero
-          brandEyebrow="Search for Affordable Homes · Services"
-          h1="Realtor Services Built to Find Affordable Homes"
+          brandEyebrow="Affordable Homes · Services"
+          h1="Las Vegas Realtor for Affordable Homes"
           subhead="Dr. Jan Duffy delivers luxury realtor service with a hyper-focus on payment-fit MLS search, negotiation, and closing support across Las Vegas, Henderson, and Summerlin."
           imageKey="services"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}

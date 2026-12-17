@@ -86,9 +86,9 @@ export default function AffordableHomesPage() {
       <Navbar />
       <main>
         <LuxuryPageHero
-          brandEyebrow="Search for Affordable Homes"
-          h1="Affordable Homes in Las Vegas Without Cutting Corners"
-          subhead="Luxury-level representation from Dr. Jan Duffy — MLS access, payment planning, and negotiation that protects your equity from day one."
+          brandEyebrow="Affordable Homes by Dr. Jan Duffy"
+          h1="Affordable Homes in Las Vegas"
+          subhead="Homes for sale in Las Vegas, Henderson, and Summerlin. Dr. Jan Duffy helps first-time home buyers and buyers looking under $400,000. Call (702) 500-1942."
           imageKey="heroAffordable"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
           primaryCalendlyText="Book Buyer Consultation"
@@ -100,20 +100,20 @@ export default function AffordableHomesPage() {
         />
 
         <ContentImageSection
-          h2="How We Define Affordable Homes"
+          h2="What Affordable Homes in Las Vegas Means"
           lead="Affordable means payment fit. Sticker price alone can mislead when HOA, taxes, insurance, and rate stack up. Dr. Jan maps your monthly target to real MLS homes you can actually close."
           imageKey="houseDetail"
           blocks={[
             {
-              h3: "Payment first",
+              h3: "Monthly payment first",
               body: "We reverse-engineer list price from the payment you can sustain.",
             },
             {
-              h3: "MLS + off-market",
+              h3: "Homes for sale, including ones not listed yet",
               body: "Full RealScout access plus quiet opportunities when they appear.",
             },
             {
-              h3: "Corridor matching",
+              h3: "Las Vegas neighborhoods that fit",
               body: "Square footage, amenities, and commute times—not vague labels.",
             },
           ]}
@@ -199,6 +199,22 @@ export default function AffordableHomesPage() {
                 href: "/buyers/first-time-buyers",
                 label: "Full first-time buyer playbook",
               },
+              {
+                href: "/affordable-homes/condos",
+                label: "Las Vegas condos",
+              },
+              {
+                href: "/affordable-homes/townhomes",
+                label: "Las Vegas townhomes",
+              },
+              {
+                href: "/neighborhoods/rhodes-ranch",
+                label: "Rhodes Ranch Affordable Homes",
+              },
+              {
+                href: "/buyers/down-payment-assistance",
+                label: "Nevada down payment assistance",
+              },
             ].map((item) => (
               <li key={item.href}>
                 <Link
@@ -245,7 +261,7 @@ export default function AffordableHomesPage() {
                 className="mx-auto mb-4 ring-offset-[#1e4fd6]"
               />
               <h2 className="mb-3 font-serif text-3xl font-semibold">
-                Ready to Search for Affordable Homes?
+                Ready to find Affordable Homes?
               </h2>
               <p className="mb-6 text-blue-100">
                 Call or text {agentInfo.name} — {officeInfo.address.full}

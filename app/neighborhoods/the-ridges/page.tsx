@@ -14,7 +14,7 @@ import SectionExtras from "@/components/brand/SectionExtras";
 import { CALENDLY } from "@/lib/calendly";
 
 export const metadata: Metadata = {
-  title: "The Ridges | Las Vegas Luxury Real Estate",
+  title: "The Ridges Homes for Sale",
   description:
     "Find luxury homes in The Ridges with Dr. Jan Duffy. She specializes in Summerlin's most exclusive guard-gated community. Median price $2.5M. Call (702) 500-1942.",
   keywords: [
@@ -107,7 +107,7 @@ export default function TheRidgesPage() {
             <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
           <TopicPhoto compact src={PAGE_IMAGES.valleyMarket.src} alt={PAGE_IMAGES.valleyMarket.alt} />
               <h2 className="text-2xl font-bold mb-8 text-center">
-                The Ridges Luxury Market | January 2026
+                The Ridges Home Prices
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div className="text-center">

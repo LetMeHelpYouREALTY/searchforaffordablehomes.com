@@ -434,10 +434,10 @@ export const DOMAIN_CONFIGS: Record<string, DomainConfig> = {
     neighborhood: "Las Vegas",
     tagline: "Luxury Realtor for Affordable Homes in Las Vegas",
     description:
-      "Search for affordable homes in Las Vegas, Henderson, and Summerlin with Dr. Jan Duffy — luxury realtor service focused on payment-fit MLS search. Call (702) 500-1942.",
-    heroHeadline: "Luxury Representation for Affordable Homes",
+      "Affordable homes in Las Vegas, Henderson, and Summerlin. Homes for sale, first-time home buyer help, and homes under $400,000. Call (702) 500-1942.",
+    heroHeadline: "Affordable Homes in Las Vegas",
     heroSubheadline:
-      "Dr. Jan Duffy finds payment-fit Las Vegas homes with white-glove MLS search, negotiation, and due diligence — without the luxury price tag.",
+      "Homes for sale in Henderson, Summerlin, and southwest Las Vegas. First-time home buyers and buyers looking under $400,000 can call Dr. Jan Duffy at (702) 500-1942.",
     keywords: [
       "affordable homes",
       "affordable homes Las Vegas",
@@ -451,9 +451,9 @@ export const DOMAIN_CONFIGS: Record<string, DomainConfig> = {
     pageType: "search",
     realscoutAgentId: REALSCOUT_AGENT_ID,
     ctaBadge: "Affordable Homes · Luxury Service",
-    ctaHeadline: "Find Affordable Homes with Luxury-Level Advocacy",
+    ctaHeadline: "Find Affordable Homes in Las Vegas",
     ctaSubheadline:
-      "Tell Dr. Jan your payment comfort zone — she matches live MLS inventory across Las Vegas and Henderson.",
+      "Tell Dr. Jan the monthly payment you can afford. She will show homes for sale in Las Vegas and Henderson.",
   },
   "searchforhomesinhenderson.com": {
     domain: "searchforhomesinhenderson.com",
@@ -693,10 +693,10 @@ export const DEFAULT_CONFIG: DomainConfig = {
   neighborhood: "Las Vegas",
   tagline: "Luxury Realtor for Affordable Homes in Las Vegas",
   description:
-    "Search for affordable homes in Las Vegas, Henderson, and Summerlin with Dr. Jan Duffy, REALTOR®. Luxury-level advocacy for value-focused buyers. Call (702) 500-1942.",
-  heroHeadline: "Luxury Representation for Affordable Homes",
+    "Affordable homes in Las Vegas, Henderson, and Summerlin. Homes for sale, first-time home buyer help, and homes under $400,000. Call (702) 500-1942.",
+  heroHeadline: "Affordable Homes in Las Vegas",
   heroSubheadline:
-    "Dr. Jan Duffy — in real estate since 1983 — helps buyers search for affordable homes with white-glove MLS advocacy.",
+    "Homes for sale in Henderson, Summerlin, and southwest Las Vegas. First-time home buyers and buyers looking under $400,000 can call Dr. Jan Duffy at (702) 500-1942.",
   keywords: [
     "affordable homes",
     "affordable homes Las Vegas",

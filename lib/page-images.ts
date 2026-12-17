@@ -35,7 +35,7 @@ export const PAGE_IMAGES = {
   },
   portrait: {
     src: "/images/agent/dr-jan-duffy-portrait.png",
-    alt: "Dr. Jan Duffy, REALTOR® — Search for Affordable Homes Las Vegas",
+    alt: "Dr. Jan Duffy, REALTOR® — Affordable Homes Las Vegas",
   },
   summerlin: {
     src: "/images/places/summerlin-red-rock.jpg",

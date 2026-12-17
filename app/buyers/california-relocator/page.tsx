@@ -90,8 +90,8 @@ export default function CaliforniaRelocatorPage() {
       <Navbar />
       <main>
         <LuxuryPageHero
-          brandEyebrow="Search for Affordable Homes · California Relocators"
-          h1="California to Las Vegas Relocation — Stretch Equity Into More Home"
+          brandEyebrow="Affordable Homes · California Relocators"
+          h1="Moving from California to Las Vegas"
           subhead="Zero state income tax and typically lower purchase prices mean your California equity can buy more square footage. Dr. Jan Duffy runs a payment-first MLS search with luxury-level negotiation."
           imageKey="relocationView"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}

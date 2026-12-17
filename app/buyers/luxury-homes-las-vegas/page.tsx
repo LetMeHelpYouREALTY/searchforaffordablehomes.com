@@ -40,7 +40,7 @@ const faqs = [
   {
     question: "Is this site only for luxury buyers?",
     answer:
-      "No. Search for Affordable Homes is the primary focus. Luxury inventory is an optional path when budget allows. Dr. Jan Duffy represents both with the same white-glove process and always connects buyers back to payment-fit MLS search.",
+      "No. Affordable Homes is the primary focus. Luxury inventory is an optional path when the payment allows. Dr. Jan Duffy represents both with the same process and connects buyers back to a payment-fit MLS search.",
   },
   {
     question: "What price bands count as luxury in Las Vegas?",
@@ -63,7 +63,7 @@ const pageSchemas = combineSchemas(
   generateWebPageSchema({
     name: "Luxury Homes Las Vegas — Optional Path",
     description:
-      "Luxury homes in Las Vegas framed as an optional path alongside Search for Affordable Homes with Dr. Jan Duffy.",
+      "Luxury homes in Las Vegas framed as an optional path alongside Affordable Homes with Dr. Jan Duffy.",
     url: "/buyers/luxury-homes-las-vegas",
   }),
   generateBreadcrumbSchema([
@@ -90,8 +90,8 @@ export default function LuxuryHomesLasVegasPage() {
       <Navbar />
       <main>
         <LuxuryPageHero
-          brandEyebrow="Search for Affordable Homes · Optional Luxury Path"
-          h1="Luxury Homes in Las Vegas — Optional Path, Same Realtor Who Finds Affordable Homes"
+          brandEyebrow="Affordable Homes · Optional Luxury Path"
+          h1="Luxury Homes for Sale in Las Vegas"
           subhead="Dr. Jan Duffy’s dual expertise: start with payment-fit affordable search, then evaluate luxury inventory only when equity and cash flow support it."
           imageKey="heroLuxuryService"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
@@ -107,7 +107,7 @@ export default function LuxuryHomesLasVegasPage() {
 
         <ContentImageSection
           h2="Affordable First — Luxury When It Fits"
-          lead="This page exists for buyers who want to see higher bands without losing the site’s core promise: Search for Affordable Homes. Dr. Jan runs payment math first, then opens optional luxury corridors only when the numbers work."
+          lead="This page is for buyers who want to see higher bands without losing the core promise: Affordable Homes. Dr. Jan runs the payment math first, then opens a luxury corridor only when the numbers work."
           imageKey="luxuryKitchen"
           blocks={[
             {

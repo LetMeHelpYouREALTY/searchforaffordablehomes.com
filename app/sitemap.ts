@@ -25,6 +25,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
     },
     {
+      url: `${baseUrl}/affordable-homes/condos`,
+      priority: 0.9,
+      changeFrequency: "weekly" as const,
+    },
+    {
+      url: `${baseUrl}/affordable-homes/townhomes`,
+      priority: 0.9,
+      changeFrequency: "weekly" as const,
+    },
+    {
       url: `${baseUrl}/about`,
       priority: 0.9,
       changeFrequency: "monthly" as const,
@@ -133,6 +143,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${baseUrl}/buyers/luxury-homes-las-vegas`,
       priority: 0.7,
+      changeFrequency: "monthly" as const,
+    },
+    {
+      url: `${baseUrl}/buyers/down-payment-assistance`,
+      priority: 0.9,
       changeFrequency: "monthly" as const,
     },
   ];
@@ -251,6 +266,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/neighborhoods/mountains-edge`,
+      priority: 0.85,
+      changeFrequency: "weekly" as const,
+    },
+    {
+      url: `${baseUrl}/neighborhoods/rhodes-ranch`,
+      priority: 0.9,
+      changeFrequency: "weekly" as const,
+    },
+    {
+      url: `${baseUrl}/neighborhoods/spring-valley`,
+      priority: 0.85,
+      changeFrequency: "weekly" as const,
+    },
+    {
+      url: `${baseUrl}/neighborhoods/enterprise`,
       priority: 0.85,
       changeFrequency: "weekly" as const,
     },

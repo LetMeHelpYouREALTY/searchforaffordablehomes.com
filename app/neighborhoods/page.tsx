@@ -21,7 +21,7 @@ import {
 } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Las Vegas Neighborhoods | Affordable Homes & Luxury Corridors",
+  title: "Las Vegas Neighborhoods | Homes for Sale",
   description:
     "Compare Las Vegas and Henderson neighborhoods by price band, square footage, parks, golf, and commute. Luxury realtor Dr. Jan Duffy. Call (702) 500-1942.",
   keywords: [
@@ -174,6 +174,36 @@ const neighborhoods = [
     ],
     note: "Southwest value corridor for affordable homes",
   },
+  {
+    name: "Rhodes Ranch",
+    slug: "rhodes-ranch",
+    medianPrice: "Live MLS",
+    priceChange: "",
+    description:
+      "Spring Valley master-planned community in southwest Las Vegas. Compare price, square footage, and HOA dues before you tour.",
+    highlights: ["Spring Valley", "HOA comparison", "Southwest Las Vegas"],
+    note: "Named on the Affordable Homes profile",
+  },
+  {
+    name: "Spring Valley",
+    slug: "spring-valley",
+    medianPrice: "Live MLS",
+    priceChange: "",
+    description:
+      "Southwest Las Vegas area that includes Rhodes Ranch. Condos, townhomes, and single-family homes sorted by payment.",
+    highlights: ["Rhodes Ranch", "Condos", "Townhomes"],
+    note: "Southwest search area",
+  },
+  {
+    name: "Enterprise",
+    slug: "enterprise",
+    medianPrice: "Live MLS",
+    priceChange: "",
+    description:
+      "Unincorporated southwest community that includes Mountain's Edge and Southern Highlands. Payments are not the same in both.",
+    highlights: ["Mountain's Edge", "Southern Highlands", "Clark County"],
+    note: "Two communities, two payment bands",
+  },
 ];
 
 const faqs = [
@@ -220,8 +250,8 @@ export default function NeighborhoodsPage() {
       <Navbar />
       <main>
         <LuxuryPageHero
-          brandEyebrow="Search for Affordable Homes · Neighborhoods"
-          h1="Las Vegas Neighborhoods for Affordable Homes—and Luxury Corridors"
+          brandEyebrow="Affordable Homes · Neighborhoods"
+          h1="Las Vegas Neighborhoods with Homes for Sale"
           subhead="Dr. Jan Duffy maps payment-fit inventory to square footage, parks, golf, and commute times across Las Vegas, Henderson, and Summerlin."
           imageKey="heroNeighborhood"
           primaryCalendlyUrl={CALENDLY.buyerConsultation}
@@ -290,7 +320,9 @@ export default function NeighborhoodsPage() {
                         {neighborhood.medianPrice}
                       </div>
                       <div className="text-sm text-slate-500">
-                        {neighborhood.priceChange} YoY
+                        {neighborhood.priceChange
+                          ? `${neighborhood.priceChange} YoY`
+                          : "Ask for a current comp"}
                       </div>
                     </div>
                   </div>
@@ -315,7 +347,7 @@ export default function NeighborhoodsPage() {
 
         <ContentImageSection
           h2="Value Corridors vs. Luxury Addresses"
-          lead="Search for Affordable Homes focuses on payment-fit MLS search. The same luxury process covers The Ridges, Southern Highlands, and MacDonald Highlands when your goals move up-market."
+          lead="Affordable Homes is a payment-fit MLS search. The same process covers The Ridges, Southern Highlands, and MacDonald Highlands when the payment moves up."
           imageKey="southernHighlands"
           imageSide="right"
           tone="dark"

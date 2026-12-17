@@ -94,9 +94,9 @@ export function generateRealEstateAgentSchema() {
     "@id": `${BASE_URL}#business`,
     name: businessInfo.name,
     alternateName: [
-      "Search for Affordable Homes",
+      "Affordable Homes",
+      "Affordable Homes by Dr. Jan Duffy",
       "Dr. Jan Duffy",
-      "Berkshire Hathaway HomeServices Nevada Properties",
     ],
     url: BASE_URL,
     logo: `${BASE_URL}/images/agent/dr-jan-duffy-portrait.png`,
@@ -120,7 +120,7 @@ export function generateRealEstateAgentSchema() {
     brand: {
       "@type": "Brand",
       "@id": `${BASE_URL}#agent`,
-      name: "Search for Affordable Homes",
+      name: "Affordable Homes",
       logo: `${BASE_URL}/images/agent/dr-jan-duffy-portrait.png`,
     },
     priceRange: "$385K - $10M+",
