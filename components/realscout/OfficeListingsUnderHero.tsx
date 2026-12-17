@@ -14,7 +14,7 @@ type OfficeListingsUnderHeroProps = {
  */
 export default function OfficeListingsUnderHero({
   title = "Office Listings",
-  subtitle = "Photos and details from Berkshire Hathaway HomeServices Nevada Properties listings currently for sale.",
+  subtitle = "Photos and details from listings currently for sale.",
   priceMin,
   priceMax,
 }: OfficeListingsUnderHeroProps) {

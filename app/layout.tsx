@@ -134,10 +134,9 @@ export default function RootLayout({
         />
         <Analytics />
 
-        {/* RealScout — load once globally (em.realscout.com + www.realscout.com in CSP) */}
+        {/* RealScout — load once globally. The .js path 403s; the UMD build is the file that defines the widgets. */}
         <Script
-          src="https://em.realscout.com/widgets/realscout-web-components.js"
-          type="module"
+          src="https://em.realscout.com/widgets/realscout-web-components.umd.js"
           strategy="afterInteractive"
         />
 
