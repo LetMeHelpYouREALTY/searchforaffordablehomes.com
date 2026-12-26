@@ -147,7 +147,7 @@ const faqs = [
   {
     question: "How long do luxury homes take to sell in Las Vegas?",
     answer:
-      "Luxury inventory often averages longer than the overall market—commonly around 45 days—though correctly priced exceptional properties can move faster. Pricing and marketing strategy matter at this level.",
+      "Luxury inventory often takes longer to sell than the overall market, though correctly priced exceptional properties can move faster. Pricing and marketing strategy matter at this level.",
   },
   {
     question: "Can I sell my luxury home privately without a public listing?",

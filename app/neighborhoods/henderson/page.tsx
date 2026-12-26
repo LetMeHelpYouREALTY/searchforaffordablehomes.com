@@ -16,7 +16,7 @@ import { CALENDLY } from "@/lib/calendly";
 export const metadata: Metadata = {
   title: "Henderson Homes for Sale",
   description:
-    "Find Henderson homes with Dr. Jan Duffy. She specializes in Henderson's master-planned communities. Median price $485K. Call (702) 500-1942.",
+    "Find Henderson homes with Dr. Jan Duffy. She specializes in Henderson's master-planned communities. Call (702) 500-1942.",
   keywords: [
     "Henderson homes for sale",
     "Henderson real estate agent",
@@ -47,7 +47,7 @@ const faqSchema = {
       name: "What is the current median home price in Henderson?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "As of January 2026, Henderson's median home price is $485,000, up 5.1% from last year. Prices range from $350,000 for condos to over $2 million in luxury communities like MacDonald Highlands.",
+        text: "In November 2026, the median sale price in Henderson was $472,375, down 6.5% from a year earlier, with 238 homes sold (Source: Rechat market data, November 2026, all residential). Homes run from condos to luxury properties in communities like MacDonald Highlands.",
       },
     },
     {
@@ -124,37 +124,28 @@ export default function HendersonPage() {
             <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
           <TopicPhoto compact src={PAGE_IMAGES.valleyMarket.src} alt={PAGE_IMAGES.valleyMarket.alt} />
               <h2 className="text-2xl font-bold mb-8 text-center">
-                Henderson Home Prices
-              </h2>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-400 mb-1">
-                    $485,000
-                  </div>
-                  <div className="text-slate-300 text-sm">
-                    Median Home Price
-                  </div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-green-400 mb-1">
-                    24 Days
-                  </div>
-                  <div className="text-slate-300 text-sm">
-                    Avg. Days on Market
-                  </div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold mb-1">1,280</div>
-                  <div className="text-slate-300 text-sm">Active Listings</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-green-400 mb-1">
-                    +5.1%
-                  </div>
-                  <div className="text-slate-300 text-sm">YoY Appreciation</div>
-                </div>
+              Henderson Real Estate Market | November 2026
+            </h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-400 mb-1">$472,375</div>
+                <div className="text-slate-300 text-sm">Median Sale Price</div>
               </div>
-            </section>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-400 mb-1">37</div>
+                <div className="text-slate-300 text-sm">Days on Market</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-400 mb-1">2,089</div>
+                <div className="text-slate-300 text-sm">Homes Listed for Sale</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-400 mb-1">-6.5%</div>
+                <div className="text-slate-300 text-sm">Median Price vs. a Year Ago</div>
+              </div>
+            </div>
+            <p className="text-center text-slate-400 text-xs mt-6">City of Henderson, all residential · Source: Rechat market data, November 2026</p>
+          </section>
 
             {/* Main Content */}
             <section className="mb-16 max-w-5xl mx-auto">
@@ -434,15 +425,8 @@ export default function HendersonPage() {
                 </div>
 
                 <p className="mt-8">
-                  With <strong>1,280 active listings</strong> and homes
-                  averaging just <strong>24 days on market</strong>, Henderson's
-                  real estate market moves quickly. The median price of{" "}
-                  <strong>$485,000</strong> offers excellent value compared to
-                  similar communities in California, Arizona, or Colorado.
-                  First-time buyers find attainable options starting in the
-                  $350,000s, while luxury buyers can explore properties
-                  exceeding $2 million in guard-gated communities.
-                </p>
+                In November 2026, Henderson had 2,089 homes listed for sale, and homes that sold spent about 37 days on market. The median sale price was $472,375, down 6.5% from a year earlier (Source: Rechat market data, November 2026, all residential). Buyers can choose from condos and townhomes up to luxury homes in guard-gated communities.
+              </p>
                 <p>
                   Choosing Dr. Jan Duffy for your Henderson home search means
                   working with agents who understand the subtle differences
@@ -484,11 +468,8 @@ export default function HendersonPage() {
                     What is the current median home price in Henderson?
                   </h3>
                   <p className="text-slate-600">
-                    As of January 2026, Henderson's median home price is
-                    $485,000, up 5.1% from last year. Prices range from $350,000
-                    for condos to over $2 million in luxury communities like
-                    MacDonald Highlands.
-                  </p>
+                  In November 2026, the median sale price in Henderson was $472,375, down 6.5% from a year earlier, with 238 homes sold (Source: Rechat market data, November 2026, all residential). Homes run from condos to luxury properties in communities like MacDonald Highlands.
+                </p>
                 </div>
                 <div className="bg-white border border-slate-200 rounded-lg p-6">
                   <h3 className="font-bold text-slate-900 mb-2">
@@ -546,7 +527,7 @@ export default function HendersonPage() {
             </section>
           </div>
           <div className="text-center text-sm text-slate-500 mt-8">
-            Last Updated: January 2026
+            Last Updated: December 26, 2026
           </div>
         </div>
       </main>

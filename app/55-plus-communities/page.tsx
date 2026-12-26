@@ -89,7 +89,7 @@ const faqSchema = {
       name: "Are 55+ communities a good investment?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, Las Vegas 55+ communities have shown strong appreciation due to limited supply and growing demand from retiring Baby Boomers. Sun City Summerlin homes have appreciated 40%+ over 5 years. The lifestyle amenities also make properties easier to sell.",
+        text: "Yes, Las Vegas 55+ communities draw steady demand from retiring Baby Boomers, and the lifestyle amenities also make properties easier to sell. In November 2026, 38 homes sold in ZIP 89134, the Sun City Summerlin area, at a median sale price of $444,944, down 12.8% from a year earlier (Source: Rechat market data, November 2026).",
       },
     },
     {
@@ -405,15 +405,14 @@ export default function FiftyFiveCommunitiesPage() {
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
           <TopicPhoto compact src={PAGE_IMAGES.valleyMarket.src} alt={PAGE_IMAGES.valleyMarket.alt} />
             <h2 className="text-2xl font-bold mb-8 text-center">
-              Las Vegas 55+ Market Overview | January 2026
+              Las Vegas 55+ Market Overview | November 2026
             </h2>
+            <p className="text-center text-slate-400 text-xs -mt-6 mb-8">Median and homes sold: ZIP 89134 (Sun City Summerlin area, includes other homes), all residential · Source: Rechat market data, November 2026. Price and HOA ranges are general guides.</p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               <div className="text-center">
-                <div className="text-3xl font-bold text-amber-400 mb-1">
-                  25,000+
-                </div>
+                <div className="text-3xl font-bold text-amber-400 mb-1">$444,944</div>
                 <div className="text-slate-300 text-sm">
-                  55+ Homes Available
+                  Median Sale Price, ZIP 89134
                 </div>
               </div>
               <div className="text-center">
@@ -427,10 +426,8 @@ export default function FiftyFiveCommunitiesPage() {
                 <div className="text-slate-300 text-sm">Monthly HOA Range</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-green-400 mb-1">
-                  +5.8%
-                </div>
-                <div className="text-slate-300 text-sm">YoY Appreciation</div>
+                <div className="text-3xl font-bold text-green-400 mb-1">38</div>
+                <div className="text-slate-300 text-sm">Homes Sold in November, ZIP 89134</div>
               </div>
             </div>
           </section>
@@ -915,7 +912,7 @@ export default function FiftyFiveCommunitiesPage() {
           </section>
         </div>
         <div className="text-center text-sm text-slate-500 mt-8">
-          Last Updated: January 2026
+          Last Updated: December 26, 2026
         </div>
       </main>
       <div className="container mx-auto px-4">

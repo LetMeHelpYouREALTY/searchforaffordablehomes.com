@@ -37,8 +37,8 @@ const neighborhoods = [
   {
     name: "Summerlin",
     slug: "summerlin",
-    medianPrice: "$625,000",
-    priceChange: "+6.8%",
+    medianPrice: "$730,000",
+    priceChange: "Median sale, ZIP 89138 · Rechat, Nov 2026",
     description:
       "Master-planned community with 150+ parks, trail networks, Red Rock Canyon proximity, and Downtown Summerlin retail.",
     highlights: [
@@ -52,8 +52,8 @@ const neighborhoods = [
   {
     name: "Henderson",
     slug: "henderson",
-    medianPrice: "$485,000",
-    priceChange: "+5.1%",
+    medianPrice: "$472,375",
+    priceChange: "Median sale, Henderson · Rechat, Nov 2026",
     description:
       "Nevada’s second-largest city with master-planned villages, Lake Las Vegas, Green Valley retail, and varied square-footage inventory.",
     highlights: [
@@ -67,8 +67,8 @@ const neighborhoods = [
   {
     name: "Green Valley",
     slug: "green-valley",
-    medianPrice: "$520,000",
-    priceChange: "+4.8%",
+    medianPrice: "$407,500",
+    priceChange: "Median sale, ZIP 89074 · Rechat, Nov 2026",
     description:
       "Established Henderson corridor with mature landscaping, golf courses, walking trails, and The District at Green Valley Ranch.",
     highlights: [
@@ -82,8 +82,8 @@ const neighborhoods = [
   {
     name: "The Ridges",
     slug: "the-ridges",
-    medianPrice: "$2,500,000",
-    priceChange: "+8.5%",
+    medianPrice: "Ask for comps",
+    priceChange: "5 sold in Nov 2026, too few for a median · Rechat",
     description:
       "Guard-gated Summerlin community with custom estates, Bear’s Best Golf Club, and Strip or Red Rock view corridors.",
     highlights: [
@@ -97,8 +97,8 @@ const neighborhoods = [
   {
     name: "Southern Highlands",
     slug: "southern-highlands",
-    medianPrice: "$750,000",
-    priceChange: "+7.2%",
+    medianPrice: "$497,450",
+    priceChange: "Median sale, ZIP 89141 · Rechat, Nov 2026",
     description:
       "Master-planned community with championship golf, mountain views, and guard-gated villages across multiple price bands.",
     highlights: [
@@ -112,8 +112,8 @@ const neighborhoods = [
   {
     name: "North Las Vegas",
     slug: "north-las-vegas",
-    medianPrice: "$385,000",
-    priceChange: "+3.2%",
+    medianPrice: "$408,000",
+    priceChange: "Median sale, North Las Vegas · Rechat, Nov 2026",
     description:
       "Strong entry-price and new-construction inventory with growing retail corridors and larger lot options in select villages.",
     highlights: ["New Construction", "Entry Price Bands", "Larger Lot Options"],
@@ -122,8 +122,8 @@ const neighborhoods = [
   {
     name: "Skye Canyon",
     slug: "skye-canyon",
-    medianPrice: "$550,000",
-    priceChange: "+5.5%",
+    medianPrice: "$532,000",
+    priceChange: "Median sale, ZIP 89166 · Rechat, Nov 2026",
     description:
       "Northwest master-planned community with mountain views, Skye Center amenities, and newer square-footage floor plans.",
     highlights: [
@@ -137,8 +137,8 @@ const neighborhoods = [
   {
     name: "Centennial Hills",
     slug: "centennial-hills",
-    medianPrice: "$495,000",
-    priceChange: "+4.8%",
+    medianPrice: "$564,888",
+    priceChange: "Median sale, ZIP 89149 · Rechat, Nov 2026",
     description:
       "Northwest Las Vegas corridor with mountain proximity, parks, and mid-range pricing relative to Summerlin proper.",
     highlights: ["Mountain Access", "Parks", "Shopping Corridors"],
@@ -147,8 +147,8 @@ const neighborhoods = [
   {
     name: "Inspirada",
     slug: "inspirada",
-    medianPrice: "$525,000",
-    priceChange: "+5.0%",
+    medianPrice: "$478,250",
+    priceChange: "Median sale, ZIP 89044 · Rechat, Nov 2026",
     description:
       "Henderson master-planned community with resort-style pools, walking trails, and newer construction floor plans.",
     highlights: [
@@ -162,8 +162,8 @@ const neighborhoods = [
   {
     name: "Mountain's Edge",
     slug: "mountains-edge",
-    medianPrice: "$475,000",
-    priceChange: "+4.5%",
+    medianPrice: "$469,750",
+    priceChange: "Median sale, ZIP 89178 · Rechat, Nov 2026",
     description:
       "Southwest Las Vegas master-planned community with mountain views, parks, and payment-friendly single-family options.",
     highlights: [
@@ -321,7 +321,7 @@ export default function NeighborhoodsPage() {
                       </div>
                       <div className="text-sm text-slate-500">
                         {neighborhood.priceChange
-                          ? `${neighborhood.priceChange} YoY`
+                          ? neighborhood.priceChange
                           : "Ask for a current comp"}
                       </div>
                     </div>

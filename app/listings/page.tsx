@@ -255,7 +255,7 @@ export default function ListingsPage() {
                       {search.name}
                     </h3>
                     <span className="text-sm text-slate-500">
-                      {search.count} listings
+                      See current listings
                     </span>
                   </div>
                   <ArrowRight className="h-5 w-5 text-slate-400" />
@@ -284,7 +284,7 @@ export default function ListingsPage() {
                 <div>
                   <h3 className="font-semibold text-white">{price.range}</h3>
                   <p className="text-sm text-white/75">
-                    {price.description} · {price.count} homes
+                    {price.description} · Browse homes
                   </p>
                 </div>
               </li>
@@ -318,13 +318,13 @@ export default function ListingsPage() {
                   </p>
                   <div className="flex justify-between text-sm text-slate-500">
                     <span>
-                      Median:{" "}
+                      Median sale:{" "}
                       <strong className="text-slate-900">
                         {neighborhood.medianPrice}
                       </strong>
                     </span>
                     <span>
-                      DOM:{" "}
+                      Days on market:{" "}
                       <strong className="text-slate-900">
                         {neighborhood.daysOnMarket} days
                       </strong>

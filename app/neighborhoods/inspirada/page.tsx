@@ -22,7 +22,7 @@ import { CALENDLY } from "@/lib/calendly";
 export const metadata: Metadata = {
   title: "Inspirada Homes for Sale",
   description:
-    "Find Inspirada homes with Dr. Jan Duffy. She specializes in Henderson's resort-style community. Median price $525K. Call (702) 500-1942.",
+    "Find Inspirada homes with Dr. Jan Duffy. She specializes in Henderson's resort-style community. Call (702) 500-1942.",
   keywords: [
     "Inspirada homes for sale",
     "Inspirada Henderson",
@@ -40,7 +40,7 @@ const faqSchema = {
       name: "What is the current median home price in Inspirada?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "As of January 2026, Inspirada's median home price is $525,000, up 5.0% year-over-year. New construction ranges from $450,000 to $750,000, while resales offer additional options with established landscaping.",
+        text: "In November 2026, the median sale price in ZIP 89044, which includes Inspirada and nearby communities, was $478,250, down 17.2% from a year earlier, with 28 homes sold (Source: Rechat market data, November 2026, all residential). Small areas can swing a lot from month to month. Buyers can choose new construction or resales with finished landscaping.",
       },
     },
     {
@@ -64,7 +64,7 @@ const faqSchema = {
       name: "Is Inspirada a good investment?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Inspirada has shown strong appreciation as one of Las Vegas's top-selling master-planned communities. The combination of resort amenities, Henderson location, and continued development suggests ongoing demand and value growth.",
+        text: "Inspirada draws buyers with resort-style amenities and its Henderson location. In November 2026, the median sale price in ZIP 89044, which includes Inspirada, was $478,250, down 17.2% from a year earlier (Source: Rechat market data, November 2026). Ask Dr. Jan how recent sales compare before you buy.",
       },
     },
   ],
@@ -113,37 +113,28 @@ export default function InspiradaPage() {
             <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
           <TopicPhoto compact src={PAGE_IMAGES.valleyMarket.src} alt={PAGE_IMAGES.valleyMarket.alt} />
               <h2 className="text-2xl font-bold mb-8 text-center">
-                Inspirada Home Prices
-              </h2>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-400 mb-1">
-                    $525,000
-                  </div>
-                  <div className="text-slate-300 text-sm">
-                    Median Home Price
-                  </div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-green-400 mb-1">
-                    23 Days
-                  </div>
-                  <div className="text-slate-300 text-sm">
-                    Avg. Days on Market
-                  </div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold mb-1">98</div>
-                  <div className="text-slate-300 text-sm">Active Listings</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-green-400 mb-1">
-                    +5.0%
-                  </div>
-                  <div className="text-slate-300 text-sm">YoY Appreciation</div>
-                </div>
+              Inspirada Area (ZIP 89044) | November 2026
+            </h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-400 mb-1">$478,250</div>
+                <div className="text-slate-300 text-sm">Median Sale Price</div>
               </div>
-            </section>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-400 mb-1">37</div>
+                <div className="text-slate-300 text-sm">Days on Market</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-400 mb-1">248</div>
+                <div className="text-slate-300 text-sm">Homes Listed for Sale</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-400 mb-1">28</div>
+                <div className="text-slate-300 text-sm">Homes Sold in November</div>
+              </div>
+            </div>
+            <p className="text-center text-slate-400 text-xs mt-6">ZIP 89044 includes Inspirada and nearby communities. All residential · Source: Rechat market data, November 2026 · Small areas swing month to month</p>
+          </section>
 
             {/* Main Content */}
             <section className="mb-16 max-w-5xl mx-auto">
@@ -395,16 +386,8 @@ export default function InspiradaPage() {
                 </div>
 
                 <p className="mt-8">
-                  The current Inspirada market shows{" "}
-                  <strong>98 active listings</strong> with homes averaging{" "}
-                  <strong>23 days on market</strong>—reflecting strong demand
-                  for this sought-after community. The median price of{" "}
-                  <strong>$525,000</strong> represents solid 5.0% year-over-year
-                  appreciation. New construction from builders like Toll
-                  Brothers, Lennar, and Beazer ranges from $450,000 to $750,000,
-                  while resales with established yards and upgraded features
-                  offer compelling alternatives.
-                </p>
+                In November 2026, ZIP 89044, which includes Inspirada, had 248 homes listed for sale, and homes that sold spent about 37 days on market. The median sale price was $478,250 (Source: Rechat market data, November 2026, all residential). New construction from builders like Toll Brothers, Lennar, and Beazer competes with resales that have finished yards and upgraded features.
+              </p>
                 <p>
                   Choosing Dr. Jan Duffy for your Inspirada purchase means
                   working with agents who understand the community's various
@@ -447,11 +430,8 @@ export default function InspiradaPage() {
                     What is the current median home price in Inspirada?
                   </h3>
                   <p className="text-slate-600">
-                    As of January 2026, Inspirada's median home price is
-                    $525,000, up 5.0% year-over-year. New construction ranges
-                    from $450,000 to $750,000, while resales offer additional
-                    options with established landscaping.
-                  </p>
+                  In November 2026, the median sale price in ZIP 89044, which includes Inspirada and nearby communities, was $478,250, down 17.2% from a year earlier, with 28 homes sold (Source: Rechat market data, November 2026, all residential). Small areas can swing a lot from month to month. Buyers can choose new construction or resales with finished landscaping.
+                </p>
                 </div>
                 <div className="bg-white border border-slate-200 rounded-lg p-6">
                   <h3 className="font-bold text-slate-900 mb-2">
@@ -481,12 +461,8 @@ export default function InspiradaPage() {
                     Is Inspirada a good investment?
                   </h3>
                   <p className="text-slate-600">
-                    Inspirada has shown strong appreciation as one of Las
-                    Vegas's top-selling master-planned communities. The
-                    combination of resort amenities, Henderson location, and
-                    continued development suggests ongoing demand and value
-                    growth.
-                  </p>
+                  Inspirada draws buyers with resort-style amenities and its Henderson location. In November 2026, the median sale price in ZIP 89044, which includes Inspirada, was $478,250, down 17.2% from a year earlier (Source: Rechat market data, November 2026). Ask Dr. Jan how recent sales compare before you buy.
+                </p>
                 </div>
               </div>
             </section>
@@ -511,7 +487,7 @@ export default function InspiradaPage() {
             </section>
           </div>
           <div className="text-center text-sm text-slate-500 mt-8">
-            Last Updated: January 2026
+            Last Updated: December 26, 2026
           </div>
         </div>
       </main>

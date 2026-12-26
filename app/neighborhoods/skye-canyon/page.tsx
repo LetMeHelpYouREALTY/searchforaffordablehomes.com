@@ -22,7 +22,7 @@ import { CALENDLY } from "@/lib/calendly";
 export const metadata: Metadata = {
   title: "Skye Canyon Homes for Sale",
   description:
-    "Find Skye Canyon homes with Dr. Jan Duffy. She specializes in this premier northwest community. Median price $550K. Call (702) 500-1942.",
+    "Find Skye Canyon homes with Dr. Jan Duffy. She specializes in this premier northwest community. Call (702) 500-1942.",
   keywords: [
     "Skye Canyon homes for sale",
     "Skye Canyon Las Vegas",
@@ -40,7 +40,7 @@ const faqSchema = {
       name: "What is the current median home price in Skye Canyon?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "As of January 2026, Skye Canyon's median home price is $550,000, up 5.5% year-over-year. New construction ranges from $450,000 to $800,000, while resales offer additional options across all price points.",
+        text: "In November 2026, the median sale price in ZIP 89166, which includes Skye Canyon, was $532,000, up 6.4% from a year earlier, with 30 homes sold (Source: Rechat market data, November 2026, all residential). Buyers can choose new construction or resales across a range of prices.",
       },
     },
     {
@@ -113,37 +113,28 @@ export default function SkyeCanyonPage() {
             <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
           <TopicPhoto compact src={PAGE_IMAGES.valleyMarket.src} alt={PAGE_IMAGES.valleyMarket.alt} />
               <h2 className="text-2xl font-bold mb-8 text-center">
-                Skye Canyon Home Prices
-              </h2>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-400 mb-1">
-                    $550,000
-                  </div>
-                  <div className="text-slate-300 text-sm">
-                    Median Home Price
-                  </div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-green-400 mb-1">
-                    21 Days
-                  </div>
-                  <div className="text-slate-300 text-sm">
-                    Avg. Days on Market
-                  </div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold mb-1">124</div>
-                  <div className="text-slate-300 text-sm">Active Listings</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-green-400 mb-1">
-                    +5.5%
-                  </div>
-                  <div className="text-slate-300 text-sm">YoY Appreciation</div>
-                </div>
+              Skye Canyon Area (ZIP 89166) | November 2026
+            </h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-400 mb-1">$532,000</div>
+                <div className="text-slate-300 text-sm">Median Sale Price</div>
               </div>
-            </section>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-400 mb-1">44</div>
+                <div className="text-slate-300 text-sm">Days on Market</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-400 mb-1">228</div>
+                <div className="text-slate-300 text-sm">Homes Listed for Sale</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-400 mb-1">30</div>
+                <div className="text-slate-300 text-sm">Homes Sold in November</div>
+              </div>
+            </div>
+            <p className="text-center text-slate-400 text-xs mt-6">ZIP 89166 includes Skye Canyon. All residential · Source: Rechat market data, November 2026 · Small areas swing month to month</p>
+          </section>
 
             {/* Main Content */}
             <section className="mb-16 max-w-5xl mx-auto">
@@ -403,15 +394,8 @@ export default function SkyeCanyonPage() {
                 </div>
 
                 <p className="mt-8">
-                  The current Skye Canyon market shows{" "}
-                  <strong>124 active listings</strong> with homes averaging just{" "}
-                  <strong>21 days on market</strong>—among the fastest in the
-                  valley. The median price of <strong>$550,000</strong> reflects
-                  5.5% year-over-year appreciation, driven by continued demand
-                  from families seeking modern homes with exceptional amenities.
-                  New construction from builders like Toll Brothers, Lennar, and
-                  Woodside Homes ranges from $450,000 to $800,000.
-                </p>
+                In November 2026, ZIP 89166, which includes Skye Canyon, had 228 homes listed for sale, and homes that sold spent about 44 days on market. The median sale price was $532,000 (Source: Rechat market data, November 2026, all residential). Buyers can compare new construction with resales across a range of prices.
+              </p>
                 <p>
                   Choosing Dr. Jan Duffy for your Skye Canyon purchase means
                   working with agents who know which builders offer the best
@@ -453,11 +437,8 @@ export default function SkyeCanyonPage() {
                     What is the current median home price in Skye Canyon?
                   </h3>
                   <p className="text-slate-600">
-                    As of January 2026, Skye Canyon's median home price is
-                    $550,000, up 5.5% year-over-year. New construction ranges
-                    from $450,000 to $800,000, while resales offer additional
-                    options across all price points.
-                  </p>
+                  In November 2026, the median sale price in ZIP 89166, which includes Skye Canyon, was $532,000, up 6.4% from a year earlier, with 30 homes sold (Source: Rechat market data, November 2026, all residential). Buyers can choose new construction or resales across a range of prices.
+                </p>
                 </div>
                 <div className="bg-white border border-slate-200 rounded-lg p-6">
                   <h3 className="font-bold text-slate-900 mb-2">
@@ -516,7 +497,7 @@ export default function SkyeCanyonPage() {
             </section>
           </div>
           <div className="text-center text-sm text-slate-500 mt-8">
-            Last Updated: January 2026
+            Last Updated: December 26, 2026
           </div>
         </div>
       </main>
