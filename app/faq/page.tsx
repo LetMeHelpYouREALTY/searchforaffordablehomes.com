@@ -84,7 +84,7 @@ const faqCategories = [
       },
       {
         q: "How long will it take to sell my home?",
-        a: "Well-priced Las Vegas homes often average around 28 days on market; $1M+ inventory may take longer. Pricing strategy from day one matters more than waiting for a perfect season.",
+        a: "In November 2026, 69.2% of Las Vegas valley homes sold within 60 days (Las Vegas REALTORS®); $1M+ homes may take longer. Pricing strategy from day one matters more than waiting for a perfect season.",
       },
       {
         q: "How does Dr. Jan market my home?",
