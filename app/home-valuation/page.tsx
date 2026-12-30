@@ -207,19 +207,6 @@ export default function HomeValuationPage() {
                 </div>
               </div>
 
-              {/* Expert Quote */}
-              <div className="bg-slate-50 rounded-lg p-6">
-                <blockquote className="text-slate-700 italic mb-3">
-                  "Pricing your home correctly from day one is the single most
-                  important factor in getting top dollar. That's why I use
-                  comprehensive market analysis—not just algorithms—to determine
-                  your home's true value."
-                </blockquote>
-                <cite className="text-slate-900 font-semibold text-sm">
-                  — Dr. Jan Duffy, REALTOR®
-                </cite>
-              </div>
-
               {/* Call Option */}
               <div className="text-center">
                 <p className="text-slate-600 mb-4">

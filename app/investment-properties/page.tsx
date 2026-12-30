@@ -168,22 +168,6 @@ export default function InvestmentPropertiesPage() {
             </p>
           </section>
 
-          {/* Expert Quote */}
-          <section className="mb-16 max-w-4xl mx-auto">
-            <div className="bg-slate-50 rounded-lg p-8">
-              <blockquote className="text-lg text-slate-700 italic mb-4">
-                "Las Vegas rental yields are among the best in the country right
-                now. But you need to know which neighborhoods are appreciating
-                and which have peaked. Not all zip codes perform equally—I help
-                investors identify the properties with the best combination of
-                cash flow and appreciation potential."
-              </blockquote>
-              <cite className="text-slate-900 font-semibold">
-                — Dr. Jan Duffy, REALTOR®
-              </cite>
-            </div>
-          </section>
-
           {/* Investment Services */}
           <section className="mb-16 max-w-5xl mx-auto">
           <TopicPhoto compact src={PAGE_IMAGES.rentalHouse.src} alt={PAGE_IMAGES.rentalHouse.alt} />
@@ -332,7 +316,7 @@ export default function InvestmentPropertiesPage() {
                 <p className="text-slate-600 mb-4">
                   <strong>Best for: Cash flow investors.</strong> Lower entry prices than Henderson or Summerlin (November 2026 median sale price $408,000, Rechat market data). Growing
                   population as Amazon, Fanatics, and other employers expand.
-                  School quality varies by area—research specific zones.
+                  Check school zoning with CCSD for specific addresses.
                 </p>
                 <div className="grid grid-cols-3 gap-4 text-sm">
                   <div>
@@ -342,8 +326,7 @@ export default function InvestmentPropertiesPage() {
                     <span className="font-medium">Rent:</span> $1,800-$2,200
                   </div>
                   <div>
-                    <span className="font-medium">Tenant Pool:</span> Working
-                    families, warehouse workers
+                    <span className="font-medium">Tenant Pool:</span> Warehouse and logistics workers
                   </div>
                 </div>
               </div>
@@ -352,8 +335,7 @@ export default function InvestmentPropertiesPage() {
                   Henderson
                 </h3>
                 <p className="text-slate-600 mb-4">
-                  <strong>Best for: Balanced investors.</strong> Premium tenant
-                  quality, nearby public schools, and steady appreciation. Lower
+                  <strong>Best for: Balanced investors.</strong> Nearby public schools, and steady appreciation. Lower
                   vacancy rates and longer tenant retention offset slightly
                   lower cap rates.
                 </p>
@@ -366,7 +348,7 @@ export default function InvestmentPropertiesPage() {
                   </div>
                   <div>
                     <span className="font-medium">Tenant Pool:</span>{" "}
-                    Professionals, families, retirees
+                    Professionals, long-term renters
                   </div>
                 </div>
               </div>

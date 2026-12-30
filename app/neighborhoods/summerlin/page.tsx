@@ -213,12 +213,7 @@ export default function SummerlinPage() {
                       </h4>
                     </div>
                     <p className="text-slate-600">
-                      Summerlin is home to some of Nevada's highest-performing
-                      schools. The community includes multiple Nearby public
-                      schools, advanced STEM programs, and excellent private
-                      school options like The Meadows School and Bishop Gorman
-                      High School. Families consistently choose Summerlin for
-                      its exceptional educational opportunities.
+                      Summerlin is served by Clark County School District schools, STEM programs, and private schools like The Meadows School and Bishop Gorman High School. Check zoning with CCSD for any address.
                     </p>
                   </div>
                 </div>
@@ -229,9 +224,7 @@ export default function SummerlinPage() {
                 </h3>
                 <div className="not-prose bg-white border border-slate-200 rounded-xl p-6">
                   <p className="text-slate-700 mb-4">
-                    Summerlin is served by the Clark County School District with
-                    some of Nevada's highest-rated public schools, plus
-                    excellent private options:
+                    Summerlin is served by the Clark County School District, plus private options. Check zoning with CCSD:
                   </p>
                   <div className="grid md:grid-cols-3 gap-4">
                     <div>
@@ -239,7 +232,7 @@ export default function SummerlinPage() {
                         Elementary Schools
                       </h5>
                       <ul className="text-slate-600 text-sm space-y-1">
-                        <li>• Sig Rogich Middle School (9/10)</li>
+                        <li>• Sig Rogich Middle School</li>
                         <li>• William R. Lummis Elementary</li>
                         <li>• Marion Earl Elementary</li>
                         <li>• Helen Smith Elementary</li>
@@ -251,7 +244,7 @@ export default function SummerlinPage() {
                         Middle & High Schools
                       </h5>
                       <ul className="text-slate-600 text-sm space-y-1">
-                        <li>• Palo Verde High School (8/10)</li>
+                        <li>• Palo Verde High School</li>
                         <li>• West Career & Technical Academy</li>
                         <li>• Del E. Webb Middle School</li>
                         <li>• Sig Rogich Middle School</li>
@@ -403,22 +396,6 @@ export default function SummerlinPage() {
                   the best mountain views to which builders offer the best
                   construction quality.
                 </p>
-              </div>
-            </section>
-
-            {/* Expert Quote */}
-            <section className="mb-16 max-w-4xl mx-auto">
-              <div className="bg-blue-50 border-l-4 border-blue-600 rounded-lg p-8">
-                <blockquote className="text-lg text-slate-700 italic mb-4">
-                  "Summerlin isn't just a neighborhood—it's a lifestyle. I've
-                  been in real estate since 1983, and I can tell you exactly
-                  which villages have the floor plans you want, which offer the
-                  best investment potential, and where you'll find the hidden
-                  gems. That local knowledge is what sets me apart."
-                </blockquote>
-                <cite className="text-slate-900 font-semibold">
-                  — Dr. Jan Duffy, REALTOR®
-                </cite>
               </div>
             </section>
 

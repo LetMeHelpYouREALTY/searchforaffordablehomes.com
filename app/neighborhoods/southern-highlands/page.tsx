@@ -163,7 +163,7 @@ export default function SouthernHighlandsPage() {
                   sections—from the guard-gated luxury estates surrounding the
                   golf course to the neighborhoods in the community's newer
                   phases. Whether you're seeking a golf course lot with Strip
-                  views or a spacious family home with top-rated schools, Dr.
+                  views or a 4+ bedroom home near named schools, Dr.
                   Jan Duffy has the local expertise to guide your search.
                 </p>
 
@@ -212,8 +212,7 @@ export default function SouthernHighlandsPage() {
                 </h3>
                 <div className="not-prose bg-white border border-slate-200 rounded-xl p-6">
                   <p className="text-slate-700 mb-4">
-                    Southern Highlands is served by Clark County School District
-                    with some of southwest Las Vegas's highest-rated schools:
+                    Southern Highlands is served by Clark County School District schools. Check zoning with CCSD:
                   </p>
                   <div className="grid md:grid-cols-3 gap-4">
                     <div>
@@ -221,7 +220,7 @@ export default function SouthernHighlandsPage() {
                         Elementary Schools
                       </h5>
                       <ul className="text-slate-600 text-sm space-y-1">
-                        <li>• Elise Wolff Elementary (9/10)</li>
+                        <li>• Elise Wolff Elementary</li>
                         <li>• Janet Lundahl Elementary</li>
                         <li>• Robert Forbuss Elementary</li>
                         <li>• Floyd Elementary</li>
@@ -232,7 +231,7 @@ export default function SouthernHighlandsPage() {
                         Middle & High Schools
                       </h5>
                       <ul className="text-slate-600 text-sm space-y-1">
-                        <li>• Coronado High School (8/10)</li>
+                        <li>• Coronado High School</li>
                         <li>• Liberty High School</li>
                         <li>• Del Webb Middle School</li>
                         <li>• Mannion Middle School</li>
@@ -422,23 +421,6 @@ export default function SouthernHighlandsPage() {
                   a reputation for excellence, ensures Southern Highlands buyers
                   and sellers receive exceptional service.
                 </p>
-              </div>
-            </section>
-
-            {/* Expert Quote */}
-            <section className="mb-16 max-w-4xl mx-auto">
-              <div className="bg-blue-50 border-l-4 border-blue-600 rounded-lg p-8">
-                <blockquote className="text-lg text-slate-700 italic mb-4">
-                  "Southern Highlands delivers luxury living at prices that
-                  often surprise buyers—especially those relocating from
-                  California. You get championship golf, guard-gated security,
-                  mountain views, and nearby public schools, all just 15 minutes
-                  from the Strip. As a local REALTOR®, I help clients see
-                  beyond the golf course to the community's full potential."
-                </blockquote>
-                <cite className="text-slate-900 font-semibold">
-                  — Dr. Jan Duffy, REALTOR®
-                </cite>
               </div>
             </section>
 

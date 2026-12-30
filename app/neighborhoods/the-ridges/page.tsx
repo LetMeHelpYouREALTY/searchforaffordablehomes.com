@@ -369,7 +369,7 @@ export default function TheRidgesPage() {
                 <div className="not-prose bg-white border border-slate-200 rounded-xl p-6">
                   <p className="text-slate-700 mb-4">
                     The Ridges is served by public schools in the Palo Verde
-                    cluster, plus Las Vegas's finest private school options:
+                    cluster, plus private school options. Check zoning with CCSD:
                   </p>
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
@@ -377,8 +377,8 @@ export default function TheRidgesPage() {
                         Public Schools
                       </h5>
                       <ul className="text-slate-600 text-sm space-y-1">
-                        <li>• Palo Verde High School (8/10)</li>
-                        <li>• Sig Rogich Middle School (9/10)</li>
+                        <li>• Palo Verde High School</li>
+                        <li>• Sig Rogich Middle School</li>
                         <li>• Marion Earl Elementary</li>
                         <li>• Helen Smith Elementary</li>
                       </ul>
